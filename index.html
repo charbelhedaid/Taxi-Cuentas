@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Registro de Carreras</title>
     <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1d4ed8">
-<meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1d4ed8">
+    <meta name="mobile-web-app-capable" content="yes">
     <!-- Firebase Compat SDKs (loaded safely; app falls back to localStorage if offline/blocked) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -28,6 +28,9 @@
             --blue-border: #bfdbfe;
             --green-primary: #059669;
             --green-light: #ecfdf5;
+            --amber-primary: #d97706;
+            --amber-light: #fef3c7;
+            --amber-border: #fcd34d;
             --red-primary: #dc2626;
             --red-light: #fef2f2;
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
@@ -50,6 +53,9 @@
             --blue-border: rgba(59, 130, 246, 0.45);
             --green-primary: #34d399;
             --green-light: rgba(52, 211, 153, 0.14);
+            --amber-primary: #fbbf24;
+            --amber-light: rgba(245, 158, 11, 0.16);
+            --amber-border: rgba(245, 158, 11, 0.42);
             --red-primary: #f87171;
             --red-light: rgba(239, 68, 68, 0.16);
             --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
@@ -73,10 +79,7 @@
             transition: background-color 0.2s, color 0.2s;
         }
 
-        button, select, input {
-            font-family: inherit;
-        }
-
+        button, select, input { font-family: inherit; }
         button {
             cursor: pointer;
             border: none;
@@ -104,9 +107,7 @@
             flex-direction: column;
             padding: 18px 16px 176px;
         }
-        .tab-view.active {
-            display: flex;
-        }
+        .tab-view.active { display: flex; }
 
         /* Cabeceras */
         .page-title {
@@ -119,7 +120,7 @@
             font-size: 14px;
             color: var(--text-secondary);
             margin-top: 4px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .month-nav {
@@ -150,10 +151,34 @@
             box-shadow: var(--shadow-sm);
             flex-shrink: 0;
         }
-        .arrow-btn:active {
-            background: var(--bg-surface-hover);
-            transform: scale(0.94);
+        .arrow-btn:active { background: var(--bg-surface-hover); transform: scale(0.94); }
+
+        /* Selector Finanzas | Estadísticas */
+        .segmented-control {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 4px;
+            gap: 4px;
+            margin-bottom: 16px;
         }
+        .seg-btn {
+            padding: 10px 8px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: background 0.18s, color 0.18s;
+        }
+        .seg-btn.active {
+            background: var(--bg-card);
+            color: var(--blue-primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .subtab-panel { display: none; }
+        .subtab-panel.active { display: block; }
 
         /* Estado Vacío */
         .empty-state {
@@ -165,26 +190,12 @@
             text-align: center;
             padding: 64px 20px;
         }
-        .empty-state.show {
-            display: flex;
-        }
-        .empty-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-        }
-        .empty-sub {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
+        .empty-state.show { display: flex; }
+        .empty-title { font-size: 18px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+        .empty-sub { font-size: 14px; color: var(--text-muted); }
 
         /* Lista de Carreras */
-        .rides-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .rides-list { display: flex; flex-direction: column; gap: 10px; }
         .ride-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -195,15 +206,8 @@
             gap: 12px;
             box-shadow: var(--shadow-sm);
         }
-        .ride-info {
-            flex: 1;
-            min-width: 0;
-        }
-        .ride-date {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
+        .ride-info { flex: 1; min-width: 0; }
+        .ride-date { font-size: 14px; font-weight: 700; color: var(--text-primary); }
         .ride-type-label {
             font-size: 12px;
             color: var(--text-secondary);
@@ -212,18 +216,8 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .ride-amount {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--text-primary);
-            white-space: nowrap;
-        }
-        .ride-actions {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            flex-shrink: 0;
-        }
+        .ride-amount { font-size: 16px; font-weight: 800; color: var(--text-primary); white-space: nowrap; }
+        .ride-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
         .icon-btn {
             width: 36px;
             height: 36px;
@@ -233,14 +227,8 @@
             justify-content: center;
             color: var(--text-secondary);
         }
-        .icon-btn.edit:active, .icon-btn.edit:hover {
-            color: var(--blue-primary);
-            background: var(--blue-light);
-        }
-        .icon-btn.delete:active, .icon-btn.delete:hover {
-            color: var(--red-primary);
-            background: var(--red-light);
-        }
+        .icon-btn.edit:active, .icon-btn.edit:hover { color: var(--blue-primary); background: var(--blue-light); }
+        .icon-btn.delete:active, .icon-btn.delete:hover { color: var(--red-primary); background: var(--red-light); }
 
         /* Logos SVG */
         .logo-svg {
@@ -252,11 +240,7 @@
             overflow: hidden;
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
         }
-        .logo-svg svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
+        .logo-svg svg { display: block; width: 100%; height: 100%; }
         .logo-lg { width: 40px; height: 28px; }
         .logo-sm { width: 30px; height: 21px; border-radius: 5px; }
 
@@ -272,9 +256,7 @@
             z-index: 20;
             pointer-events: none;
         }
-        .fab-wrap.hidden {
-            display: none;
-        }
+        .fab-wrap.hidden { display: none; }
         .fab-btn {
             pointer-events: auto;
             width: 100%;
@@ -290,10 +272,7 @@
             gap: 8px;
             box-shadow: var(--shadow-md);
         }
-        .fab-btn:active {
-            background: var(--blue-dark);
-            transform: scale(0.98);
-        }
+        .fab-btn:active { background: var(--blue-dark); transform: scale(0.98); }
 
         /* Barra Inferior Fija */
         .bottom-bar {
@@ -308,11 +287,7 @@
             z-index: 30;
             padding-bottom: env(safe-area-inset-bottom, 0px);
         }
-        .nav-tabs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 6px 8px 4px;
-        }
+        .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 8px 4px; }
         .nav-btn {
             display: flex;
             flex-direction: column;
@@ -324,10 +299,7 @@
             font-weight: 600;
             color: var(--text-secondary);
         }
-        .nav-btn.active {
-            color: var(--blue-primary);
-            font-weight: 800;
-        }
+        .nav-btn.active { color: var(--blue-primary); font-weight: 800; }
         .summary-strip {
             display: flex;
             align-items: center;
@@ -337,18 +309,10 @@
             font-size: 13px;
             font-weight: 700;
         }
-        .summary-strip span {
-            color: var(--text-secondary);
-            font-weight: 500;
-            margin-right: 4px;
-        }
+        .summary-strip span { color: var(--text-secondary); font-weight: 500; margin-right: 4px; }
 
-        /* Pestaña Totales (Acordeón 3 niveles: Año -> Mes -> Día) */
-        .accordion-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        /* Acordeones Finanzas y Estadísticas */
+        .accordion-list { display: flex; flex-direction: column; gap: 12px; }
         .acc-card {
             border: 1px solid var(--border-color);
             border-radius: 16px;
@@ -357,7 +321,8 @@
         }
         .acc-year { background: var(--bg-card); }
         .acc-month { background: var(--bg-app); border-radius: 14px; box-shadow: none; }
-        .acc-day { background: var(--bg-card); border-radius: 12px; box-shadow: none; }
+        .acc-week { background: var(--bg-card); border-radius: 12px; box-shadow: none; }
+        .acc-day { background: var(--bg-app); border-radius: 10px; box-shadow: none; }
         .acc-header {
             width: 100%;
             display: flex;
@@ -368,29 +333,14 @@
             text-align: left;
         }
         .acc-header:active { background: var(--bg-surface-hover); }
-        .acc-left {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            min-width: 0;
-            flex: 1;
-        }
-        .acc-chevron {
-            flex-shrink: 0;
-            margin-top: 2px;
-            color: var(--text-secondary);
-            transition: transform 0.2s;
-        }
+        .acc-left { display: flex; align-items: flex-start; gap: 8px; min-width: 0; flex: 1; }
+        .acc-chevron { flex-shrink: 0; margin-top: 2px; color: var(--text-secondary); transition: transform 0.2s; }
         .acc-card.open > .acc-header .acc-chevron { transform: rotate(90deg); }
-        .acc-title-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 0;
-        }
+        .acc-title-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
         .acc-title { font-size: 16px; font-weight: 800; color: var(--text-primary); }
         .acc-month > .acc-header .acc-title { font-size: 15px; }
-        .acc-day > .acc-header .acc-title { font-size: 14px; font-weight: 700; }
+        .acc-week > .acc-header .acc-title { font-size: 14px; font-weight: 700; }
+        .acc-day > .acc-header .acc-title { font-size: 13px; font-weight: 700; }
         .acc-top2 { display: flex; flex-wrap: wrap; gap: 4px; }
         .top2-chip {
             font-size: 11px;
@@ -402,25 +352,79 @@
             padding: 2px 7px;
             white-space: nowrap;
         }
+        .badge-best {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--amber-primary);
+            background: var(--amber-light);
+            border: 1px solid var(--amber-border);
+            border-radius: 999px;
+            padding: 2px 7px;
+            white-space: nowrap;
+        }
         .acc-right { text-align: right; flex-shrink: 0; }
         .acc-total { font-size: 16px; font-weight: 800; color: var(--blue-primary); }
         .acc-month > .acc-header .acc-total { font-size: 15px; color: var(--green-primary); }
-        .acc-day > .acc-header .acc-total { font-size: 14px; color: var(--text-primary); }
+        .acc-week > .acc-header .acc-total { font-size: 14px; color: var(--amber-primary); }
+        .acc-day > .acc-header .acc-total { font-size: 13px; color: var(--text-primary); }
         .acc-count { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
-        .acc-body {
-            display: none;
-            padding: 0 14px 14px;
-            border-top: 1px solid var(--border-color);
-        }
+        .acc-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border-color); }
         .acc-card.open > .acc-body { display: block; }
 
-        /* Desglose por Tipo con Barra de Progreso */
-        .breakdown-box {
-            padding-top: 12px;
+        /* Tarjetas de Récords (Estadísticas) */
+        .records-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .record-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 4px;
         }
+        .record-card.highlight {
+            grid-column: span 2;
+            background: var(--amber-light);
+            border-color: var(--amber-border);
+        }
+        .record-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-secondary);
+        }
+        .record-card.highlight .record-label { color: var(--amber-primary); }
+        .record-val { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+        .record-sub { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+        .stat-mini-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .stat-mini-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .stat-mini-label { color: var(--text-secondary); font-weight: 600; }
+        .stat-mini-val { color: var(--text-primary); font-weight: 800; text-align: right; }
+
+        /* Desglose por Tipo con Barra de Progreso */
+        .breakdown-box { padding-top: 12px; display: flex; flex-direction: column; gap: 9px; }
         .breakdown-label {
             font-size: 11px;
             font-weight: 700;
@@ -429,21 +433,8 @@
             color: var(--text-secondary);
         }
         .bd-item { display: flex; flex-direction: column; gap: 4px; }
-        .bd-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .bd-left {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-primary);
-            min-width: 0;
-        }
+        .bd-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .bd-left { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--text-primary); min-width: 0; }
         .bd-count { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
         .bd-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
         .bd-pct {
@@ -457,27 +448,10 @@
             min-width: 38px;
             text-align: center;
         }
-        .bd-val {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--text-primary);
-            min-width: 62px;
-            text-align: right;
-        }
-        .progress-track {
-            width: 100%;
-            height: 6px;
-            background: var(--bg-surface);
-            border-radius: 999px;
-            overflow: hidden;
-        }
+        .bd-val { font-size: 13px; font-weight: 800; color: var(--text-primary); min-width: 62px; text-align: right; }
+        .progress-track { width: 100%; height: 6px; background: var(--bg-surface); border-radius: 999px; overflow: hidden; }
         .progress-fill { height: 100%; border-radius: 999px; }
-        .nested-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 12px;
-        }
+        .nested-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 
         /* Tarjetas de Menú y Ajustes */
         .menu-list { display: flex; flex-direction: column; gap: 12px; }
@@ -494,15 +468,7 @@
             box-shadow: var(--shadow-sm);
         }
         .menu-card:active { background: var(--bg-surface-hover); }
-        .menu-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        .menu-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .menu-text { flex: 1; min-width: 0; }
         .menu-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
         .menu-desc { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
@@ -530,40 +496,13 @@
             border-bottom: 1px solid var(--border-color);
         }
         .modal-title { font-size: 19px; font-weight: 800; color: var(--text-primary); }
-        .modal-action-link {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--blue-primary);
-            padding: 6px 8px;
-        }
-        .modal-scroll {
-            flex: 1;
-            overflow-y: auto;
-            padding: 18px 16px 32px;
-        }
+        .modal-action-link { font-size: 15px; font-weight: 700; color: var(--blue-primary); padding: 6px 8px; }
+        .modal-scroll { flex: 1; overflow-y: auto; padding: 18px 16px 32px; }
 
         /* Formulario de Teclado Numérico */
-        .ride-form-top {
-            background: var(--bg-card);
-            padding: 12px 16px 10px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .field-label {
-            display: block;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-        }
-        .pills-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 10px;
-            scrollbar-width: none;
-        }
+        .ride-form-top { background: var(--bg-card); padding: 12px 16px 10px; border-bottom: 1px solid var(--border-color); }
+        .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+        .pills-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
         .pills-row::-webkit-scrollbar { display: none; }
         .type-pill {
             display: inline-flex;
@@ -579,16 +518,8 @@
             white-space: nowrap;
             flex-shrink: 0;
         }
-        .type-pill.selected {
-            border-color: var(--blue-primary);
-            background: var(--blue-light);
-            color: var(--blue-primary);
-        }
-        .datetime-grid {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: 10px;
-        }
+        .type-pill.selected { border-color: var(--blue-primary); background: var(--blue-light); color: var(--blue-primary); }
+        .datetime-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 10px; }
         .select-row { display: flex; align-items: center; gap: 4px; }
         .form-select {
             flex: 1;
@@ -603,34 +534,10 @@
             text-align: center;
         }
         .time-sep { font-weight: 800; color: var(--text-secondary); }
-
-        .amount-screen {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 16px;
-            min-height: 76px;
-        }
-        .amount-currency {
-            font-size: 30px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-right: 6px;
-        }
-        .amount-value {
-            font-size: 48px;
-            font-weight: 800;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-
-        .keypad-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            padding: 0 14px 12px;
-        }
+        .amount-screen { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 16px; min-height: 76px; }
+        .amount-currency { font-size: 30px; font-weight: 700; color: var(--text-secondary); margin-right: 6px; }
+        .amount-value { font-size: 48px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+        .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px 12px; }
         .keypad-btn {
             height: 60px;
             border-radius: 16px;
@@ -644,15 +551,9 @@
             justify-content: center;
             box-shadow: var(--shadow-sm);
         }
-        .keypad-btn:active {
-            background: var(--bg-surface-hover);
-            transform: scale(0.96);
-        }
+        .keypad-btn:active { background: var(--bg-surface-hover); transform: scale(0.96); }
         .keypad-btn.backspace { color: var(--blue-primary); }
-        .modal-footer {
-            padding: 0 14px 18px;
-            padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
-        }
+        .modal-footer { padding: 0 14px 18px; padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
         .btn-primary {
             width: 100%;
             background: var(--blue-primary);
@@ -678,10 +579,7 @@
             text-align: left;
             margin-bottom: 10px;
         }
-        .theme-choice.active {
-            border-color: var(--blue-primary);
-            background: var(--blue-light);
-        }
+        .theme-choice.active { border-color: var(--blue-primary); background: var(--blue-light); }
         .theme-check {
             width: 24px;
             height: 24px;
@@ -693,19 +591,10 @@
             color: transparent;
             flex-shrink: 0;
         }
-        .theme-choice.active .theme-check {
-            background: var(--blue-primary);
-            border-color: var(--blue-primary);
-            color: #ffffff;
-        }
+        .theme-choice.active .theme-check { background: var(--blue-primary); border-color: var(--blue-primary); color: #ffffff; }
 
         /* Gestión de Tipos de Viaje */
-        .types-hint {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
+        .types-hint { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.4; }
         .type-row {
             display: flex;
             align-items: center;
@@ -720,41 +609,11 @@
             user-select: none;
             -webkit-user-select: none;
         }
-        .type-row.dragging {
-            opacity: 0.92;
-            border-color: var(--blue-primary);
-            box-shadow: var(--shadow-lg);
-            transform: scale(1.02);
-            z-index: 10;
-            position: relative;
-        }
-        .drag-handle {
-            width: 30px;
-            height: 36px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            cursor: grab;
-            touch-action: none;
-            flex-shrink: 0;
-        }
+        .type-row.dragging { opacity: 0.92; border-color: var(--blue-primary); box-shadow: var(--shadow-lg); transform: scale(1.02); z-index: 10; position: relative; }
+        .drag-handle { width: 30px; height: 36px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: grab; touch-action: none; flex-shrink: 0; }
         .drag-handle:active { cursor: grabbing; color: var(--blue-primary); }
-        .type-row-info {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .type-row-name {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        .type-row-info { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+        .type-row-name { font-size: 14px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .default-btn {
             display: inline-flex;
             align-items: center;
@@ -768,240 +627,44 @@
             color: var(--text-secondary);
             flex-shrink: 0;
         }
-        .default-btn.active {
-            border-color: #f59e0b;
-            background: rgba(245, 158, 11, 0.16);
-            color: #d97706;
-        }
+        .default-btn.active { border-color: #f59e0b; background: rgba(245, 158, 11, 0.16); color: #d97706; }
         html[data-theme="dark"] .default-btn.active { color: #fbbf24; }
-        .custom-type-card {
-            background: var(--bg-card);
-            border: 1px dashed var(--blue-border);
-            border-radius: 16px;
-            padding: 14px;
-            margin-top: 16px;
-        }
-        .custom-type-title {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--blue-primary);
-            margin-bottom: 4px;
-        }
-        .custom-type-desc {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-bottom: 10px;
-        }
+        .custom-type-card { background: var(--bg-card); border: 1px dashed var(--blue-border); border-radius: 16px; padding: 14px; margin-top: 16px; }
+        .custom-type-title { font-size: 14px; font-weight: 800; color: var(--blue-primary); margin-bottom: 4px; }
+        .custom-type-desc { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
         .add-type-form { display: flex; gap: 8px; align-items: center; }
-        .text-input {
-            flex: 1;
-            background: var(--bg-card);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 11px 12px;
-            font-size: 14px;
-            min-width: 0;
-        }
-        .color-input {
-            width: 44px;
-            height: 42px;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            background: var(--bg-card);
-            padding: 2px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .btn-add-type {
-            background: var(--blue-primary);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 11px 16px;
-            border-radius: 12px;
-            flex-shrink: 0;
-        }
+        .text-input { flex: 1; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 11px 12px; font-size: 14px; min-width: 0; }
+        .color-input { width: 44px; height: 42px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); padding: 2px; cursor: pointer; flex-shrink: 0; }
+        .btn-add-type { background: var(--blue-primary); color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px 16px; border-radius: 12px; flex-shrink: 0; }
 
         /* Cuenta Google / Cloud Sync UI */
-        .account-profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 12px;
-        }
-        .account-avatar {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            object-fit: cover;
-            background: var(--blue-light);
-            border: 2px solid var(--blue-border);
-            flex-shrink: 0;
-        }
+        .account-profile { display: flex; align-items: center; gap: 12px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .account-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: var(--blue-light); border: 2px solid var(--blue-border); flex-shrink: 0; }
         .account-meta { flex: 1; min-width: 0; }
-        .account-name {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text-primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .account-email {
-            font-size: 12px;
-            color: var(--text-secondary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .sync-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 14px;
-            background: var(--green-light);
-            color: var(--green-primary);
-        }
-        .sync-badge.offline {
-            background: var(--bg-surface);
-            color: var(--text-secondary);
-        }
-        .sync-badge.error {
-            background: var(--red-light);
-            color: var(--red-primary);
-        }
-        .btn-google {
-            width: 100%;
-            background: #ffffff;
-            color: #1f2937;
-            border: 1px solid #d1d5db;
-            font-size: 15px;
-            font-weight: 700;
-            padding: 12px 16px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 10px;
-        }
+        .account-name { font-size: 15px; font-weight: 800; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .account-email { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sync-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; background: var(--green-light); color: var(--green-primary); }
+        .sync-badge.offline { background: var(--bg-surface); color: var(--text-secondary); }
+        .sync-badge.error { background: var(--red-light); color: var(--red-primary); }
+        .btn-google { width: 100%; background: #ffffff; color: #1f2937; border: 1px solid #d1d5db; font-size: 15px; font-weight: 700; padding: 12px 16px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
         .btn-google:active { background: #f3f4f6; }
-        html[data-theme="dark"] .btn-google {
-            background: #f8fafc;
-            color: #0f172a;
-            border-color: #cbd5e1;
-        }
+        html[data-theme="dark"] .btn-google { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
 
         /* Diálogos */
-        .dialog-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.58);
-            z-index: 60;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+        .dialog-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.58); z-index: 60; align-items: center; justify-content: center; padding: 20px; }
         .dialog-overlay.open { display: flex; }
-        .dialog-card {
-            width: 100%;
-            max-width: 380px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 22px;
-            padding: 22px;
-            box-shadow: var(--shadow-lg);
-        }
+        .dialog-card { width: 100%; max-width: 380px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-lg); }
         .dialog-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
-        .dialog-text {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            margin-bottom: 16px;
-        }
+        .dialog-text { font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px; }
         .dialog-btns { display: flex; gap: 10px; }
-        .btn-secondary {
-            width: 100%;
-            background: var(--bg-surface);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-            font-size: 14px;
-            font-weight: 700;
-            padding: 12px;
-            border-radius: 14px;
-        }
-        .btn-danger {
-            width: 100%;
-            background: #dc2626;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 12px;
-            border-radius: 14px;
-        }
-        .btn-teal {
-            width: 100%;
-            background: #0d9488;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 13px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .file-btn {
-            width: 100%;
-            background: var(--bg-surface);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-            font-size: 14px;
-            font-weight: 700;
-            padding: 13px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-        }
+        .btn-secondary { width: 100%; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 14px; font-weight: 700; padding: 12px; border-radius: 14px; }
+        .btn-danger { width: 100%; background: #dc2626; color: #ffffff; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 14px; }
+        .btn-teal { width: 100%; background: #0d9488; color: #ffffff; font-size: 14px; font-weight: 700; padding: 13px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+        .file-btn { width: 100%; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 14px; font-weight: 700; padding: 13px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
 
         /* Toast */
-        .toast {
-            position: fixed;
-            top: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #111827;
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 10px 18px;
-            border-radius: 999px;
-            box-shadow: var(--shadow-lg);
-            z-index: 80;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s;
-        }
-        html[data-theme="dark"] .toast {
-            background: #f8fafc;
-            color: #0f172a;
-        }
+        .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #111827; color: #ffffff; font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 999px; box-shadow: var(--shadow-lg); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+        html[data-theme="dark"] .toast { background: #f8fafc; color: #0f172a; }
         .toast.show { opacity: 1; }
 
         @media (max-height: 680px) {
@@ -1031,14 +694,29 @@
             <div id="rides-list" class="rides-list"></div>
         </section>
 
-        <!-- PESTAÑA 2: TOTALES (Solo acordeón Año -> Mes -> Día) -->
+        <!-- PESTAÑA 2: TOTALES (Finanzas | Estadísticas) -->
         <section id="tab-totales" class="tab-view">
             <h1 class="page-title">Totales</h1>
-            <p class="page-subtitle">Desglose por año, mes y día</p>
-            <div id="totales-container" class="accordion-list"></div>
+            <p class="page-subtitle">Finanzas y estadísticas de tus carreras</p>
+
+            <div class="segmented-control" role="tablist">
+                <button type="button" id="seg-finanzas" class="seg-btn active" data-action="switch-subtab" data-subtab="finanzas">Finanzas</button>
+                <button type="button" id="seg-estadisticas" class="seg-btn" data-action="switch-subtab" data-subtab="estadisticas">Estadísticas</button>
+            </div>
+
+            <!-- SUB-PESTAÑA: FINANZAS -->
+            <div id="subtab-finanzas" class="subtab-panel active">
+                <div id="totales-container" class="accordion-list"></div>
+            </div>
+
+            <!-- SUB-PESTAÑA: ESTADÍSTICAS -->
+            <div id="subtab-estadisticas" class="subtab-panel">
+                <div id="stats-records-container"></div>
+                <div id="stats-container" class="accordion-list"></div>
+            </div>
         </section>
 
-        <!-- PESTAÑA 3: MENÚ (Sin Historial) -->
+        <!-- PESTAÑA 3: MENÚ -->
         <section id="tab-menu" class="tab-view">
             <h1 class="page-title">Menú</h1>
             <p class="page-subtitle">Configuración y gestión de datos</p>
@@ -1118,7 +796,6 @@
                 <label class="field-label">Tipo de viaje</label>
                 <div id="ride-type-pills" class="pills-row"></div>
 
-                <!-- HORA a la izquierda, FECHA a la derecha -->
                 <div class="datetime-grid">
                     <div>
                         <label class="field-label">Hora</label>
@@ -1166,7 +843,7 @@
             </div>
         </div>
 
-        <!-- MODAL AJUSTES (Dividido en 2 opciones, sin borrar todo) -->
+        <!-- MODAL AJUSTES -->
         <div id="modal-ajustes" class="modal-full">
             <div class="modal-header">
                 <h2 class="modal-title">Ajustes</h2>
@@ -1327,7 +1004,6 @@
 
         <div id="toast" class="toast">Guardado</div>
     </div>
-
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             'use strict';
@@ -1391,9 +1067,7 @@
                 memoryFallback[key] = value;
                 try {
                     window.localStorage.setItem(key, JSON.stringify(value));
-                } catch (e) {
-                    // Respaldo en memoria activo
-                }
+                } catch (e) {}
             }
 
             var now = new Date();
@@ -1408,6 +1082,7 @@
             var editingRideId = null;
             var pendingDeleteId = null;
             var openAccKeys = { 'y-2026': true };
+            var openStatKeys = { 'sy-2026': true };
             var dragState = null;
             var mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -1428,80 +1103,38 @@
                 }
                 return { id: id, name: 'Otro', short: 'T', color: '#4f46e5' };
             }
+            function shortDateLabel(ts) {
+                var d = new Date(ts);
+                if (isNaN(d.getTime())) return '';
+                return DAYS_ABBR[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_ABBR[d.getMonth()] + ' ' + d.getFullYear();
+            }
 
             function badgeHTML(type, small) {
                 var cls = small ? 'logo-svg logo-sm' : 'logo-svg logo-lg';
                 var id = type && type.id ? type.id : '';
                 var svg = '';
-
                 if (id === 'uber') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#000000"/>'
-                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Uber</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#000"/><text x="20" y="18" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800">Uber</text></svg>';
                 } else if (id === 'uber_cancelado') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#000000"/>'
-                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" opacity="0.7" letter-spacing="-0.4">Uber</text>'
-                        + '<line x1="4" y1="24" x2="36" y2="4" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round"/>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#000"/><text x="20" y="18" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" opacity="0.7">Uber</text><line x1="4" y1="24" x2="36" y2="4" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round"/></svg>';
                 } else if (id === 'visa_taxi') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#1A1F71"/>'
-                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic" letter-spacing="0.4">VISA</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#1A1F71"/><text x="20" y="18.5" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic">VISA</text></svg>';
                 } else if (id === 'taxi_efectivo') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#FACC15"/>'
-                        + '<path d="M9 17l2.5-6h11L25 17H9z" fill="#111827"/>'
-                        + '<rect x="13" y="8.2" width="8" height="2.6" rx="1" fill="#111827"/>'
-                        + '<rect x="7" y="17" width="20" height="4.5" rx="1.5" fill="#111827"/>'
-                        + '<circle cx="12" cy="22" r="2" fill="#111827"/>'
-                        + '<circle cx="22" cy="22" r="2" fill="#111827"/>'
-                        + '<rect x="23" y="14" width="14" height="10" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
-                        + '<text x="30" y="21.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8" font-weight="900">€</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#FACC15"/><path d="M9 17l2.5-6h11L25 17H9z" fill="#111827"/><rect x="13" y="8.2" width="8" height="2.6" rx="1" fill="#111827"/><rect x="7" y="17" width="20" height="4.5" rx="1.5" fill="#111827"/><circle cx="12" cy="22" r="2" fill="#111827"/><circle cx="22" cy="22" r="2" fill="#111827"/><rect x="23" y="14" width="14" height="10" rx="2" fill="#16A34A" stroke="#FFF" stroke-width="1"/><text x="30" y="21.5" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="8" font-weight="900">€</text></svg>';
                 } else if (id === 'cabify') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#7145D6"/>'
-                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11" font-weight="900" letter-spacing="-0.3">Cabify</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#7145D6"/><text x="20" y="18.5" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="11" font-weight="900">Cabify</text></svg>';
                 } else if (id === 'cabify_efectivo') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#7145D6"/>'
-                        + '<text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">C</text>'
-                        + '<rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
-                        + '<text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#7145D6"/><text x="14" y="18" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">C</text><rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFF" stroke-width="1"/><text x="29.5" y="20" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text></svg>';
                 } else if (id === 'free_now') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#E1251B"/>'
-                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.2">FN</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#E1251B"/><text x="20" y="18.5" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="13.5" font-weight="900">FN</text></svg>';
                 } else if (id === 'free_now_efectivo') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#E1251B"/>'
-                        + '<text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text>'
-                        + '<rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
-                        + '<text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#E1251B"/><text x="13" y="18" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text><rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFF" stroke-width="1"/><text x="29.5" y="20" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text></svg>';
                 } else if (id === 'free_now_taximetro') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="#E1251B"/>'
-                        + '<text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text>'
-                        + '<rect x="22" y="11" width="15" height="12" rx="2" fill="#FACC15" stroke="#111827" stroke-width="1"/>'
-                        + '<rect x="24" y="13.5" width="11" height="4.5" rx="1" fill="#111827"/>'
-                        + '<circle cx="26" cy="20.5" r="1.1" fill="#111827"/>'
-                        + '<circle cx="29.5" cy="20.5" r="1.1" fill="#111827"/>'
-                        + '<circle cx="33" cy="20.5" r="1.1" fill="#111827"/>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#E1251B"/><text x="13" y="18" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text><rect x="22" y="11" width="15" height="12" rx="2" fill="#FACC15" stroke="#111827" stroke-width="1"/><rect x="24" y="13.5" width="11" height="4.5" rx="1" fill="#111827"/><circle cx="26" cy="20.5" r="1.1" fill="#111827"/><circle cx="29.5" cy="20.5" r="1.1" fill="#111827"/><circle cx="33" cy="20.5" r="1.1" fill="#111827"/></svg>';
                 } else {
                     var label = type.short || (type.name || 'T').slice(0, 3).toUpperCase();
                     var bg = esc(type.color || '#4f46e5');
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
-                        + '<rect width="40" height="28" fill="' + bg + '"/>'
-                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">' + esc(label) + '</text>'
-                        + '</svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="' + bg + '"/><text x="20" y="18" text-anchor="middle" fill="#FFF" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">' + esc(label) + '</text></svg>';
                 }
                 return '<span class="' + cls + '">' + svg + '</span>';
             }
@@ -1517,15 +1150,11 @@
 
             function applyTheme(mode) {
                 themeMode = mode || 'auto';
-                var resolved = themeMode === 'auto'
-                    ? ((mediaDark && mediaDark.matches) ? 'dark' : 'light')
-                    : themeMode;
+                var resolved = themeMode === 'auto' ? ((mediaDark && mediaDark.matches) ? 'dark' : 'light') : themeMode;
                 document.documentElement.setAttribute('data-theme', resolved);
-
                 var labelMap = { light: 'Desactivado', dark: 'Activado', auto: 'Automático' };
                 var statusEl = document.getElementById('theme-status-label');
                 if (statusEl) statusEl.textContent = labelMap[themeMode] || 'Automático';
-
                 var btns = document.querySelectorAll('.theme-choice');
                 for (var i = 0; i < btns.length; i++) {
                     btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === themeMode);
@@ -1533,13 +1162,12 @@
             }
 
             /* ============================
-             * FIREBASE AUTH & FIRESTORE SYNC
+             * FIREBASE AUTH & FIRESTORE
              * ============================ */
             function updateAccountUI(statusText, statusClass) {
                 var outBox = document.getElementById('account-logged-out');
                 var inBox = document.getElementById('account-logged-in');
                 var menuSub = document.getElementById('menu-account-sub');
-
                 if (currentUser) {
                     outBox.style.display = 'none';
                     inBox.style.display = 'block';
@@ -1593,30 +1221,15 @@
                     fbDb.collection('users').doc(currentUser.uid).get().then(function (doc) {
                         if (doc && doc.exists) {
                             var data = doc.data() || {};
-                            if (Array.isArray(data.rides)) {
-                                rides = data.rides;
-                                storeSet(KEYS.RIDES, rides);
-                                storeSet(KEYS.INIT, true);
-                            }
-                            if (Array.isArray(data.rideTypes) && data.rideTypes.length) {
-                                rideTypes = data.rideTypes;
-                                storeSet(KEYS.TYPES, rideTypes);
-                            }
-                            if (data.defaultTypeId) {
-                                defaultTypeId = data.defaultTypeId;
-                                storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
-                            }
-                            if (data.themeMode) {
-                                themeMode = data.themeMode;
-                                storeSet(KEYS.THEME, themeMode);
-                                applyTheme(themeMode);
-                            }
+                            if (Array.isArray(data.rides)) { rides = data.rides; storeSet(KEYS.RIDES, rides); storeSet(KEYS.INIT, true); }
+                            if (Array.isArray(data.rideTypes) && data.rideTypes.length) { rideTypes = data.rideTypes; storeSet(KEYS.TYPES, rideTypes); }
+                            if (data.defaultTypeId) { defaultTypeId = data.defaultTypeId; storeSet(KEYS.DEFAULT_TYPE, defaultTypeId); }
+                            if (data.themeMode) { themeMode = data.themeMode; storeSet(KEYS.THEME, themeMode); applyTheme(themeMode); }
                             renderAll();
                             renderTypesManage();
                             updateAccountUI('Sincronizado en la nube', '');
                             if (!silent) showToast('Datos cargados desde la nube');
                         } else {
-                            // Primera vez en la nube: subimos los datos locales actuales
                             pushToCloud(true);
                             if (!silent) showToast('Copia inicial creada en la nube');
                         }
@@ -1635,21 +1248,14 @@
                         updateAccountUI('Firebase no disponible (modo local)', 'offline');
                         return;
                     }
-                    if (!firebase.apps || !firebase.apps.length) {
-                        firebase.initializeApp(firebaseConfig);
-                    }
+                    if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
                     fbAuth = firebase.auth();
                     fbDb = firebase.firestore();
                     fbReady = true;
-
                     fbAuth.onAuthStateChanged(function (user) {
                         currentUser = user || null;
-                        if (currentUser) {
-                            updateAccountUI('Conectado, sincronizando...', 'offline');
-                            pullFromCloud(true);
-                        } else {
-                            updateAccountUI('Modo local activo', 'offline');
-                        }
+                        if (currentUser) { updateAccountUI('Conectado, sincronizando...', 'offline'); pullFromCloud(true); }
+                        else { updateAccountUI('Modo local activo', 'offline'); }
                     });
                 } catch (e) {
                     fbReady = false;
@@ -1658,10 +1264,7 @@
             }
 
             function signInWithGoogle() {
-                if (!fbReady || !fbAuth) {
-                    showToast('Conecta a internet o abre desde GitHub Pages');
-                    return;
-                }
+                if (!fbReady || !fbAuth) { showToast('Conecta a internet o abre desde GitHub Pages'); return; }
                 try {
                     var provider = new firebase.auth.GoogleAuthProvider();
                     fbAuth.signInWithPopup(provider).then(function (result) {
@@ -1669,15 +1272,11 @@
                         showToast('Sesión iniciada');
                         pullFromCloud(false);
                     }).catch(function (err) {
-                        var msg = (err && err.code === 'auth/unauthorized-domain')
-                            ? 'Autoriza este dominio en Firebase Auth'
-                            : 'No se pudo iniciar sesión con Google';
+                        var msg = (err && err.code === 'auth/unauthorized-domain') ? 'Autoriza este dominio en Firebase Auth' : 'No se pudo iniciar sesión con Google';
                         updateAccountUI(msg, 'error');
                         showToast(msg);
                     });
-                } catch (e) {
-                    showToast('Error al abrir inicio de sesión');
-                }
+                } catch (e) { showToast('Error al abrir inicio de sesión'); }
             }
 
             function signOutGoogle() {
@@ -1687,12 +1286,8 @@
                         currentUser = null;
                         updateAccountUI('Modo local activo', 'offline');
                         showToast('Sesión cerrada');
-                    }).catch(function () {
-                        showToast('Error al cerrar sesión');
-                    });
-                } catch (e) {
-                    showToast('Error al cerrar sesión');
-                }
+                    }).catch(function () { showToast('Error al cerrar sesión'); });
+                } catch (e) { showToast('Error al cerrar sesión'); }
             }
 
             /* ============================
@@ -1719,9 +1314,7 @@
                     years.sort(function (a, b) { return a - b; });
                 }
                 var html = '';
-                for (var i = 0; i < years.length; i++) {
-                    html += '<option value="' + years[i] + '">' + String(years[i]).slice(-2) + '</option>';
-                }
+                for (var i = 0; i < years.length; i++) html += '<option value="' + years[i] + '">' + String(years[i]).slice(-2) + '</option>';
                 sel.innerHTML = html;
             }
 
@@ -1729,19 +1322,15 @@
                 var html = '';
                 for (var h = 0; h < 24; h++) html += '<option value="' + h + '">' + pad2(h) + '</option>';
                 document.getElementById('input-hour').innerHTML = html;
-
                 html = '';
                 for (var mn = 0; mn < 60; mn++) html += '<option value="' + mn + '">' + pad2(mn) + '</option>';
                 document.getElementById('input-minute').innerHTML = html;
-
                 html = '';
                 for (var d = 1; d <= 31; d++) html += '<option value="' + d + '">' + pad2(d) + '</option>';
                 document.getElementById('input-day').innerHTML = html;
-
                 html = '';
                 for (var m = 0; m < 12; m++) html += '<option value="' + m + '">' + MONTHS_ABBR[m] + '</option>';
                 document.getElementById('input-month').innerHTML = html;
-
                 populateYears();
             }
 
@@ -1755,70 +1344,56 @@
                 document.getElementById('fab-wrap').classList.toggle('hidden', tab !== 'carreras');
             }
 
+            function switchSubtab(sub) {
+                document.getElementById('seg-finanzas').classList.toggle('active', sub === 'finanzas');
+                document.getElementById('seg-estadisticas').classList.toggle('active', sub === 'estadisticas');
+                document.getElementById('subtab-finanzas').classList.toggle('active', sub === 'finanzas');
+                document.getElementById('subtab-estadisticas').classList.toggle('active', sub === 'estadisticas');
+            }
+
             function renderAll() {
                 var today = new Date();
                 var hoyTotal = 0;
                 var mesTotal = 0;
                 var monthRides = [];
-
                 document.getElementById('current-month-title').textContent = MONTHS_FULL[viewMonth] + ' ' + viewYear;
 
                 for (var i = 0; i < rides.length; i++) {
                     var r = rides[i];
                     var d = new Date(r.timestamp);
                     if (isNaN(d.getTime())) continue;
-                    if (d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate()) {
-                        hoyTotal += r.amount;
-                    }
-                    if (d.getFullYear() === viewYear && d.getMonth() === viewMonth) {
-                        mesTotal += r.amount;
-                        monthRides.push(r);
-                    }
+                    if (d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate()) hoyTotal += r.amount;
+                    if (d.getFullYear() === viewYear && d.getMonth() === viewMonth) { mesTotal += r.amount; monthRides.push(r); }
                 }
 
                 document.getElementById('footer-hoy').textContent = formatEuro(hoyTotal);
                 document.getElementById('footer-mes').textContent = formatEuro(mesTotal);
-
                 renderCarreras(monthRides);
                 renderTotales();
+                renderEstadisticas();
             }
 
             function renderCarreras(list) {
                 var empty = document.getElementById('empty-state');
                 var wrap = document.getElementById('rides-list');
-
-                if (list.length === 0) {
-                    empty.classList.add('show');
-                    wrap.innerHTML = '';
-                    return;
-                }
+                if (list.length === 0) { empty.classList.add('show'); wrap.innerHTML = ''; return; }
                 empty.classList.remove('show');
-
-                var sorted = list.slice().sort(function (a, b) {
-                    return new Date(b.timestamp) - new Date(a.timestamp);
-                });
-
+                var sorted = list.slice().sort(function (a, b) { return new Date(b.timestamp) - new Date(a.timestamp); });
                 var pencilSVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
                 var trashSVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>';
-
                 var html = '';
                 for (var i = 0; i < sorted.length; i++) {
                     var r = sorted[i];
                     var d = new Date(r.timestamp);
                     var t = getType(r.typeId);
                     var dateStr = DAYS_ABBR[d.getDay()] + ' ' + pad2(d.getDate()) + ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-                    html += '<div class="ride-card">'
-                        + badgeHTML(t, false)
-                        + '<div class="ride-info">'
-                        +   '<div class="ride-date">' + esc(dateStr) + '</div>'
-                        +   '<div class="ride-type-label">' + esc(t.name) + '</div>'
-                        + '</div>'
+                    html += '<div class="ride-card">' + badgeHTML(t, false)
+                        + '<div class="ride-info"><div class="ride-date">' + esc(dateStr) + '</div><div class="ride-type-label">' + esc(t.name) + '</div></div>'
                         + '<div class="ride-amount">' + formatEuro(r.amount) + '</div>'
                         + '<div class="ride-actions">'
-                        +   '<button type="button" class="icon-btn edit" data-action="edit-ride" data-id="' + esc(r.id) + '" aria-label="Editar">' + pencilSVG + '</button>'
-                        +   '<button type="button" class="icon-btn delete" data-action="delete-ride" data-id="' + esc(r.id) + '" aria-label="Eliminar">' + trashSVG + '</button>'
-                        + '</div>'
-                        + '</div>';
+                        + '<button type="button" class="icon-btn edit" data-action="edit-ride" data-id="' + esc(r.id) + '" aria-label="Editar">' + pencilSVG + '</button>'
+                        + '<button type="button" class="icon-btn delete" data-action="delete-ride" data-id="' + esc(r.id) + '" aria-label="Eliminar">' + trashSVG + '</button>'
+                        + '</div></div>';
                 }
                 wrap.innerHTML = html;
             }
@@ -1827,19 +1402,10 @@
                 var keys = Object.keys(byType);
                 var arr = [];
                 for (var i = 0; i < keys.length; i++) {
-                    var k = keys[i];
-                    var e = byType[k];
-                    arr.push({
-                        id: k,
-                        count: e.count,
-                        total: e.total,
-                        pct: totalCount > 0 ? Math.round((e.count / totalCount) * 100) : 0
-                    });
+                    var k = keys[i], e = byType[k];
+                    arr.push({ id: k, count: e.count, total: e.total, pct: totalCount > 0 ? Math.round((e.count / totalCount) * 100) : 0 });
                 }
-                arr.sort(function (a, b) {
-                    if (b.count !== a.count) return b.count - a.count;
-                    return b.total - a.total;
-                });
+                arr.sort(function (a, b) { return b.count !== a.count ? b.count - a.count : b.total - a.total; });
                 return arr;
             }
 
@@ -1857,16 +1423,11 @@
             function breakdownHTML(stats) {
                 var html = '<div class="breakdown-box"><div class="breakdown-label">Tipos de viaje</div>';
                 for (var i = 0; i < stats.length; i++) {
-                    var s = stats[i];
-                    var t = getType(s.id);
-                    var cText = s.count + (s.count === 1 ? ' carrera' : ' carreras');
-                    html += '<div class="bd-item">'
-                        + '<div class="bd-row">'
-                        +   '<div class="bd-left">' + badgeHTML(t, true) + '<span>' + esc(t.name) + ' <span class="bd-count">(' + cText + ')</span></span></div>'
-                        +   '<div class="bd-right"><span class="bd-pct">' + s.pct + '%</span><span class="bd-val">' + formatEuro(s.total) + '</span></div>'
-                        + '</div>'
-                        + '<div class="progress-track"><div class="progress-fill" style="width:' + s.pct + '%;background:' + esc(t.color || '#1d4ed8') + ';"></div></div>'
-                        + '</div>';
+                    var s = stats[i], t = getType(s.id);
+                    html += '<div class="bd-item"><div class="bd-row">'
+                        + '<div class="bd-left">' + badgeHTML(t, true) + '<span>' + esc(t.name) + ' <span class="bd-count">(' + s.count + (s.count === 1 ? ' carrera' : ' carreras') + ')</span></span></div>'
+                        + '<div class="bd-right"><span class="bd-pct">' + s.pct + '%</span><span class="bd-val">' + formatEuro(s.total) + '</span></div>'
+                        + '</div><div class="progress-track"><div class="progress-fill" style="width:' + s.pct + '%;background:' + esc(t.color || '#1d4ed8') + ';"></div></div></div>';
                 }
                 return html + '</div>';
             }
@@ -1877,92 +1438,238 @@
                     container.innerHTML = '<div class="ride-card" style="justify-content:center;color:var(--text-secondary);">Sin registros todavía.</div>';
                     return;
                 }
-
                 var tree = {};
                 function addMap(map, id, amount) {
                     if (!map[id]) map[id] = { count: 0, total: 0 };
-                    map[id].count++;
-                    map[id].total += amount;
+                    map[id].count++; map[id].total += amount;
                 }
+                for (var i = 0; i < rides.length; i++) {
+                    var r = rides[i], d = new Date(r.timestamp);
+                    if (isNaN(d.getTime())) continue;
+                    var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+                    if (!tree[y]) tree[y] = { count: 0, total: 0, byType: {}, months: {} };
+                    if (!tree[y].months[m]) tree[y].months[m] = { count: 0, total: 0, byType: {}, days: {} };
+                    if (!tree[y].months[m].days[day]) tree[y].months[m].days[day] = { count: 0, total: 0, byType: {}, label: DAYS_ABBR[d.getDay()] + ' ' + day };
+                    tree[y].count++; tree[y].total += r.amount; addMap(tree[y].byType, r.typeId, r.amount);
+                    tree[y].months[m].count++; tree[y].months[m].total += r.amount; addMap(tree[y].months[m].byType, r.typeId, r.amount);
+                    tree[y].months[m].days[day].count++; tree[y].months[m].days[day].total += r.amount; addMap(tree[y].months[m].days[day].byType, r.typeId, r.amount);
+                }
+                var chev = '<svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
+                var years = Object.keys(tree).sort(function (a, b) { return b - a; });
+                var html = '';
+                for (var yi = 0; yi < years.length; yi++) {
+                    var yKey = years[yi], yId = 'y-' + yKey, yData = tree[yKey];
+                    var yStats = calcStats(yData.byType, yData.count);
+                    var months = Object.keys(yData.months).sort(function (a, b) { return b - a; });
+                    var mHtml = '';
+                    for (var mi = 0; mi < months.length; mi++) {
+                        var mKey = months[mi], mId = 'm-' + yKey + '-' + mKey, mData = yData.months[mKey];
+                        var mStats = calcStats(mData.byType, mData.count);
+                        var days = Object.keys(mData.days).sort(function (a, b) { return b - a; });
+                        var dHtml = '';
+                        for (var di = 0; di < days.length; di++) {
+                            var dKey = days[di], dId = 'd-' + yKey + '-' + mKey + '-' + dKey, dData = mData.days[dKey];
+                            var dStats = calcStats(dData.byType, dData.count);
+                            dHtml += '<div class="acc-card acc-day' + (openAccKeys[dId] ? ' open' : '') + '">'
+                                + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + dId + '">'
+                                + '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + esc(dData.label) + '</span>' + top2HTML(dStats) + '</div></div>'
+                                + '<div class="acc-right"><div class="acc-total">' + formatEuro(dData.total) + '</div><div class="acc-count">' + dData.count + (dData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                                + '</button><div class="acc-body">' + breakdownHTML(dStats) + '</div></div>';
+                        }
+                        mHtml += '<div class="acc-card acc-month' + (openAccKeys[mId] ? ' open' : '') + '">'
+                            + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + mId + '">'
+                            + '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + MONTHS_FULL[mKey] + '</span>' + top2HTML(mStats) + '</div></div>'
+                            + '<div class="acc-right"><div class="acc-total">' + formatEuro(mData.total) + '</div><div class="acc-count">' + mData.count + (mData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                            + '</button><div class="acc-body">' + breakdownHTML(mStats) + '<div class="nested-list">' + dHtml + '</div></div></div>';
+                    }
+                    html += '<div class="acc-card acc-year' + (openAccKeys[yId] ? ' open' : '') + '">'
+                        + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + yId + '">'
+                        + '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + yKey + '</span>' + top2HTML(yStats) + '</div></div>'
+                        + '<div class="acc-right"><div class="acc-total">' + formatEuro(yData.total) + '</div><div class="acc-count">' + yData.count + (yData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                        + '</button><div class="acc-body">' + breakdownHTML(yStats) + '<div class="nested-list">' + mHtml + '</div></div></div>';
+                }
+                container.innerHTML = html;
+            }
+
+            /* ============================
+             * ESTADÍSTICAS (Año -> Mes -> Semana Lun-Dom -> Día)
+             * ============================ */
+            function getWeekRangeInMonth(year, month, day) {
+                var d = new Date(year, month, day);
+                var dow = (d.getDay() + 6) % 7; // 0=Lun .. 6=Dom
+                var startDay = day - dow;
+                var endDay = startDay + 6;
+                var lastDayOfMonth = new Date(year, month + 1, 0).getDate();
+                if (startDay < 1) startDay = 1;
+                if (endDay > lastDayOfMonth) endDay = lastDayOfMonth;
+                var sd = new Date(year, month, startDay);
+                var ed = new Date(year, month, endDay);
+                return {
+                    key: startDay + '-' + endDay,
+                    startDay: startDay,
+                    endDay: endDay,
+                    label: DAYS_ABBR[sd.getDay()] + ' ' + startDay + ' – ' + DAYS_ABBR[ed.getDay()] + ' ' + endDay
+                };
+            }
+
+            function renderEstadisticas() {
+                var recWrap = document.getElementById('stats-records-container');
+                var treeWrap = document.getElementById('stats-container');
+                if (rides.length === 0) {
+                    recWrap.innerHTML = '';
+                    treeWrap.innerHTML = '<div class="ride-card" style="justify-content:center;color:var(--text-secondary);">Añade carreras para ver tus estadísticas.</div>';
+                    return;
+                }
+
+                var bestRide = null;
+                var dayTotals = {};
+                var weekTotals = {};
+                var monthTotals = {};
+                var tree = {};
 
                 for (var i = 0; i < rides.length; i++) {
                     var r = rides[i];
                     var d = new Date(r.timestamp);
                     if (isNaN(d.getTime())) continue;
                     var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+                    var wInfo = getWeekRangeInMonth(y, m, day);
 
-                    if (!tree[y]) tree[y] = { count: 0, total: 0, byType: {}, months: {} };
-                    if (!tree[y].months[m]) tree[y].months[m] = { count: 0, total: 0, byType: {}, days: {} };
-                    if (!tree[y].months[m].days[day]) {
-                        tree[y].months[m].days[day] = { count: 0, total: 0, byType: {}, label: DAYS_ABBR[d.getDay()] + ' ' + day };
-                    }
+                    if (!bestRide || r.amount > bestRide.amount) bestRide = r;
 
-                    tree[y].count++; tree[y].total += r.amount; addMap(tree[y].byType, r.typeId, r.amount);
-                    tree[y].months[m].count++; tree[y].months[m].total += r.amount; addMap(tree[y].months[m].byType, r.typeId, r.amount);
-                    tree[y].months[m].days[day].count++; tree[y].months[m].days[day].total += r.amount; addMap(tree[y].months[m].days[day].byType, r.typeId, r.amount);
+                    var dk = y + '-' + m + '-' + day;
+                    if (!dayTotals[dk]) dayTotals[dk] = { total: 0, label: DAYS_ABBR[d.getDay()] + ' ' + day + ' ' + MONTHS_ABBR[m] + ' ' + y };
+                    dayTotals[dk].total += r.amount;
+
+                    var wk = y + '-' + m + '-' + wInfo.key;
+                    if (!weekTotals[wk]) weekTotals[wk] = { total: 0, label: wInfo.label + ' ' + MONTHS_ABBR[m] };
+                    weekTotals[wk].total += r.amount;
+
+                    var mk = y + '-' + m;
+                    if (!monthTotals[mk]) monthTotals[mk] = { total: 0, label: MONTHS_FULL[m] + ' ' + y };
+                    monthTotals[mk].total += r.amount;
+
+                    if (!tree[y]) tree[y] = { total: 0, count: 0, bestRide: null, months: {} };
+                    if (!tree[y].months[m]) tree[y].months[m] = { total: 0, count: 0, bestRide: null, weeks: {} };
+                    if (!tree[y].months[m].weeks[wInfo.key]) tree[y].months[m].weeks[wInfo.key] = { label: wInfo.label, startDay: wInfo.startDay, total: 0, count: 0, bestRide: null, days: {} };
+                    if (!tree[y].months[m].weeks[wInfo.key].days[day]) tree[y].months[m].weeks[wInfo.key].days[day] = { label: DAYS_ABBR[d.getDay()] + ' ' + day, total: 0, count: 0, bestRide: null };
+
+                    var yo = tree[y], mo = yo.months[m], wo = mo.weeks[wInfo.key], dyo = wo.days[day];
+                    yo.total += r.amount; yo.count++; if (!yo.bestRide || r.amount > yo.bestRide.amount) yo.bestRide = r;
+                    mo.total += r.amount; mo.count++; if (!mo.bestRide || r.amount > mo.bestRide.amount) mo.bestRide = r;
+                    wo.total += r.amount; wo.count++; if (!wo.bestRide || r.amount > wo.bestRide.amount) wo.bestRide = r;
+                    dyo.total += r.amount; dyo.count++; if (!dyo.bestRide || r.amount > dyo.bestRide.amount) dyo.bestRide = r;
                 }
+
+                function pickMax(map) {
+                    var best = null, ks = Object.keys(map);
+                    for (var j = 0; j < ks.length; j++) {
+                        if (!best || map[ks[j]].total > best.total) best = map[ks[j]];
+                    }
+                    return best;
+                }
+
+                var bestDay = pickMax(dayTotals);
+                var bestWeek = pickMax(weekTotals);
+                var bestMonth = pickMax(monthTotals);
+                var brType = bestRide ? getType(bestRide.typeId) : null;
+
+                recWrap.innerHTML = '<div class="records-grid">'
+                    + '<div class="record-card highlight">'
+                    + '<div class="record-label">★ Viaje más caro cobrado</div>'
+                    + '<div class="record-val">' + formatEuro(bestRide ? bestRide.amount : 0) + '</div>'
+                    + '<div class="record-sub">' + (brType ? badgeHTML(brType, true) : '') + '<span>' + esc(brType ? brType.name : '') + ' · ' + esc(bestRide ? shortDateLabel(bestRide.timestamp) : '') + '</span></div>'
+                    + '</div>'
+                    + '<div class="record-card"><div class="record-label">Mejor día</div><div class="record-val">' + formatEuro(bestDay ? bestDay.total : 0) + '</div><div class="record-sub">' + esc(bestDay ? bestDay.label : '-') + '</div></div>'
+                    + '<div class="record-card"><div class="record-label">Mejor semana</div><div class="record-val">' + formatEuro(bestWeek ? bestWeek.total : 0) + '</div><div class="record-sub">' + esc(bestWeek ? bestWeek.label : '-') + '</div></div>'
+                    + '<div class="record-card" style="grid-column:span 2;"><div class="record-label">Mejor mes histórico</div><div class="record-val">' + formatEuro(bestMonth ? bestMonth.total : 0) + '</div><div class="record-sub">' + esc(bestMonth ? bestMonth.label : '-') + '</div></div>'
+                    + '</div>';
 
                 var chev = '<svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
                 var years = Object.keys(tree).sort(function (a, b) { return b - a; });
                 var html = '';
 
                 for (var yi = 0; yi < years.length; yi++) {
-                    var yKey = years[yi];
-                    var yId = 'y-' + yKey;
-                    var yData = tree[yKey];
-                    var yStats = calcStats(yData.byType, yData.count);
+                    var yKey = years[yi], yId = 'sy-' + yKey, yData = tree[yKey];
                     var months = Object.keys(yData.months).sort(function (a, b) { return b - a; });
-                    var mHtml = '';
-
-                    for (var mi = 0; mi < months.length; mi++) {
-                        var mKey = months[mi];
-                        var mId = 'm-' + yKey + '-' + mKey;
-                        var mData = yData.months[mKey];
-                        var mStats = calcStats(mData.byType, mData.count);
-                        var days = Object.keys(mData.days).sort(function (a, b) { return b - a; });
-                        var dHtml = '';
-
-                        for (var di = 0; di < days.length; di++) {
-                            var dKey = days[di];
-                            var dId = 'd-' + yKey + '-' + mKey + '-' + dKey;
-                            var dData = mData.days[dKey];
-                            var dStats = calcStats(dData.byType, dData.count);
-
-                            dHtml += '<div class="acc-card acc-day' + (openAccKeys[dId] ? ' open' : '') + '">'
-                                + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + dId + '">'
-                                +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + esc(dData.label) + '</span>' + top2HTML(dStats) + '</div></div>'
-                                +   '<div class="acc-right"><div class="acc-total">' + formatEuro(dData.total) + '</div><div class="acc-count">' + dData.count + (dData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
-                                + '</button>'
-                                + '<div class="acc-body">' + breakdownHTML(dStats) + '</div>'
-                                + '</div>';
-                        }
-
-                        mHtml += '<div class="acc-card acc-month' + (openAccKeys[mId] ? ' open' : '') + '">'
-                            + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + mId + '">'
-                            +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + MONTHS_FULL[mKey] + '</span>' + top2HTML(mStats) + '</div></div>'
-                            +   '<div class="acc-right"><div class="acc-total">' + formatEuro(mData.total) + '</div><div class="acc-count">' + mData.count + (mData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
-                            + '</button>'
-                            + '<div class="acc-body">' + breakdownHTML(mStats) + '<div class="nested-list">' + dHtml + '</div></div>'
-                            + '</div>';
+                    var bestMonthKey = null;
+                    for (var mb = 0; mb < months.length; mb++) {
+                        if (!bestMonthKey || yData.months[months[mb]].total > yData.months[bestMonthKey].total) bestMonthKey = months[mb];
                     }
-
-                    html += '<div class="acc-card acc-year' + (openAccKeys[yId] ? ' open' : '') + '">'
-                        + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + yId + '">'
-                        +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + yKey + '</span>' + top2HTML(yStats) + '</div></div>'
-                        +   '<div class="acc-right"><div class="acc-total">' + formatEuro(yData.total) + '</div><div class="acc-count">' + yData.count + (yData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
-                        + '</button>'
-                        + '<div class="acc-body">' + breakdownHTML(yStats) + '<div class="nested-list">' + mHtml + '</div></div>'
-                        + '</div>';
+                    var mHtml = '';
+                    for (var mi = 0; mi < months.length; mi++) {
+                        var mKey = months[mi], mId = 'sm-' + yKey + '-' + mKey, mData = yData.months[mKey];
+                        var weeks = Object.keys(mData.weeks).sort(function (a, b) { return mData.weeks[b].startDay - mData.weeks[a].startDay; });
+                        var bestWeekKey = null;
+                        for (var wb = 0; wb < weeks.length; wb++) {
+                            if (!bestWeekKey || mData.weeks[weeks[wb]].total > mData.weeks[bestWeekKey].total) bestWeekKey = weeks[wb];
+                        }
+                        var wHtml = '';
+                        for (var wi = 0; wi < weeks.length; wi++) {
+                            var wKey = weeks[wi], wId = 'sw-' + yKey + '-' + mKey + '-' + wKey, wData = mData.weeks[wKey];
+                            var days = Object.keys(wData.days).sort(function (a, b) { return b - a; });
+                            var bestDayKey = null;
+                            for (var db = 0; db < days.length; db++) {
+                                if (!bestDayKey || wData.days[days[db]].total > wData.days[bestDayKey].total) bestDayKey = days[db];
+                            }
+                            var dHtml = '';
+                            for (var di = 0; di < days.length; di++) {
+                                var dKey = days[di], dId = 'sd-' + yKey + '-' + mKey + '-' + wKey + '-' + dKey, dData = wData.days[dKey];
+                                var dbr = dData.bestRide, dbrT = getType(dbr.typeId);
+                                dHtml += '<div class="acc-card acc-day' + (openStatKeys[dId] ? ' open' : '') + '">'
+                                    + '<button type="button" class="acc-header" data-action="toggle-stat" data-key="' + dId + '">'
+                                    + '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + esc(dData.label) + '</span>'
+                                    + (dKey === bestDayKey ? '<div class="acc-top2"><span class="badge-best">★ Mejor día</span></div>' : '')
+                                    + '</div></div>'
+                                    + '<div class="acc-right"><div class="acc-total">' + formatEuro(dData.total) + '</div><div class="acc-count">' + dData.count + (dData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                                    + '</button><div class="acc-body"><div class="stat-mini-box">'
+                                    + '<div class="stat-mini-row"><span class="stat-mini-label">Viaje más caro</span><span class="stat-mini-val">' + formatEuro(dbr.amount) + ' (' + esc(dbrT.name) + ')</span></div>'
+                                    + '</div></div></div>';
+                            }
+                            var wbr = wData.bestRide, wbrT = getType(wbr.typeId);
+                            wHtml += '<div class="acc-card acc-week' + (openStatKeys[wId] ? ' open' : '') + '">'
+                                + '<button type="button" class="acc-header" data-action="toggle-stat" data-key="' + wId + '">'
+                                + '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + esc(wData.label) + '</span>'
+                                + (wKey === bestWeekKey ? '<div class="acc-top2"><span class="badge-best">★ Mejor semana</span></div>' : '')
+                                + '</div></div>'
+                                + '<div class="acc-right"><div class="acc-total">' + formatEuro(wData.total) + '</div><div class="acc-count">' + wData.count + (wData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                                + '</button><div class="acc-body"><div class="stat-mini-box">'
+                                + '<div class="stat-mini-row"><span class="stat-mini-label">Mejor día</span><span class="stat-mini-val">' + esc(wData.days[bestDayKey].label) + ' · ' + formatEuro(wData.days[bestDayKey].total) + '</span></div>'
+                                + '<div class="stat-mini-row"><span class="stat-mini-label">Viaje más caro</span><span class="stat-mini-val">' + formatEuro(wbr.amount) + ' (' + esc(wbrT.name) + ')</span></div>'
+                                + '</div><div class="nested-list">' + dHtml + '</div></div></div>';
+                        }
+                        var mbr = mData.bestRide, mbrT = getType(mbr.typeId);
+                        mHtml += '<div class="acc-card acc-month' + (openStatKeys[mId] ? ' open' : '') + '">'
+                            + '<button type="button" class="acc-header" data-action="toggle-stat" data-key="' + mId + '">'
+                            + '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + MONTHS_FULL[mKey] + '</span>'
+                            + (mKey === bestMonthKey ? '<div class="acc-top2"><span class="badge-best">★ Mejor mes</span></div>' : '')
+                            + '</div></div>'
+                            + '<div class="acc-right"><div class="acc-total">' + formatEuro(mData.total) + '</div><div class="acc-count">' + mData.count + (mData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                            + '</button><div class="acc-body"><div class="stat-mini-box">'
+                            + '<div class="stat-mini-row"><span class="stat-mini-label">Mejor semana</span><span class="stat-mini-val">' + esc(mData.weeks[bestWeekKey].label) + ' · ' + formatEuro(mData.weeks[bestWeekKey].total) + '</span></div>'
+                            + '<div class="stat-mini-row"><span class="stat-mini-label">Viaje más caro</span><span class="stat-mini-val">' + formatEuro(mbr.amount) + ' (' + esc(mbrT.name) + ')</span></div>'
+                            + '</div><div class="nested-list">' + wHtml + '</div></div></div>';
+                    }
+                    var ybr = yData.bestRide, ybrT = getType(ybr.typeId);
+                    html += '<div class="acc-card acc-year' + (openStatKeys[yId] ? ' open' : '') + '">'
+                        + '<button type="button" class="acc-header" data-action="toggle-stat" data-key="' + yId + '">'
+                        + '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + yKey + '</span></div></div>'
+                        + '<div class="acc-right"><div class="acc-total">' + formatEuro(yData.total) + '</div><div class="acc-count">' + yData.count + (yData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                        + '</button><div class="acc-body"><div class="stat-mini-box">'
+                        + '<div class="stat-mini-row"><span class="stat-mini-label">Mejor mes</span><span class="stat-mini-val">' + MONTHS_FULL[bestMonthKey] + ' · ' + formatEuro(yData.months[bestMonthKey].total) + '</span></div>'
+                        + '<div class="stat-mini-row"><span class="stat-mini-label">Viaje más caro</span><span class="stat-mini-val">' + formatEuro(ybr.amount) + ' (' + esc(ybrT.name) + ')</span></div>'
+                        + '</div><div class="nested-list">' + mHtml + '</div></div></div>';
                 }
-                container.innerHTML = html;
+                treeWrap.innerHTML = html;
             }
 
+            /* ============================
+             * FORMULARIO, TIPOS Y CSV
+             * ============================ */
             function renderTypePills() {
                 var html = '';
                 for (var i = 0; i < rideTypes.length; i++) {
                     var t = rideTypes[i];
-                    html += '<button type="button" class="type-pill' + (t.id === selectedTypeId ? ' selected' : '') + '" data-action="select-type" data-id="' + esc(t.id) + '">'
-                        + badgeHTML(t, true) + '<span>' + esc(t.name) + '</span></button>';
+                    html += '<button type="button" class="type-pill' + (t.id === selectedTypeId ? ' selected' : '') + '" data-action="select-type" data-id="' + esc(t.id) + '">' + badgeHTML(t, true) + '<span>' + esc(t.name) + '</span></button>';
                 }
                 document.getElementById('ride-type-pills').innerHTML = html;
             }
@@ -1979,9 +1686,7 @@
                 document.getElementById('input-month').value = viewMonth;
                 document.getElementById('input-year').value = viewYear;
                 var hasDefault = false;
-                for (var i = 0; i < rideTypes.length; i++) {
-                    if (rideTypes[i].id === defaultTypeId) { hasDefault = true; break; }
-                }
+                for (var i = 0; i < rideTypes.length; i++) { if (rideTypes[i].id === defaultTypeId) { hasDefault = true; break; } }
                 selectedTypeId = hasDefault ? defaultTypeId : rideTypes[0].id;
                 keypadCents = '';
                 document.getElementById('keypad-display').textContent = '0,00';
@@ -1991,9 +1696,7 @@
 
             function openEditRide(id) {
                 var ride = null;
-                for (var i = 0; i < rides.length; i++) {
-                    if (rides[i].id === id) { ride = rides[i]; break; }
-                }
+                for (var i = 0; i < rides.length; i++) { if (rides[i].id === id) { ride = rides[i]; break; } }
                 if (!ride) return;
                 editingRideId = ride.id;
                 document.getElementById('modal-ride-title').textContent = 'Editar carrera';
@@ -2015,34 +1718,20 @@
 
             function saveRide() {
                 var amount = parseInt(keypadCents || '0', 10) / 100;
-                if (amount <= 0) {
-                    showToast('Introduce un importe mayor que 0,00 €');
-                    return;
-                }
+                if (amount <= 0) { showToast('Introduce un importe mayor que 0,00 €'); return; }
                 var y = parseInt(document.getElementById('input-year').value, 10);
                 var m = parseInt(document.getElementById('input-month').value, 10);
                 var d = parseInt(document.getElementById('input-day').value, 10);
                 var h = parseInt(document.getElementById('input-hour').value, 10);
                 var mn = parseInt(document.getElementById('input-minute').value, 10);
                 var ts = new Date(y, m, d, h, mn, 0).toISOString();
-
                 if (editingRideId) {
                     for (var i = 0; i < rides.length; i++) {
-                        if (rides[i].id === editingRideId) {
-                            rides[i].typeId = selectedTypeId;
-                            rides[i].amount = amount;
-                            rides[i].timestamp = ts;
-                            break;
-                        }
+                        if (rides[i].id === editingRideId) { rides[i].typeId = selectedTypeId; rides[i].amount = amount; rides[i].timestamp = ts; break; }
                     }
                     showToast('Cambios guardados');
                 } else {
-                    rides.push({
-                        id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-                        typeId: selectedTypeId,
-                        amount: amount,
-                        timestamp: ts
-                    });
+                    rides.push({ id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 1000), typeId: selectedTypeId, amount: amount, timestamp: ts });
                     showToast('Carrera añadida');
                 }
                 storeSet(KEYS.RIDES, rides);
@@ -2057,19 +1746,12 @@
                 var dragSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
                 var starSVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
                 var trashSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
-
                 for (var i = 0; i < rideTypes.length; i++) {
-                    var t = rideTypes[i];
-                    var isDef = t.id === defaultTypeId;
+                    var t = rideTypes[i], isDef = t.id === defaultTypeId;
                     html += '<div class="type-row" data-type-id="' + esc(t.id) + '" data-index="' + i + '">'
                         + '<div class="drag-handle" aria-label="Arrastrar para reordenar">' + dragSVG + '</div>'
-                        + '<div class="type-row-info">'
-                        +   badgeHTML(t, false)
-                        +   '<span class="type-row-name">' + esc(t.name) + '</span>'
-                        + '</div>'
-                        + '<button type="button" class="default-btn' + (isDef ? ' active' : '') + '" data-action="set-default-type" data-id="' + esc(t.id) + '" aria-label="Establecer como predeterminado">'
-                        +   starSVG + '<span>' + (isDef ? 'Predet.' : '') + '</span>'
-                        + '</button>'
+                        + '<div class="type-row-info">' + badgeHTML(t, false) + '<span class="type-row-name">' + esc(t.name) + '</span></div>'
+                        + '<button type="button" class="default-btn' + (isDef ? ' active' : '') + '" data-action="set-default-type" data-id="' + esc(t.id) + '" aria-label="Establecer como predeterminado">' + starSVG + '<span>' + (isDef ? 'Predet.' : '') + '</span></button>'
                         + (!t.predefined ? '<button type="button" class="icon-btn delete" data-action="remove-type" data-id="' + esc(t.id) + '" aria-label="Eliminar tipo personalizado">' + trashSVG + '</button>' : '')
                         + '</div>';
                 }
@@ -2080,18 +1762,14 @@
             function bindDragReorder() {
                 var listEl = document.getElementById('types-manage-list');
                 var handles = listEl.querySelectorAll('.drag-handle');
-
                 function finishDrag() {
                     if (!dragState) return;
-                    var row = dragState.row;
-                    row.classList.remove('dragging');
+                    dragState.row.classList.remove('dragging');
                     var rows = listEl.querySelectorAll('.type-row');
                     var newOrder = [];
                     for (var r = 0; r < rows.length; r++) {
                         var rid = rows[r].getAttribute('data-type-id');
-                        for (var k = 0; k < rideTypes.length; k++) {
-                            if (rideTypes[k].id === rid) { newOrder.push(rideTypes[k]); break; }
-                        }
+                        for (var k = 0; k < rideTypes.length; k++) { if (rideTypes[k].id === rid) { newOrder.push(rideTypes[k]); break; } }
                     }
                     rideTypes = newOrder;
                     storeSet(KEYS.TYPES, rideTypes);
@@ -2100,7 +1778,6 @@
                     renderTypePills();
                     showToast('Orden guardado');
                 }
-
                 function moveDrag(clientY) {
                     if (!dragState) return;
                     var rows = listEl.querySelectorAll('.type-row');
@@ -2108,18 +1785,13 @@
                         var candidate = rows[i];
                         if (candidate === dragState.row) continue;
                         var rect = candidate.getBoundingClientRect();
-                        var mid = rect.top + rect.height / 2;
                         if (clientY >= rect.top && clientY <= rect.bottom) {
-                            if (clientY < mid) {
-                                listEl.insertBefore(dragState.row, candidate);
-                            } else {
-                                listEl.insertBefore(dragState.row, candidate.nextSibling);
-                            }
+                            if (clientY < rect.top + rect.height / 2) listEl.insertBefore(dragState.row, candidate);
+                            else listEl.insertBefore(dragState.row, candidate.nextSibling);
                             break;
                         }
                     }
                 }
-
                 for (var i = 0; i < handles.length; i++) {
                     handles[i].addEventListener('pointerdown', function (e) {
                         e.preventDefault();
@@ -2129,13 +1801,9 @@
                         row.classList.add('dragging');
                         if (this.setPointerCapture) this.setPointerCapture(e.pointerId);
                     });
-                    handles[i].addEventListener('pointermove', function (e) {
-                        if (!dragState) return;
-                        e.preventDefault();
-                        moveDrag(e.clientY);
-                    });
-                    handles[i].addEventListener('pointerup', function () { finishDrag(); });
-                    handles[i].addEventListener('pointercancel', function () { finishDrag(); });
+                    handles[i].addEventListener('pointermove', function (e) { if (!dragState) return; e.preventDefault(); moveDrag(e.clientY); });
+                    handles[i].addEventListener('pointerup', finishDrag);
+                    handles[i].addEventListener('pointercancel', finishDrag);
                 }
             }
 
@@ -2144,163 +1812,115 @@
                 if (!rides.length) { msg.textContent = 'No hay carreras para exportar.'; return; }
                 var csv = 'ID,Fecha,Tipo,Importe\n';
                 for (var i = 0; i < rides.length; i++) {
-                    var r = rides[i];
-                    var t = getType(r.typeId);
+                    var r = rides[i], t = getType(r.typeId);
                     csv += r.id + ',' + r.timestamp + ',"' + t.name.replace(/"/g, '""') + '",' + r.amount.toFixed(2) + '\n';
                 }
                 var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
                 var url = URL.createObjectURL(blob);
                 var a = document.createElement('a');
-                a.href = url;
-                a.download = 'carreras_taxi.csv';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
+                a.href = url; a.download = 'carreras_taxi.csv';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
                 URL.revokeObjectURL(url);
                 msg.textContent = 'Exportadas ' + rides.length + ' carreras.';
             }
 
             /* ============================
-             * INICIALIZACIÓN
+             * INICIALIZACIÓN Y EVENTOS
              * ============================ */
             themeMode = storeGet(KEYS.THEME, 'auto');
             applyTheme(themeMode);
             if (mediaDark && typeof mediaDark.addEventListener === 'function') {
-                mediaDark.addEventListener('change', function () {
-                    if (themeMode === 'auto') applyTheme('auto');
-                });
+                mediaDark.addEventListener('change', function () { if (themeMode === 'auto') applyTheme('auto'); });
             }
-
             rideTypes = storeGet(KEYS.TYPES, null);
-            if (!Array.isArray(rideTypes) || !rideTypes.length) {
-                rideTypes = DEFAULT_TYPES.slice();
-                storeSet(KEYS.TYPES, rideTypes);
-            }
+            if (!Array.isArray(rideTypes) || !rideTypes.length) { rideTypes = DEFAULT_TYPES.slice(); storeSet(KEYS.TYPES, rideTypes); }
             defaultTypeId = storeGet(KEYS.DEFAULT_TYPE, rideTypes[0].id);
             selectedTypeId = defaultTypeId;
-
             rides = storeGet(KEYS.RIDES, []);
             if (!storeGet(KEYS.INIT, false) && (!Array.isArray(rides) || !rides.length)) {
-                rides = sampleRides();
-                storeSet(KEYS.RIDES, rides);
-                storeSet(KEYS.INIT, true);
+                rides = sampleRides(); storeSet(KEYS.RIDES, rides); storeSet(KEYS.INIT, true);
             }
-
             initSelects();
             renderAll();
             initFirebase();
 
-            /* ============================
-             * DELEGACIÓN DE EVENTOS
-             * ============================ */
             document.addEventListener('click', function (e) {
                 var target = e.target.closest('[data-action]');
                 if (!target) return;
                 var action = target.getAttribute('data-action');
-
-                if (action === 'switch-tab') {
-                    switchTab(target.getAttribute('data-tab'));
-                } else if (action === 'prev-month') {
-                    viewMonth--;
-                    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-                    renderAll();
-                } else if (action === 'next-month') {
-                    viewMonth++;
-                    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-                    renderAll();
-                } else if (action === 'new-ride') {
-                    openNewRide();
-                } else if (action === 'edit-ride') {
-                    openEditRide(target.getAttribute('data-id'));
-                } else if (action === 'delete-ride') {
-                    pendingDeleteId = target.getAttribute('data-id');
-                    document.getElementById('dialog-confirm').classList.add('open');
-                } else if (action === 'confirm-delete') {
+                if (action === 'switch-tab') switchTab(target.getAttribute('data-tab'));
+                else if (action === 'switch-subtab') switchSubtab(target.getAttribute('data-subtab'));
+                else if (action === 'prev-month') { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderAll(); }
+                else if (action === 'next-month') { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderAll(); }
+                else if (action === 'new-ride') openNewRide();
+                else if (action === 'edit-ride') openEditRide(target.getAttribute('data-id'));
+                else if (action === 'delete-ride') { pendingDeleteId = target.getAttribute('data-id'); document.getElementById('dialog-confirm').classList.add('open'); }
+                else if (action === 'confirm-delete') {
                     if (pendingDeleteId) {
                         rides = rides.filter(function (r) { return r.id !== pendingDeleteId; });
-                        storeSet(KEYS.RIDES, rides);
-                        pushToCloud(true);
-                        pendingDeleteId = null;
-                        renderAll();
-                        showToast('Carrera eliminada');
+                        storeSet(KEYS.RIDES, rides); pushToCloud(true); pendingDeleteId = null; renderAll(); showToast('Carrera eliminada');
                     }
                     document.getElementById('dialog-confirm').classList.remove('open');
-                } else if (action === 'select-type') {
-                    selectedTypeId = target.getAttribute('data-id');
-                    renderTypePills();
-                } else if (action === 'digit') {
+                }
+                else if (action === 'select-type') { selectedTypeId = target.getAttribute('data-id'); renderTypePills(); }
+                else if (action === 'digit') {
                     var dig = target.getAttribute('data-digit');
                     if (keypadCents.length < 7 && !(keypadCents === '' && dig === '0')) {
                         keypadCents += dig;
                         document.getElementById('keypad-display').textContent = formatPlain(parseInt(keypadCents, 10) / 100);
                     }
-                } else if (action === 'backspace') {
+                }
+                else if (action === 'backspace') {
                     keypadCents = keypadCents.slice(0, -1);
                     document.getElementById('keypad-display').textContent = formatPlain(parseInt(keypadCents || '0', 10) / 100);
-                } else if (action === 'save-ride') {
-                    saveRide();
-                } else if (action === 'toggle-acc') {
+                }
+                else if (action === 'save-ride') saveRide();
+                else if (action === 'toggle-acc') {
                     var key = target.getAttribute('data-key');
                     openAccKeys[key] = !openAccKeys[key];
                     target.parentElement.classList.toggle('open', openAccKeys[key]);
-                } else if (action === 'open-account') {
+                }
+                else if (action === 'toggle-stat') {
+                    var skey = target.getAttribute('data-key');
+                    openStatKeys[skey] = !openStatKeys[skey];
+                    target.parentElement.classList.toggle('open', openStatKeys[skey]);
+                }
+                else if (action === 'open-account') {
                     updateAccountUI(currentUser ? 'Sincronizado en la nube' : 'Modo local activo', currentUser ? '' : 'offline');
                     document.getElementById('dialog-cuenta').classList.add('open');
-                } else if (action === 'google-signin') {
-                    signInWithGoogle();
-                } else if (action === 'google-signout') {
-                    signOutGoogle();
-                } else if (action === 'sync-now') {
-                    pushToCloud(false);
-                } else if (action === 'open-modal' || action === 'open-dialog') {
-                    document.getElementById(target.getAttribute('data-target')).classList.add('open');
-                } else if (action === 'close-modal' || action === 'close-dialog') {
-                    document.getElementById(target.getAttribute('data-target')).classList.remove('open');
-                } else if (action === 'open-types') {
-                    renderTypesManage();
-                    document.getElementById('modal-types').classList.add('open');
-                } else if (action === 'set-theme') {
+                }
+                else if (action === 'google-signin') signInWithGoogle();
+                else if (action === 'google-signout') signOutGoogle();
+                else if (action === 'sync-now') pushToCloud(false);
+                else if (action === 'open-modal' || action === 'open-dialog') document.getElementById(target.getAttribute('data-target')).classList.add('open');
+                else if (action === 'close-modal' || action === 'close-dialog') document.getElementById(target.getAttribute('data-target')).classList.remove('open');
+                else if (action === 'open-types') { renderTypesManage(); document.getElementById('modal-types').classList.add('open'); }
+                else if (action === 'set-theme') {
                     var m = target.getAttribute('data-mode');
-                    storeSet(KEYS.THEME, m);
-                    applyTheme(m);
-                    pushToCloud(true);
-                    showToast('Tema actualizado');
-                } else if (action === 'add-type') {
+                    storeSet(KEYS.THEME, m); applyTheme(m); pushToCloud(true); showToast('Tema actualizado');
+                }
+                else if (action === 'add-type') {
                     var inp = document.getElementById('new-type-name');
                     var col = document.getElementById('new-type-color').value || '#4f46e5';
                     var name = inp.value.trim();
                     if (!name) return;
                     rideTypes.push({ id: 'custom_' + Date.now(), name: name, short: name.slice(0, 3).toUpperCase(), color: col, predefined: false });
-                    storeSet(KEYS.TYPES, rideTypes);
-                    pushToCloud(true);
-                    inp.value = '';
-                    renderTypesManage();
-                    renderTypePills();
-                    showToast('Tipo personalizado añadido');
-                } else if (action === 'set-default-type') {
+                    storeSet(KEYS.TYPES, rideTypes); pushToCloud(true); inp.value = ''; renderTypesManage(); renderTypePills(); showToast('Tipo personalizado añadido');
+                }
+                else if (action === 'set-default-type') {
                     defaultTypeId = target.getAttribute('data-id');
-                    storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
-                    pushToCloud(true);
-                    renderTypesManage();
-                    showToast('Tipo predeterminado actualizado');
-                } else if (action === 'remove-type') {
+                    storeSet(KEYS.DEFAULT_TYPE, defaultTypeId); pushToCloud(true); renderTypesManage(); showToast('Tipo predeterminado actualizado');
+                }
+                else if (action === 'remove-type') {
                     var tid = target.getAttribute('data-id');
                     if (rideTypes.length > 1) {
                         rideTypes = rideTypes.filter(function (t) { return t.id !== tid; });
-                        if (defaultTypeId === tid) {
-                            defaultTypeId = rideTypes[0].id;
-                            storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
-                        }
+                        if (defaultTypeId === tid) { defaultTypeId = rideTypes[0].id; storeSet(KEYS.DEFAULT_TYPE, defaultTypeId); }
                         if (selectedTypeId === tid) selectedTypeId = defaultTypeId;
-                        storeSet(KEYS.TYPES, rideTypes);
-                        pushToCloud(true);
-                        renderTypesManage();
-                        renderTypePills();
-                        showToast('Tipo eliminado');
+                        storeSet(KEYS.TYPES, rideTypes); pushToCloud(true); renderTypesManage(); renderTypePills(); showToast('Tipo eliminado');
                     }
-                } else if (action === 'export-csv') {
-                    exportCSV();
                 }
+                else if (action === 'export-csv') exportCSV();
             });
 
             document.getElementById('csv-input').addEventListener('change', function (e) {
@@ -2315,14 +1935,10 @@
                         if (!line) continue;
                         var parts = line.split(',');
                         if (parts.length < 4) continue;
-                        var ts = parts[1];
-                        var tName = parts[2].replace(/"/g, '').trim();
-                        var amt = parseFloat(parts[3]);
+                        var ts = parts[1], tName = parts[2].replace(/"/g, '').trim(), amt = parseFloat(parts[3]);
                         if (isNaN(amt) || isNaN(Date.parse(ts))) continue;
                         var found = null;
-                        for (var j = 0; j < rideTypes.length; j++) {
-                            if (rideTypes[j].name.toLowerCase() === tName.toLowerCase()) { found = rideTypes[j]; break; }
-                        }
+                        for (var j = 0; j < rideTypes.length; j++) { if (rideTypes[j].name.toLowerCase() === tName.toLowerCase()) { found = rideTypes[j]; break; } }
                         if (!found) {
                             found = { id: 'imp_' + Date.now() + '_' + i, name: tName, short: tName.slice(0, 3).toUpperCase(), color: '#4f46e5', predefined: false };
                             rideTypes.push(found);
@@ -2330,10 +1946,7 @@
                         rides.push({ id: parts[0] || ('r_' + Date.now() + '_' + i), typeId: found.id, amount: amt, timestamp: ts });
                         added++;
                     }
-                    storeSet(KEYS.TYPES, rideTypes);
-                    storeSet(KEYS.RIDES, rides);
-                    pushToCloud(true);
-                    renderAll();
+                    storeSet(KEYS.TYPES, rideTypes); storeSet(KEYS.RIDES, rides); pushToCloud(true); renderAll();
                     document.getElementById('csv-msg').textContent = 'Importadas ' + added + ' carreras.';
                     e.target.value = '';
                 };
@@ -2341,10 +1954,10 @@
             });
         });
     </script>
-</body>
     <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-</script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
 </html>
