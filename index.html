@@ -1866,9 +1866,7 @@
             defaultTypeId = storeGet(KEYS.DEFAULT_TYPE, rideTypes[0].id);
             selectedTypeId = defaultTypeId;
             rides = storeGet(KEYS.RIDES, []);
-            if (!storeGet(KEYS.INIT, false) && (!Array.isArray(rides) || !rides.length)) {
-                rides = sampleRides(); storeSet(KEYS.RIDES, rides); storeSet(KEYS.INIT, true);
-            }
+                        if (!Array.isArray(rides)) rides = [];
             initSelects();
             renderAll();
             initFirebase();
