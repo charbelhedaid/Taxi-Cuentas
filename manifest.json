@@ -3,6 +3,7 @@
   "short_name": "Taxi-Cuentas",
   "description": "Registro diario de carreras de taxi",
   "start_url": "/Taxi-Cuentas/",
+  "scope": "/Taxi-Cuentas/",
   "display": "standalone",
   "background_color": "#f4f6f9",
   "theme_color": "#1d4ed8",
