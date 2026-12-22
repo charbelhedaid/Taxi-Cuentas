@@ -28,8 +28,6 @@
             --blue-border: #bfdbfe;
             --green-primary: #059669;
             --green-light: #ecfdf5;
-            --amber-primary: #d97706;
-            --amber-light: #fef3c7;
             --red-primary: #dc2626;
             --red-light: #fef2f2;
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
@@ -52,8 +50,6 @@
             --blue-border: rgba(59, 130, 246, 0.45);
             --green-primary: #34d399;
             --green-light: rgba(52, 211, 153, 0.14);
-            --amber-primary: #fbbf24;
-            --amber-light: rgba(251, 191, 36, 0.16);
             --red-primary: #f87171;
             --red-light: rgba(239, 68, 68, 0.16);
             --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
@@ -77,7 +73,9 @@
             transition: background-color 0.2s, color 0.2s;
         }
 
-        button, select, input { font-family: inherit; }
+        button, select, input {
+            font-family: inherit;
+        }
 
         button {
             cursor: pointer;
@@ -106,7 +104,9 @@
             flex-direction: column;
             padding: 18px 16px 176px;
         }
-        .tab-view.active { display: flex; }
+        .tab-view.active {
+            display: flex;
+        }
 
         /* Cabeceras */
         .page-title {
@@ -119,130 +119,8 @@
             font-size: 14px;
             color: var(--text-secondary);
             margin-top: 4px;
-            margin-bottom: 14px;
+            margin-bottom: 18px;
         }
-
-        /* Sub-pestañas dentro de Totales (Finanzas / Estadísticas) */
-        .segmented-control {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: var(--bg-surface);
-            padding: 4px;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 16px;
-        }
-        .seg-btn {
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
-        }
-        .seg-btn.active {
-            background: var(--bg-card);
-            color: var(--blue-primary);
-            box-shadow: var(--shadow-sm);
-        }
-        .totales-pane { display: none; }
-        .totales-pane.active { display: block; }
-
-        /* Tarjetas de Récords (Estadísticas) */
-        .records-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        .record-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 12px 14px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .record-card.full {
-            grid-column: span 2;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            border-color: var(--blue-border);
-            background: var(--blue-light);
-        }
-        .record-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-secondary);
-        }
-        .record-value {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-        .record-card.full .record-value {
-            font-size: 20px;
-            color: var(--blue-primary);
-        }
-        .record-sub {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-
-        /* Highlights dentro de cada acordeón de Estadísticas */
-        .stat-highlights {
-            padding-top: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .stat-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 10px 12px;
-        }
-        .stat-row-left {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-        }
-        .stat-row-title {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: var(--text-secondary);
-        }
-        .stat-row-desc {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .stat-row-val {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--amber-primary);
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .stat-row.is-best .stat-row-val { color: var(--green-primary); }
-        .stat-row.is-max .stat-row-val { color: var(--blue-primary); }
 
         .month-nav {
             display: flex;
@@ -287,7 +165,9 @@
             text-align: center;
             padding: 64px 20px;
         }
-        .empty-state.show { display: flex; }
+        .empty-state.show {
+            display: flex;
+        }
         .empty-title {
             font-size: 18px;
             font-weight: 700;
@@ -315,7 +195,10 @@
             gap: 12px;
             box-shadow: var(--shadow-sm);
         }
-        .ride-info { flex: 1; min-width: 0; }
+        .ride-info {
+            flex: 1;
+            min-width: 0;
+        }
         .ride-date {
             font-size: 14px;
             font-weight: 700;
@@ -369,7 +252,11 @@
             overflow: hidden;
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
         }
-        .logo-svg svg { display: block; width: 100%; height: 100%; }
+        .logo-svg svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
         .logo-lg { width: 40px; height: 28px; }
         .logo-sm { width: 30px; height: 21px; border-radius: 5px; }
 
@@ -385,7 +272,9 @@
             z-index: 20;
             pointer-events: none;
         }
-        .fab-wrap.hidden { display: none; }
+        .fab-wrap.hidden {
+            display: none;
+        }
         .fab-btn {
             pointer-events: auto;
             width: 100%;
@@ -454,7 +343,7 @@
             margin-right: 4px;
         }
 
-        /* Acordeones (Finanzas & Estadísticas) */
+        /* Pestaña Totales (Acordeón 3 niveles: Año -> Mes -> Día) */
         .accordion-list {
             display: flex;
             flex-direction: column;
@@ -468,8 +357,7 @@
         }
         .acc-year { background: var(--bg-card); }
         .acc-month { background: var(--bg-app); border-radius: 14px; box-shadow: none; }
-        .acc-week { background: var(--bg-card); border-radius: 13px; box-shadow: none; }
-        .acc-day { background: var(--bg-app); border-radius: 12px; box-shadow: none; }
+        .acc-day { background: var(--bg-card); border-radius: 12px; box-shadow: none; }
         .acc-header {
             width: 100%;
             display: flex;
@@ -502,7 +390,6 @@
         }
         .acc-title { font-size: 16px; font-weight: 800; color: var(--text-primary); }
         .acc-month > .acc-header .acc-title { font-size: 15px; }
-        .acc-week > .acc-header .acc-title { font-size: 14px; font-weight: 700; }
         .acc-day > .acc-header .acc-title { font-size: 14px; font-weight: 700; }
         .acc-top2 { display: flex; flex-wrap: wrap; gap: 4px; }
         .top2-chip {
@@ -518,7 +405,6 @@
         .acc-right { text-align: right; flex-shrink: 0; }
         .acc-total { font-size: 16px; font-weight: 800; color: var(--blue-primary); }
         .acc-month > .acc-header .acc-total { font-size: 15px; color: var(--green-primary); }
-        .acc-week > .acc-header .acc-total { font-size: 14px; color: var(--amber-primary); }
         .acc-day > .acc-header .acc-total { font-size: 14px; color: var(--text-primary); }
         .acc-count { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
         .acc-body {
@@ -985,8 +871,14 @@
             background: var(--green-light);
             color: var(--green-primary);
         }
-        .sync-badge.offline { background: var(--bg-surface); color: var(--text-secondary); }
-        .sync-badge.error { background: var(--red-light); color: var(--red-primary); }
+        .sync-badge.offline {
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+        }
+        .sync-badge.error {
+            background: var(--red-light);
+            color: var(--red-primary);
+        }
         .btn-google {
             width: 100%;
             background: #ffffff;
@@ -1106,7 +998,10 @@
             pointer-events: none;
             transition: opacity 0.25s;
         }
-        html[data-theme="dark"] .toast { background: #f8fafc; color: #0f172a; }
+        html[data-theme="dark"] .toast {
+            background: #f8fafc;
+            color: #0f172a;
+        }
         .toast.show { opacity: 1; }
 
         @media (max-height: 680px) {
@@ -1136,26 +1031,11 @@
             <div id="rides-list" class="rides-list"></div>
         </section>
 
-        <!-- PESTAÑA 2: TOTALES (Finanzas y Estadísticas separadas) -->
+        <!-- PESTAÑA 2: TOTALES (Solo acordeón Año -> Mes -> Día) -->
         <section id="tab-totales" class="tab-view">
             <h1 class="page-title">Totales</h1>
-            <p class="page-subtitle">Finanzas y récords de tus carreras</p>
-
-            <div class="segmented-control">
-                <button type="button" id="seg-finanzas" class="seg-btn active" data-action="switch-totales" data-pane="finanzas">Finanzas</button>
-                <button type="button" id="seg-estadisticas" class="seg-btn" data-action="switch-totales" data-pane="estadisticas">Estadísticas</button>
-            </div>
-
-            <!-- SUB-APARTADO 1: FINANZAS (Año -> Mes -> Día) -->
-            <div id="pane-finanzas" class="totales-pane active">
-                <div id="totales-container" class="accordion-list"></div>
-            </div>
-
-            <!-- SUB-APARTADO 2: ESTADÍSTICAS (Récords + Año -> Mes -> Semana -> Día) -->
-            <div id="pane-estadisticas" class="totales-pane">
-                <div id="stats-records" class="records-grid"></div>
-                <div id="stats-container" class="accordion-list"></div>
-            </div>
+            <p class="page-subtitle">Desglose por año, mes y día</p>
+            <div id="totales-container" class="accordion-list"></div>
         </section>
 
         <!-- PESTAÑA 3: MENÚ -->
@@ -1238,6 +1118,7 @@
                 <label class="field-label">Tipo de viaje</label>
                 <div id="ride-type-pills" class="pills-row"></div>
 
+                <!-- HORA a la izquierda, FECHA a la derecha -->
                 <div class="datetime-grid">
                     <div>
                         <label class="field-label">Hora</label>
@@ -1378,7 +1259,7 @@
             </div>
         </div>
 
-        <!-- DIÁLOGO: MI CUENTA -->
+        <!-- DIÁLOGO: MI CUENTA (Google Sign-In + Firebase Cloud Sync) -->
         <div id="dialog-cuenta" class="dialog-overlay">
             <div class="dialog-card">
                 <h3 class="dialog-title">Mi cuenta</h3>
@@ -1500,13 +1381,19 @@
                     var val = window.localStorage.getItem(key);
                     if (val !== null) return JSON.parse(val);
                 } catch (e) {
-                    if (Object.prototype.hasOwnProperty.call(memoryFallback, key)) return memoryFallback[key];
+                    if (Object.prototype.hasOwnProperty.call(memoryFallback, key)) {
+                        return memoryFallback[key];
+                    }
                 }
                 return fallback;
             }
             function storeSet(key, value) {
                 memoryFallback[key] = value;
-                try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    // Respaldo en memoria activo
+                }
             }
 
             var now = new Date();
@@ -1521,7 +1408,6 @@
             var editingRideId = null;
             var pendingDeleteId = null;
             var openAccKeys = { 'y-2026': true };
-            var openStatsKeys = { 'sy-2026': true };
             var dragState = null;
             var mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -1543,268 +1429,24 @@
                 return { id: id, name: 'Otro', short: 'T', color: '#4f46e5' };
             }
 
-            /* Semana dentro del mes (Lunes a Domingo, respetando semanas cortas) */
-            function getMonthWeekInfo(year, month, day) {
-                var firstDay = new Date(year, month, 1).getDay(); // 0=Dom, 1=Lun...6=Sáb
-                var monOffset = (firstDay === 0) ? 6 : (firstDay - 1); // 0 si es lunes, 6 si es domingo
-                var weekIdx = Math.floor((day + monOffset - 1) / 7); // 0, 1, 2...
-                var startDay = Math.max(1, weekIdx * 7 - monOffset + 1);
-                var daysInMonth = new Date(year, month + 1, 0).getDate();
-                var endDay = Math.min(daysInMonth, (weekIdx + 1) * 7 - monOffset);
-                var label = 'Semana ' + (weekIdx + 1) + ' (' + startDay + '–' + endDay + ' ' + MONTHS_ABBR[month] + ')';
-                if (startDay === endDay) {
-                    label = 'Semana ' + (weekIdx + 1) + ' (' + startDay + ' ' + MONTHS_ABBR[month] + ')';
-                }
-                return { index: weekIdx, start: startDay, end: endDay, label: label };
-            }
-
             function badgeHTML(type, small) {
                 var cls = small ? 'logo-svg logo-sm' : 'logo-svg logo-lg';
                 var id = type && type.id ? type.id : '';
                 var svg = '';
 
                 if (id === 'uber') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#000000"/><text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Uber</text></svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#000000"/>'
+                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Uber</text>'
+                        + '</svg>';
                 } else if (id === 'uber_cancelado') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#000000"/><text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" opacity="0.7" letter-spacing="-0.4">Uber</text><line x1="4" y1="24" x2="36" y2="4" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round"/></svg>';
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#000000"/>'
+                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" opacity="0.7" letter-spacing="-0.4">Uber</text>'
+                        + '<line x1="4" y1="24" x2="36" y2="4" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round"/>'
+                        + '</svg>';
                 } else if (id === 'visa_taxi') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#1A1F71"/><text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic" letter-spacing="0.4">VISA</text></svg>';
-                } else if (id === 'taxi_efectivo') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#FACC15"/><path d="M9 17l2.5-6h11L25 17H9z" fill="#111827"/><rect x="13" y="8.2" width="8" height="2.6" rx="1" fill="#111827"/><rect x="7" y="17" width="20" height="4.5" rx="1.5" fill="#111827"/><circle cx="12" cy="22" r="2" fill="#111827"/><circle cx="22" cy="22" r="2" fill="#111827"/><rect x="23" y="14" width="14" height="10" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/><text x="30" y="21.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8" font-weight="900">€</text></svg>';
-                } else if (id === 'cabify') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#7145D6"/><text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11" font-weight="900" letter-spacing="-0.3">Cabify</text></svg>';
-                } else if (id === 'cabify_efectivo') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#7145D6"/><text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">C</text><rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/><text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text></svg>';
-                } else if (id === 'free_now') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#E1251B"/><text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.2">FN</text></svg>';
-                } else if (id === 'free_now_efectivo') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#E1251B"/><text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text><rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/><text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text></svg>';
-                } else if (id === 'free_now_taximetro') {
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="#E1251B"/><text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text><rect x="22" y="11" width="15" height="12" rx="2" fill="#FACC15" stroke="#111827" stroke-width="1"/><rect x="24" y="13.5" width="11" height="4.5" rx="1" fill="#111827"/><circle cx="26" cy="20.5" r="1.1" fill="#111827"/><circle cx="29.5" cy="20.5" r="1.1" fill="#111827"/><circle cx="33" cy="20.5" r="1.1" fill="#111827"/></svg>';
-                } else {
-                    var label = type.short || (type.name || 'T').slice(0, 3).toUpperCase();
-                    var bg = esc(type.color || '#4f46e5');
-                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="28" fill="' + bg + '"/><text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">' + esc(label) + '</text></svg>';
-                }
-                return '<span class="' + cls + '">' + svg + '</span>';
-            }
-
-            var toastTimer = null;
-            function showToast(msg) {
-                var el = document.getElementById('toast');
-                el.textContent = msg;
-                el.classList.add('show');
-                if (toastTimer) clearTimeout(toastTimer);
-                toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
-            }
-
-            function applyTheme(mode) {
-                themeMode = mode || 'auto';
-                var resolved = themeMode === 'auto'
-                    ? ((mediaDark && mediaDark.matches) ? 'dark' : 'light')
-                    : themeMode;
-                document.documentElement.setAttribute('data-theme', resolved);
-
-                var labelMap = { light: 'Desactivado', dark: 'Activado', auto: 'Automático' };
-                var statusEl = document.getElementById('theme-status-label');
-                if (statusEl) statusEl.textContent = labelMap[themeMode] || 'Automático';
-
-                var btns = document.querySelectorAll('.theme-choice');
-                for (var i = 0; i < btns.length; i++) {
-                    btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === themeMode);
-                }
-            }
-
-            /* ============================
-             * FIREBASE AUTH & FIRESTORE SYNC
-             * ============================ */
-            function updateAccountUI(statusText, statusClass) {
-                var outBox = document.getElementById('account-logged-out');
-                var inBox = document.getElementById('account-logged-in');
-                var menuSub = document.getElementById('menu-account-sub');
-
-                if (currentUser) {
-                    outBox.style.display = 'none';
-                    inBox.style.display = 'block';
-                    document.getElementById('account-name').textContent = currentUser.displayName || 'Conductor';
-                    document.getElementById('account-email').textContent = currentUser.email || '';
-                    document.getElementById('account-avatar').src = currentUser.photoURL || 'https://placehold.co/96x96/eff6ff/1d4ed8?text=U';
-                    var badgeIn = document.getElementById('sync-status-in');
-                    badgeIn.textContent = statusText || 'Sincronizado en la nube';
-                    badgeIn.className = 'sync-badge' + (statusClass ? ' ' + statusClass : '');
-                    menuSub.textContent = currentUser.email || 'Sincronizado con Google';
-                } else {
-                    outBox.style.display = 'block';
-                    inBox.style.display = 'none';
-                    var badgeOut = document.getElementById('sync-status-out');
-                    badgeOut.textContent = statusText || 'Modo local activo';
-                    badgeOut.className = 'sync-badge ' + (statusClass || 'offline');
-                    menuSub.textContent = 'Iniciar sesión con Google y sincronizar';
-                }
-            }
-
-            function pushToCloud(silent) {
-                if (!fbReady || !fbDb || !currentUser || isSyncing) return;
-                isSyncing = true;
-                updateAccountUI('Guardando en la nube...', 'offline');
-                try {
-                    fbDb.collection('users').doc(currentUser.uid).set({
-                        rides: rides,
-                        rideTypes: rideTypes,
-                        defaultTypeId: defaultTypeId,
-                        themeMode: themeMode,
-                        updatedAt: new Date().toISOString()
-                    }).then(function () {
-                        isSyncing = false;
-                        updateAccountUI('Sincronizado en la nube', '');
-                        if (!silent) showToast('Sincronizado con Google');
-                    }).catch(function () {
-                        isSyncing = false;
-                        updateAccountUI('Error al guardar (respaldo local activo)', 'error');
-                        if (!silent) showToast('Error al sincronizar');
-                    });
-                } catch (e) {
-                    isSyncing = false;
-                    updateAccountUI('Sin conexión (respaldo local)', 'offline');
-                }
-            }
-
-            function pullFromCloud(silent) {
-                if (!fbReady || !fbDb || !currentUser) return;
-                updateAccountUI('Comprobando nube...', 'offline');
-                try {
-                    fbDb.collection('users').doc(currentUser.uid).get().then(function (doc) {
-                        if (doc && doc.exists) {
-                            var data = doc.data() || {};
-                            if (Array.isArray(data.rides)) {
-                                rides = data.rides;
-                                storeSet(KEYS.RIDES, rides);
-                                storeSet(KEYS.INIT, true);
-                            }
-                            if (Array.isArray(data.rideTypes) && data.rideTypes.length) {
-                                rideTypes = data.rideTypes;
-                                storeSet(KEYS.TYPES, rideTypes);
-                            }
-                            if (data.defaultTypeId) {
-                                defaultTypeId = data.defaultTypeId;
-                                storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
-                            }
-                            if (data.themeMode) {
-                                themeMode = data.themeMode;
-                                storeSet(KEYS.THEME, themeMode);
-                                applyTheme(themeMode);
-                            }
-                            renderAll();
-                            renderTypesManage();
-                            updateAccountUI('Sincronizado en la nube', '');
-                            if (!silent) showToast('Datos cargados desde la nube');
-                        } else {
-                            pushToCloud(true);
-                            if (!silent) showToast('Copia inicial creada en la nube');
-                        }
-                    }).catch(function () {
-                        updateAccountUI('Sin conexión (modo local)', 'error');
-                        if (!silent) showToast('No se pudo conectar a la nube');
-                    });
-                } catch (e) {
-                    updateAccountUI('Modo local activo', 'offline');
-                }
-            }
-
-            function initFirebase() {
-                try {
-                    if (typeof window.firebase === 'undefined' || !window.firebase.initializeApp) {
-                        updateAccountUI('Firebase no disponible (modo local)', 'offline');
-                        return;
-                    }
-                    if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
-                    fbAuth = firebase.auth();
-                    fbDb = firebase.firestore();
-                    fbReady = true;
-
-                    fbAuth.onAuthStateChanged(function (user) {
-                        currentUser = user || null;
-                        if (currentUser) {
-                            updateAccountUI('Conectado, sincronizando...', 'offline');
-                            pullFromCloud(true);
-                        } else {
-                            updateAccountUI('Modo local activo', 'offline');
-                        }
-                    });
-                } catch (e) {
-                    fbReady = false;
-                    updateAccountUI('Modo local activo', 'offline');
-                }
-            }
-
-            function signInWithGoogle() {
-                if (!fbReady || !fbAuth) {
-                    showToast('Conecta a internet o abre desde GitHub Pages');
-                    return;
-                }
-                try {
-                    var provider = new firebase.auth.GoogleAuthProvider();
-                    fbAuth.signInWithPopup(provider).then(function (result) {
-                        currentUser = result.user || null;
-                        showToast('Sesión iniciada');
-                        pullFromCloud(false);
-                    }).catch(function (err) {
-                        var msg = (err && err.code === 'auth/unauthorized-domain')
-                            ? 'Autoriza este dominio en Firebase Auth'
-                            : 'No se pudo iniciar sesión con Google';
-                        updateAccountUI(msg, 'error');
-                        showToast(msg);
-                    });
-                } catch (e) {
-                    showToast('Error al abrir inicio de sesión');
-                }
-            }
-
-            function signOutGoogle() {
-                if (!fbReady || !fbAuth) return;
-                try {
-                    fbAuth.signOut().then(function () {
-                        currentUser = null;
-                        updateAccountUI('Modo local activo', 'offline');
-                        showToast('Sesión cerrada');
-                    }).catch(function () { showToast('Error al cerrar sesión'); });
-                } catch (e) { showToast('Error al cerrar sesión'); }
-            }
-
-            /* ============================
-             * DATOS Y RENDERIZADO
-             * ============================ */
-            function sampleRides() {
-                return [
-                    { id: 's1', typeId: 'uber', amount: 14.50, timestamp: new Date(2026, 11, 21, 9, 25, 0).toISOString() },
-                    { id: 's2', typeId: 'visa_taxi', amount: 8.80, timestamp: new Date(2026, 11, 21, 12, 10, 0).toISOString() },
-                    { id: 's3', typeId: 'taxi_efectivo', amount: 12.00, timestamp: new Date(2026, 11, 21, 16, 40, 0).toISOString() },
-                    { id: 's4', typeId: 'cabify', amount: 18.20, timestamp: new Date(2026, 11, 20, 20, 15, 0).toISOString() },
-                    { id: 's5', typeId: 'free_now', amount: 22.40, timestamp: new Date(2026, 10, 28, 10, 30, 0).toISOString() },
-                    { id: 's6', typeId: 'free_now_taximetro', amount: 11.60, timestamp: new Date(2026, 10, 27, 14, 5, 0).toISOString() }
-                ];
-            }
-
-            function populateYears(extraYear) {
-                var sel = document.getElementById('input-year');
-                var cy = new Date().getFullYear();
-                var years = [];
-                for (var y = cy - 5; y <= cy + 15; y++) years.push(y);
-                if (typeof extraYear === 'number' && !isNaN(extraYear) && years.indexOf(extraYear) === -1) {
-                    years.push(extraYear);
-                    years.sort(function (a, b) { return a - b; });
-                }
-                var html = '';
-                for (var i = 0; i < years.length; i++) {
-                    html += '<option value="' + years[i] + '">' + String(years[i]).slice(-2) + '</option>';
-                }
-                sel.innerHTML = html;
-            }
-
-            function initSelects() {
-                var html = '';
-                for (var h = 0; h < 24; h++) html += '<option value="' + h + '">' + pad2(h) + '</option>';
-                document.getElementById('input-hour').innerHTML = html;
-
-                html = '';
-                for (var mn = 0; mn
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#1A1F71"/>'
+                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic" letter-spacing="0.4">VISA</text>'
+                        +
