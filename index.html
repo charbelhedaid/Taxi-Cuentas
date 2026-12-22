@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Registro de Carreras</title>
+    <!-- Firebase Compat SDKs (loaded safely; app falls back to localStorage if offline/blocked) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <style>
+        /* Variables de Tema Claro y Oscuro */
+        :root, html[data-theme="light"] {
+            --bg-app: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-surface: #f1f5f9;
+            --bg-surface-hover: #e2e8f0;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border-color: #e5e7eb;
+            --blue-primary: #1d4ed8;
+            --blue-dark: #1e40af;
+            --blue-light: #eff6ff;
+            --blue-border: #bfdbfe;
+            --green-primary: #059669;
+            --green-light: #ecfdf5;
+            --red-primary: #dc2626;
+            --red-light: #fef2f2;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 6px 16px rgba(29, 78, 216, 0.28);
+            --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.18);
+        }
+
+        html[data-theme="dark"] {
+            --bg-app: #0f172a;
+            --bg-card: #1e293b;
+            --bg-surface: #334155;
+            --bg-surface-hover: #475569;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #334155;
+            --blue-primary: #3b82f6;
+            --blue-dark: #2563eb;
+            --blue-light: rgba(59, 130, 246, 0.18);
+            --blue-border: rgba(59, 130, 246, 0.45);
+            --green-primary: #34d399;
+            --green-light: rgba(52, 211, 153, 0.14);
+            --red-primary: #f87171;
+            --red-light: rgba(239, 68, 68, 0.16);
+            --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 6px 16px rgba(59, 130, 246, 0.32);
+            --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        button, select, input {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: inherit;
+            touch-action: manipulation;
+        }
+
+        /* Contenedor Principal Móvil */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100%;
+            margin: 0 auto;
+            background-color: var(--bg-app);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Vistas de Pestañas */
+        .tab-view {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            padding: 18px 16px 176px;
+        }
+        .tab-view.active {
+            display: flex;
+        }
+
+        /* Cabeceras */
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            margin-bottom: 18px;
+        }
+
+        .month-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .month-title {
+            flex: 1;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        .arrow-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+        .arrow-btn:active {
+            background: var(--bg-surface-hover);
+            transform: scale(0.94);
+        }
+
+        /* Estado Vacío */
+        .empty-state {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 64px 20px;
+        }
+        .empty-state.show {
+            display: flex;
+        }
+        .empty-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .empty-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Lista de Carreras */
+        .rides-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ride-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px 10px 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .ride-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .ride-date {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .ride-type-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ride-amount {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .ride-actions {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+        .icon-btn.edit:active, .icon-btn.edit:hover {
+            color: var(--blue-primary);
+            background: var(--blue-light);
+        }
+        .icon-btn.delete:active, .icon-btn.delete:hover {
+            color: var(--red-primary);
+            background: var(--red-light);
+        }
+
+        /* Logos SVG */
+        .logo-svg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+        }
+        .logo-svg svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .logo-lg { width: 40px; height: 28px; }
+        .logo-sm { width: 30px; height: 21px; border-radius: 5px; }
+
+        /* Botón Flotante (+ Nueva carrera) */
+        .fab-wrap {
+            position: fixed;
+            bottom: 112px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            padding: 0 18px;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .fab-wrap.hidden {
+            display: none;
+        }
+        .fab-btn {
+            pointer-events: auto;
+            width: 100%;
+            background: var(--blue-primary);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 15px 20px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+        }
+        .fab-btn:active {
+            background: var(--blue-dark);
+            transform: scale(0.98);
+        }
+
+        /* Barra Inferior Fija */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            z-index: 30;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 6px 8px 4px;
+        }
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .nav-btn.active {
+            color: var(--blue-primary);
+            font-weight: 800;
+        }
+        .summary-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 18px 10px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .summary-strip span {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        /* Pestaña Totales (Acordeón 3 niveles: Año -> Mes -> Día) */
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .acc-card {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .acc-year { background: var(--bg-card); }
+        .acc-month { background: var(--bg-app); border-radius: 14px; box-shadow: none; }
+        .acc-day { background: var(--bg-card); border-radius: 12px; box-shadow: none; }
+        .acc-header {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 14px;
+            text-align: left;
+        }
+        .acc-header:active { background: var(--bg-surface-hover); }
+        .acc-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .acc-chevron {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--text-secondary);
+            transition: transform 0.2s;
+        }
+        .acc-card.open > .acc-header .acc-chevron { transform: rotate(90deg); }
+        .acc-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        .acc-title { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+        .acc-month > .acc-header .acc-title { font-size: 15px; }
+        .acc-day > .acc-header .acc-title { font-size: 14px; font-weight: 700; }
+        .acc-top2 { display: flex; flex-wrap: wrap; gap: 4px; }
+        .top2-chip {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 2px 7px;
+            white-space: nowrap;
+        }
+        .acc-right { text-align: right; flex-shrink: 0; }
+        .acc-total { font-size: 16px; font-weight: 800; color: var(--blue-primary); }
+        .acc-month > .acc-header .acc-total { font-size: 15px; color: var(--green-primary); }
+        .acc-day > .acc-header .acc-total { font-size: 14px; color: var(--text-primary); }
+        .acc-count { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+        .acc-body {
+            display: none;
+            padding: 0 14px 14px;
+            border-top: 1px solid var(--border-color);
+        }
+        .acc-card.open > .acc-body { display: block; }
+
+        /* Desglose por Tipo con Barra de Progreso */
+        .breakdown-box {
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .breakdown-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+        }
+        .bd-item { display: flex; flex-direction: column; gap: 4px; }
+        .bd-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .bd-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 0;
+        }
+        .bd-count { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
+        .bd-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .bd-pct {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--blue-primary);
+            background: var(--blue-light);
+            border: 1px solid var(--blue-border);
+            border-radius: 999px;
+            padding: 1px 6px;
+            min-width: 38px;
+            text-align: center;
+        }
+        .bd-val {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+            min-width: 62px;
+            text-align: right;
+        }
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-surface);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill { height: 100%; border-radius: 999px; }
+        .nested-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* Tarjetas de Menú y Ajustes */
+        .menu-list { display: flex; flex-direction: column; gap: 12px; }
+        .menu-card {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            box-shadow: var(--shadow-sm);
+        }
+        .menu-card:active { background: var(--bg-surface-hover); }
+        .menu-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .menu-text { flex: 1; min-width: 0; }
+        .menu-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+        .menu-desc { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+        /* Modales Pantalla Completa */
+        .modal-full {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--bg-app);
+            z-index: 50;
+            flex-direction: column;
+        }
+        .modal-full.sub-modal { z-index: 55; }
+        .modal-full.open { display: flex; }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px 12px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .modal-title { font-size: 19px; font-weight: 800; color: var(--text-primary); }
+        .modal-action-link {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--blue-primary);
+            padding: 6px 8px;
+        }
+        .modal-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 16px 32px;
+        }
+
+        /* Formulario de Teclado Numérico */
+        .ride-form-top {
+            background: var(--bg-card);
+            padding: 12px 16px 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .pills-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .pills-row::-webkit-scrollbar { display: none; }
+        .type-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--bg-surface);
+            border: 2px solid transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .type-pill.selected {
+            border-color: var(--blue-primary);
+            background: var(--blue-light);
+            color: var(--blue-primary);
+        }
+        .datetime-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 10px;
+        }
+        .select-row { display: flex; align-items: center; gap: 4px; }
+        .form-select {
+            flex: 1;
+            min-width: 0;
+            background: var(--bg-app);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 8px 4px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .time-sep { font-weight: 800; color: var(--text-secondary); }
+
+        .amount-screen {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            min-height: 76px;
+        }
+        .amount-currency {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-right: 6px;
+        }
+        .amount-value {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 0 14px 12px;
+        }
+        .keypad-btn {
+            height: 60px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .keypad-btn:active {
+            background: var(--bg-surface-hover);
+            transform: scale(0.96);
+        }
+        .keypad-btn.backspace { color: var(--blue-primary); }
+        .modal-footer {
+            padding: 0 14px 18px;
+            padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+        }
+        .btn-primary {
+            width: 100%;
+            background: var(--blue-primary);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary:active { background: var(--blue-dark); }
+
+        /* Selector de Modo Oscuro */
+        .theme-choice {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        .theme-choice.active {
+            border-color: var(--blue-primary);
+            background: var(--blue-light);
+        }
+        .theme-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            flex-shrink: 0;
+        }
+        .theme-choice.active .theme-check {
+            background: var(--blue-primary);
+            border-color: var(--blue-primary);
+            color: #ffffff;
+        }
+
+        /* Gestión de Tipos de Viaje */
+        .types-hint {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .type-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 10px 10px 8px;
+            margin-bottom: 8px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .type-row.dragging {
+            opacity: 0.92;
+            border-color: var(--blue-primary);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.02);
+            z-index: 10;
+            position: relative;
+        }
+        .drag-handle {
+            width: 30px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            cursor: grab;
+            touch-action: none;
+            flex-shrink: 0;
+        }
+        .drag-handle:active { cursor: grabbing; color: var(--blue-primary); }
+        .type-row-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .type-row-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .default-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        .default-btn.active {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.16);
+            color: #d97706;
+        }
+        html[data-theme="dark"] .default-btn.active { color: #fbbf24; }
+        .custom-type-card {
+            background: var(--bg-card);
+            border: 1px dashed var(--blue-border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 16px;
+        }
+        .custom-type-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--blue-primary);
+            margin-bottom: 4px;
+        }
+        .custom-type-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        .add-type-form { display: flex; gap: 8px; align-items: center; }
+        .text-input {
+            flex: 1;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 14px;
+            min-width: 0;
+        }
+        .color-input {
+            width: 44px;
+            height: 42px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-card);
+            padding: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .btn-add-type {
+            background: var(--blue-primary);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 11px 16px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Cuenta Google / Cloud Sync UI */
+        .account-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .account-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--blue-light);
+            border: 2px solid var(--blue-border);
+            flex-shrink: 0;
+        }
+        .account-meta { flex: 1; min-width: 0; }
+        .account-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .account-email {
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            background: var(--green-light);
+            color: var(--green-primary);
+        }
+        .sync-badge.offline {
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+        }
+        .sync-badge.error {
+            background: var(--red-light);
+            color: var(--red-primary);
+        }
+        .btn-google {
+            width: 100%;
+            background: #ffffff;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 10px;
+        }
+        .btn-google:active { background: #f3f4f6; }
+        html[data-theme="dark"] .btn-google {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        /* Diálogos */
+        .dialog-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.58);
+            z-index: 60;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .dialog-overlay.open { display: flex; }
+        .dialog-card {
+            width: 100%;
+            max-width: 380px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--shadow-lg);
+        }
+        .dialog-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+        .dialog-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .dialog-btns { display: flex; gap: 10px; }
+        .btn-secondary {
+            width: 100%;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 12px;
+            border-radius: 14px;
+        }
+        .btn-danger {
+            width: 100%;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 12px;
+            border-radius: 14px;
+        }
+        .btn-teal {
+            width: 100%;
+            background: #0d9488;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 13px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .file-btn {
+            width: 100%;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 13px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111827;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: var(--shadow-lg);
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+        html[data-theme="dark"] .toast {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .toast.show { opacity: 1; }
+
+        @media (max-height: 680px) {
+            .keypad-btn { height: 50px; font-size: 20px; }
+            .amount-value { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- PESTAÑA 1: CARRERAS -->
+        <section id="tab-carreras" class="tab-view active">
+            <div class="month-nav">
+                <button type="button" class="arrow-btn" data-action="prev-month" aria-label="Mes anterior">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <h1 id="current-month-title" class="month-title">Diciembre 2026</h1>
+                <button type="button" class="arrow-btn" data-action="next-month" aria-label="Mes siguiente">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+                <p class="empty-title">No hay carreras este mes</p>
+                <p class="empty-sub">Pulse el botón + para añadir la primera</p>
+            </div>
+            <div id="rides-list" class="rides-list"></div>
+        </section>
+
+        <!-- PESTAÑA 2: TOTALES (Solo acordeón Año -> Mes -> Día) -->
+        <section id="tab-totales" class="tab-view">
+            <h1 class="page-title">Totales</h1>
+            <p class="page-subtitle">Desglose por año, mes y día</p>
+            <div id="totales-container" class="accordion-list"></div>
+        </section>
+
+        <!-- PESTAÑA 3: MENÚ (Sin Historial) -->
+        <section id="tab-menu" class="tab-view">
+            <h1 class="page-title">Menú</h1>
+            <p class="page-subtitle">Configuración y gestión de datos</p>
+            <div class="menu-list">
+                <button type="button" class="menu-card" data-action="open-account">
+                    <div class="menu-icon" style="background:rgba(249,115,22,0.14);color:#f97316;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                    </div>
+                    <div class="menu-text">
+                        <div class="menu-title">Mi cuenta</div>
+                        <div id="menu-account-sub" class="menu-desc">Iniciar sesión con Google y sincronizar</div>
+                    </div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+
+                <button type="button" class="menu-card" data-action="open-dialog" data-target="dialog-import-export">
+                    <div class="menu-icon" style="background:rgba(13,148,136,0.14);color:#14b8a6;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                    </div>
+                    <div class="menu-text">
+                        <div class="menu-title">Importar y exportar</div>
+                        <div class="menu-desc">Intercambia datos con Excel y Google Sheets</div>
+                    </div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+
+                <button type="button" class="menu-card" data-action="open-modal" data-target="modal-ajustes">
+                    <div class="menu-icon" style="background:rgba(59,130,246,0.14);color:#3b82f6;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </div>
+                    <div class="menu-text">
+                        <div class="menu-title">Ajustes</div>
+                        <div class="menu-desc">Modo oscuro y tipos de viaje</div>
+                    </div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- BOTÓN FLOTANTE: + Nueva carrera -->
+        <div id="fab-wrap" class="fab-wrap">
+            <button type="button" class="fab-btn" data-action="new-ride">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Nueva carrera</span>
+            </button>
+        </div>
+
+        <!-- BARRA INFERIOR FIJA -->
+        <nav class="bottom-bar">
+            <div class="nav-tabs">
+                <button type="button" id="nav-carreras" class="nav-btn active" data-action="switch-tab" data-tab="carreras">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>
+                    <span>Carreras</span>
+                </button>
+                <button type="button" id="nav-totales" class="nav-btn" data-action="switch-tab" data-tab="totales">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Totales</span>
+                </button>
+                <button type="button" id="nav-menu" class="nav-btn" data-action="switch-tab" data-tab="menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                    <span>Menú</span>
+                </button>
+            </div>
+            <div class="summary-strip">
+                <div><span>Hoy:</span><strong id="footer-hoy">0,00 €</strong></div>
+                <div><span>Mes:</span><strong id="footer-mes">0,00 €</strong></div>
+            </div>
+        </nav>
+
+        <!-- MODAL TECLADO NUMÉRICO (Nueva / Editar carrera) -->
+        <div id="modal-ride" class="modal-full">
+            <div class="modal-header">
+                <h2 id="modal-ride-title" class="modal-title">Nueva carrera</h2>
+                <button type="button" class="modal-action-link" data-action="close-modal" data-target="modal-ride">Cerrar</button>
+            </div>
+            <div class="ride-form-top">
+                <label class="field-label">Tipo de viaje</label>
+                <div id="ride-type-pills" class="pills-row"></div>
+
+                <!-- HORA a la izquierda, FECHA a la derecha -->
+                <div class="datetime-grid">
+                    <div>
+                        <label class="field-label">Hora</label>
+                        <div class="select-row">
+                            <select id="input-hour" class="form-select"></select>
+                            <span class="time-sep">:</span>
+                            <select id="input-minute" class="form-select"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">Fecha</label>
+                        <div class="select-row">
+                            <select id="input-day" class="form-select"></select>
+                            <select id="input-month" class="form-select"></select>
+                            <select id="input-year" class="form-select"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="amount-screen">
+                <span class="amount-currency">€</span>
+                <span id="keypad-display" class="amount-value">0,00</span>
+            </div>
+
+            <div class="keypad-grid">
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="1">1</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="2">2</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="3">3</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="4">4</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="5">5</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="6">6</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="7">7</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="8">8</button>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="9">9</button>
+                <div></div>
+                <button type="button" class="keypad-btn" data-action="digit" data-digit="0">0</button>
+                <button type="button" class="keypad-btn backspace" data-action="backspace" aria-label="Borrar">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+                </button>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="modal-ride-submit" class="btn-primary" data-action="save-ride">Agregar</button>
+            </div>
+        </div>
+
+        <!-- MODAL AJUSTES (Dividido en 2 opciones, sin borrar todo) -->
+        <div id="modal-ajustes" class="modal-full">
+            <div class="modal-header">
+                <h2 class="modal-title">Ajustes</h2>
+                <button type="button" class="modal-action-link" data-action="close-modal" data-target="modal-ajustes">Cerrar</button>
+            </div>
+            <div class="modal-scroll">
+                <div class="menu-list">
+                    <button type="button" class="menu-card" data-action="open-modal" data-target="modal-theme">
+                        <div class="menu-icon" style="background:rgba(99,102,241,0.14);color:#6366f1;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </div>
+                        <div class="menu-text">
+                            <div class="menu-title">Modo oscuro</div>
+                            <div id="theme-status-label" class="menu-desc">Automático</div>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+
+                    <button type="button" class="menu-card" data-action="open-types">
+                        <div class="menu-icon" style="background:rgba(16,185,129,0.14);color:#10b981;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        </div>
+                        <div class="menu-text">
+                            <div class="menu-title">Tipos de viaje</div>
+                            <div class="menu-desc">Ordenar, elegir predeterminado y añadir</div>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB-MODAL MODO OSCURO -->
+        <div id="modal-theme" class="modal-full sub-modal">
+            <div class="modal-header">
+                <button type="button" class="modal-action-link" data-action="close-modal" data-target="modal-theme">‹ Ajustes</button>
+                <h2 class="modal-title">Modo oscuro</h2>
+                <div style="width:64px;"></div>
+            </div>
+            <div class="modal-scroll">
+                <button type="button" class="theme-choice" data-action="set-theme" data-mode="light">
+                    <div>
+                        <div class="menu-title">Desactivado</div>
+                        <div class="menu-desc">Mantener tema claro siempre</div>
+                    </div>
+                    <span class="theme-check">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                </button>
+                <button type="button" class="theme-choice" data-action="set-theme" data-mode="dark">
+                    <div>
+                        <div class="menu-title">Activado</div>
+                        <div class="menu-desc">Ideal para conducir de noche</div>
+                    </div>
+                    <span class="theme-check">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                </button>
+                <button type="button" class="theme-choice" data-action="set-theme" data-mode="auto">
+                    <div>
+                        <div class="menu-title">Automático</div>
+                        <div class="menu-desc">Sigue la configuración del móvil</div>
+                    </div>
+                    <span class="theme-check">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SUB-MODAL TIPOS DE VIAJE -->
+        <div id="modal-types" class="modal-full sub-modal">
+            <div class="modal-header">
+                <button type="button" class="modal-action-link" data-action="close-modal" data-target="modal-types">‹ Ajustes</button>
+                <h2 class="modal-title">Tipos de viaje</h2>
+                <div style="width:64px;"></div>
+            </div>
+            <div class="modal-scroll">
+                <p class="types-hint">Arrastra el icono <strong>⋮⋮</strong> para cambiar el orden (se refleja en el teclado). Pulsa la estrella para elegir tu tipo <strong>Predeterminado</strong>.</p>
+                <div id="types-manage-list"></div>
+                <div class="custom-type-card">
+                    <div class="custom-type-title">+ Agregar tipo personalizado</div>
+                    <div class="custom-type-desc">Solo visible aquí en Ajustes para crear nuevos tipos de viaje cuando lo necesites.</div>
+                    <div class="add-type-form">
+                        <input id="new-type-name" type="text" class="text-input" placeholder="Nombre del viaje...">
+                        <input id="new-type-color" type="color" class="color-input" value="#4f46e5" aria-label="Color del tipo">
+                        <button type="button" class="btn-add-type" data-action="add-type">Añadir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIÁLOGO: MI CUENTA (Google Sign-In + Firebase Cloud Sync) -->
+        <div id="dialog-cuenta" class="dialog-overlay">
+            <div class="dialog-card">
+                <h3 class="dialog-title">Mi cuenta</h3>
+                <div id="account-logged-out">
+                    <p class="dialog-text">Inicia sesión con tu cuenta de Google para guardar y sincronizar tus carreras en la nube (<strong>taxi-cuentas-f0a17</strong>). Así no perderás nada si cambias de móvil.</p>
+                    <div id="sync-status-out" class="sync-badge offline">Modo local activo</div>
+                    <button type="button" class="btn-google" data-action="google-signin">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                        </svg>
+                        <span>Iniciar sesión con Google</span>
+                    </button>
+                </div>
+
+                <div id="account-logged-in" style="display:none;">
+                    <div class="account-profile">
+                        <img id="account-avatar" class="account-avatar" src="https://placehold.co/96x96/eff6ff/1d4ed8?text=U" alt="Avatar" onerror="this.src='https://placehold.co/96x96/eff6ff/1d4ed8?text=U'">
+                        <div class="account-meta">
+                            <div id="account-name" class="account-name">Usuario</div>
+                            <div id="account-email" class="account-email">correo@gmail.com</div>
+                        </div>
+                    </div>
+                    <div id="sync-status-in" class="sync-badge">Sincronizado en la nube</div>
+                    <button type="button" class="btn-primary" style="padding:12px;margin-bottom:10px;font-size:15px;" data-action="sync-now">Sincronizar ahora</button>
+                    <button type="button" class="btn-danger" style="margin-bottom:10px;" data-action="google-signout">Cerrar sesión</button>
+                </div>
+
+                <button type="button" class="btn-secondary" data-action="close-dialog" data-target="dialog-cuenta">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- DIÁLOGO: IMPORTAR Y EXPORTAR CSV -->
+        <div id="dialog-import-export" class="dialog-overlay">
+            <div class="dialog-card">
+                <h3 class="dialog-title">Importar y exportar</h3>
+                <p class="dialog-text">Compatible con Excel y Google Sheets mediante archivos CSV.</p>
+                <button type="button" class="btn-teal" data-action="export-csv">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Exportar CSV</span>
+                </button>
+                <label class="file-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Importar CSV</span>
+                    <input id="csv-input" type="file" accept=".csv" style="display:none;">
+                </label>
+                <p id="csv-msg" style="font-size:12px;color:var(--text-secondary);text-align:center;margin-top:10px;min-height:16px;"></p>
+                <button type="button" class="btn-secondary" style="margin-top:8px;" data-action="close-dialog" data-target="dialog-import-export">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- DIÁLOGO: CONFIRMAR ELIMINACIÓN INDIVIDUAL -->
+        <div id="dialog-confirm" class="dialog-overlay">
+            <div class="dialog-card" style="text-align:center;">
+                <h3 class="dialog-title">Eliminar carrera</h3>
+                <p class="dialog-text">¿Seguro que deseas eliminar esta carrera?</p>
+                <div class="dialog-btns">
+                    <button type="button" class="btn-secondary" data-action="close-dialog" data-target="dialog-confirm">Cancelar</button>
+                    <button type="button" class="btn-danger" data-action="confirm-delete">Eliminar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast">Guardado</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            'use strict';
+
+            /* ============================
+             * CONFIGURACIÓN DE FIREBASE
+             * ============================ */
+            var firebaseConfig = {
+                apiKey: "AIzaSyD4ci3ePlwVwCR5ed2YTIUEnBWibbN97iw",
+                authDomain: "taxi-cuentas-f0a17.firebaseapp.com",
+                projectId: "taxi-cuentas-f0a17",
+                storageBucket: "taxi-cuentas-f0a17.firebasestorage.app",
+                messagingSenderId: "522949575079",
+                appId: "1:522949575079:web:d8d27b631c39c61a853682",
+                measurementId: "G-R576XQN78C"
+            };
+
+            var fbAuth = null;
+            var fbDb = null;
+            var fbReady = false;
+            var currentUser = null;
+            var isSyncing = false;
+
+            var KEYS = {
+                RIDES: 'taxi_madrid_rides_v6',
+                TYPES: 'taxi_madrid_types_v6',
+                DEFAULT_TYPE: 'taxi_madrid_default_type_v6',
+                THEME: 'taxi_madrid_theme_v6',
+                INIT: 'taxi_madrid_init_v6'
+            };
+
+            var MONTHS_FULL = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            var MONTHS_ABBR = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            var DAYS_ABBR = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+            var DEFAULT_TYPES = [
+                { id: 'uber', name: 'Uber', short: 'Uber', color: '#000000', predefined: true },
+                { id: 'visa_taxi', name: 'Visa Taxi', short: 'VISA', color: '#1A1F71', predefined: true },
+                { id: 'taxi_efectivo', name: 'Taxi Efectivo', short: 'TE', color: '#FACC15', predefined: true },
+                { id: 'uber_cancelado', name: 'Uber Cancelado', short: 'U-X', color: '#000000', predefined: true },
+                { id: 'cabify', name: 'Cabify', short: 'Cab', color: '#7145D6', predefined: true },
+                { id: 'cabify_efectivo', name: 'Cabify Efectivo', short: 'C-€', color: '#7145D6', predefined: true },
+                { id: 'free_now', name: 'Free Now', short: 'FN', color: '#E1251B', predefined: true },
+                { id: 'free_now_efectivo', name: 'Free Now Efectivo', short: 'FN€', color: '#E1251B', predefined: true },
+                { id: 'free_now_taximetro', name: 'Free Now Taxímetro', short: 'FNT', color: '#E1251B', predefined: true }
+            ];
+
+            var memoryFallback = {};
+            function storeGet(key, fallback) {
+                try {
+                    var val = window.localStorage.getItem(key);
+                    if (val !== null) return JSON.parse(val);
+                } catch (e) {
+                    if (Object.prototype.hasOwnProperty.call(memoryFallback, key)) {
+                        return memoryFallback[key];
+                    }
+                }
+                return fallback;
+            }
+            function storeSet(key, value) {
+                memoryFallback[key] = value;
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    // Respaldo en memoria activo
+                }
+            }
+
+            var now = new Date();
+            var viewYear = now.getFullYear();
+            var viewMonth = now.getMonth();
+            var rides = [];
+            var rideTypes = [];
+            var themeMode = 'auto';
+            var defaultTypeId = 'uber';
+            var selectedTypeId = 'uber';
+            var keypadCents = '';
+            var editingRideId = null;
+            var pendingDeleteId = null;
+            var openAccKeys = { 'y-2026': true };
+            var dragState = null;
+            var mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+            /* ============================
+             * HELPERS DE FORMATO Y LOGOS
+             * ============================ */
+            function pad2(n) { return n < 10 ? '0' + n : String(n); }
+            function formatEuro(v) { return Number(v || 0).toFixed(2).replace('.', ',') + ' €'; }
+            function formatPlain(v) { return Number(v || 0).toFixed(2).replace('.', ','); }
+            function esc(str) {
+                return String(str || '').replace(/[&<>"']/g, function (c) {
+                    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+                });
+            }
+            function getType(id) {
+                for (var i = 0; i < rideTypes.length; i++) {
+                    if (rideTypes[i].id === id) return rideTypes[i];
+                }
+                return { id: id, name: 'Otro', short: 'T', color: '#4f46e5' };
+            }
+
+            function badgeHTML(type, small) {
+                var cls = small ? 'logo-svg logo-sm' : 'logo-svg logo-lg';
+                var id = type && type.id ? type.id : '';
+                var svg = '';
+
+                if (id === 'uber') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#000000"/>'
+                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Uber</text>'
+                        + '</svg>';
+                } else if (id === 'uber_cancelado') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#000000"/>'
+                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" opacity="0.7" letter-spacing="-0.4">Uber</text>'
+                        + '<line x1="4" y1="24" x2="36" y2="4" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round"/>'
+                        + '</svg>';
+                } else if (id === 'visa_taxi') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#1A1F71"/>'
+                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic" letter-spacing="0.4">VISA</text>'
+                        + '</svg>';
+                } else if (id === 'taxi_efectivo') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#FACC15"/>'
+                        + '<path d="M9 17l2.5-6h11L25 17H9z" fill="#111827"/>'
+                        + '<rect x="13" y="8.2" width="8" height="2.6" rx="1" fill="#111827"/>'
+                        + '<rect x="7" y="17" width="20" height="4.5" rx="1.5" fill="#111827"/>'
+                        + '<circle cx="12" cy="22" r="2" fill="#111827"/>'
+                        + '<circle cx="22" cy="22" r="2" fill="#111827"/>'
+                        + '<rect x="23" y="14" width="14" height="10" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
+                        + '<text x="30" y="21.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8" font-weight="900">€</text>'
+                        + '</svg>';
+                } else if (id === 'cabify') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#7145D6"/>'
+                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11" font-weight="900" letter-spacing="-0.3">Cabify</text>'
+                        + '</svg>';
+                } else if (id === 'cabify_efectivo') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#7145D6"/>'
+                        + '<text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">C</text>'
+                        + '<rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
+                        + '<text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text>'
+                        + '</svg>';
+                } else if (id === 'free_now') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#E1251B"/>'
+                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.2">FN</text>'
+                        + '</svg>';
+                } else if (id === 'free_now_efectivo') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#E1251B"/>'
+                        + '<text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text>'
+                        + '<rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
+                        + '<text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text>'
+                        + '</svg>';
+                } else if (id === 'free_now_taximetro') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#E1251B"/>'
+                        + '<text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text>'
+                        + '<rect x="22" y="11" width="15" height="12" rx="2" fill="#FACC15" stroke="#111827" stroke-width="1"/>'
+                        + '<rect x="24" y="13.5" width="11" height="4.5" rx="1" fill="#111827"/>'
+                        + '<circle cx="26" cy="20.5" r="1.1" fill="#111827"/>'
+                        + '<circle cx="29.5" cy="20.5" r="1.1" fill="#111827"/>'
+                        + '<circle cx="33" cy="20.5" r="1.1" fill="#111827"/>'
+                        + '</svg>';
+                } else {
+                    var label = type.short || (type.name || 'T').slice(0, 3).toUpperCase();
+                    var bg = esc(type.color || '#4f46e5');
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="' + bg + '"/>'
+                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">' + esc(label) + '</text>'
+                        + '</svg>';
+                }
+                return '<span class="' + cls + '">' + svg + '</span>';
+            }
+
+            var toastTimer = null;
+            function showToast(msg) {
+                var el = document.getElementById('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+            }
+
+            function applyTheme(mode) {
+                themeMode = mode || 'auto';
+                var resolved = themeMode === 'auto'
+                    ? ((mediaDark && mediaDark.matches) ? 'dark' : 'light')
+                    : themeMode;
+                document.documentElement.setAttribute('data-theme', resolved);
+
+                var labelMap = { light: 'Desactivado', dark: 'Activado', auto: 'Automático' };
+                var statusEl = document.getElementById('theme-status-label');
+                if (statusEl) statusEl.textContent = labelMap[themeMode] || 'Automático';
+
+                var btns = document.querySelectorAll('.theme-choice');
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === themeMode);
+                }
+            }
+
+            /* ============================
+             * FIREBASE AUTH & FIRESTORE SYNC
+             * ============================ */
+            function updateAccountUI(statusText, statusClass) {
+                var outBox = document.getElementById('account-logged-out');
+                var inBox = document.getElementById('account-logged-in');
+                var menuSub = document.getElementById('menu-account-sub');
+
+                if (currentUser) {
+                    outBox.style.display = 'none';
+                    inBox.style.display = 'block';
+                    document.getElementById('account-name').textContent = currentUser.displayName || 'Conductor';
+                    document.getElementById('account-email').textContent = currentUser.email || '';
+                    document.getElementById('account-avatar').src = currentUser.photoURL || 'https://placehold.co/96x96/eff6ff/1d4ed8?text=U';
+                    var badgeIn = document.getElementById('sync-status-in');
+                    badgeIn.textContent = statusText || 'Sincronizado en la nube';
+                    badgeIn.className = 'sync-badge' + (statusClass ? ' ' + statusClass : '');
+                    menuSub.textContent = currentUser.email || 'Sincronizado con Google';
+                } else {
+                    outBox.style.display = 'block';
+                    inBox.style.display = 'none';
+                    var badgeOut = document.getElementById('sync-status-out');
+                    badgeOut.textContent = statusText || 'Modo local activo';
+                    badgeOut.className = 'sync-badge ' + (statusClass || 'offline');
+                    menuSub.textContent = 'Iniciar sesión con Google y sincronizar';
+                }
+            }
+
+            function pushToCloud(silent) {
+                if (!fbReady || !fbDb || !currentUser || isSyncing) return;
+                isSyncing = true;
+                updateAccountUI('Guardando en la nube...', 'offline');
+                try {
+                    fbDb.collection('users').doc(currentUser.uid).set({
+                        rides: rides,
+                        rideTypes: rideTypes,
+                        defaultTypeId: defaultTypeId,
+                        themeMode: themeMode,
+                        updatedAt: new Date().toISOString()
+                    }).then(function () {
+                        isSyncing = false;
+                        updateAccountUI('Sincronizado en la nube', '');
+                        if (!silent) showToast('Sincronizado con Google');
+                    }).catch(function () {
+                        isSyncing = false;
+                        updateAccountUI('Error al guardar (respaldo local activo)', 'error');
+                        if (!silent) showToast('Error al sincronizar');
+                    });
+                } catch (e) {
+                    isSyncing = false;
+                    updateAccountUI('Sin conexión (respaldo local)', 'offline');
+                }
+            }
+
+            function pullFromCloud(silent) {
+                if (!fbReady || !fbDb || !currentUser) return;
+                updateAccountUI('Comprobando nube...', 'offline');
+                try {
+                    fbDb.collection('users').doc(currentUser.uid).get().then(function (doc) {
+                        if (doc && doc.exists) {
+                            var data = doc.data() || {};
+                            if (Array.isArray(data.rides)) {
+                                rides = data.rides;
+                                storeSet(KEYS.RIDES, rides);
+                                storeSet(KEYS.INIT, true);
+                            }
+                            if (Array.isArray(data.rideTypes) && data.rideTypes.length) {
+                                rideTypes = data.rideTypes;
+                                storeSet(KEYS.TYPES, rideTypes);
+                            }
+                            if (data.defaultTypeId) {
+                                defaultTypeId = data.defaultTypeId;
+                                storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
+                            }
+                            if (data.themeMode) {
+                                themeMode = data.themeMode;
+                                storeSet(KEYS.THEME, themeMode);
+                                applyTheme(themeMode);
+                            }
+                            renderAll();
+                            renderTypesManage();
+                            updateAccountUI('Sincronizado en la nube', '');
+                            if (!silent) showToast('Datos cargados desde la nube');
+                        } else {
+                            // Primera vez en la nube: subimos los datos locales actuales
+                            pushToCloud(true);
+                            if (!silent) showToast('Copia inicial creada en la nube');
+                        }
+                    }).catch(function () {
+                        updateAccountUI('Sin conexión (modo local)', 'error');
+                        if (!silent) showToast('No se pudo conectar a la nube');
+                    });
+                } catch (e) {
+                    updateAccountUI('Modo local activo', 'offline');
+                }
+            }
+
+            function initFirebase() {
+                try {
+                    if (typeof window.firebase === 'undefined' || !window.firebase.initializeApp) {
+                        updateAccountUI('Firebase no disponible (modo local)', 'offline');
+                        return;
+                    }
+                    if (!firebase.apps || !firebase.apps.length) {
+                        firebase.initializeApp(firebaseConfig);
+                    }
+                    fbAuth = firebase.auth();
+                    fbDb = firebase.firestore();
+                    fbReady = true;
+
+                    fbAuth.onAuthStateChanged(function (user) {
+                        currentUser = user || null;
+                        if (currentUser) {
+                            updateAccountUI('Conectado, sincronizando...', 'offline');
+                            pullFromCloud(true);
+                        } else {
+                            updateAccountUI('Modo local activo', 'offline');
+                        }
+                    });
+                } catch (e) {
+                    fbReady = false;
+                    updateAccountUI('Modo local activo', 'offline');
+                }
+            }
+
+            function signInWithGoogle() {
+                if (!fbReady || !fbAuth) {
+                    showToast('Conecta a internet o abre desde GitHub Pages');
+                    return;
+                }
+                try {
+                    var provider = new firebase.auth.GoogleAuthProvider();
+                    fbAuth.signInWithPopup(provider).then(function (result) {
+                        currentUser = result.user || null;
+                        showToast('Sesión iniciada');
+                        pullFromCloud(false);
+                    }).catch(function (err) {
+                        var msg = (err && err.code === 'auth/unauthorized-domain')
+                            ? 'Autoriza este dominio en Firebase Auth'
+                            : 'No se pudo iniciar sesión con Google';
+                        updateAccountUI(msg, 'error');
+                        showToast(msg);
+                    });
+                } catch (e) {
+                    showToast('Error al abrir inicio de sesión');
+                }
+            }
+
+            function signOutGoogle() {
+                if (!fbReady || !fbAuth) return;
+                try {
+                    fbAuth.signOut().then(function () {
+                        currentUser = null;
+                        updateAccountUI('Modo local activo', 'offline');
+                        showToast('Sesión cerrada');
+                    }).catch(function () {
+                        showToast('Error al cerrar sesión');
+                    });
+                } catch (e) {
+                    showToast('Error al cerrar sesión');
+                }
+            }
+
+            /* ============================
+             * DATOS Y RENDERIZADO
+             * ============================ */
+            function sampleRides() {
+                return [
+                    { id: 's1', typeId: 'uber', amount: 14.50, timestamp: new Date(2026, 11, 21, 9, 25, 0).toISOString() },
+                    { id: 's2', typeId: 'visa_taxi', amount: 8.80, timestamp: new Date(2026, 11, 21, 12, 10, 0).toISOString() },
+                    { id: 's3', typeId: 'taxi_efectivo', amount: 12.00, timestamp: new Date(2026, 11, 21, 16, 40, 0).toISOString() },
+                    { id: 's4', typeId: 'cabify', amount: 18.20, timestamp: new Date(2026, 11, 20, 20, 15, 0).toISOString() },
+                    { id: 's5', typeId: 'free_now', amount: 22.40, timestamp: new Date(2026, 10, 28, 10, 30, 0).toISOString() },
+                    { id: 's6', typeId: 'free_now_taximetro', amount: 11.60, timestamp: new Date(2026, 10, 27, 14, 5, 0).toISOString() }
+                ];
+            }
+
+            function populateYears(extraYear) {
+                var sel = document.getElementById('input-year');
+                var cy = new Date().getFullYear();
+                var years = [];
+                for (var y = cy - 5; y <= cy + 15; y++) years.push(y);
+                if (typeof extraYear === 'number' && !isNaN(extraYear) && years.indexOf(extraYear) === -1) {
+                    years.push(extraYear);
+                    years.sort(function (a, b) { return a - b; });
+                }
+                var html = '';
+                for (var i = 0; i < years.length; i++) {
+                    html += '<option value="' + years[i] + '">' + String(years[i]).slice(-2) + '</option>';
+                }
+                sel.innerHTML = html;
+            }
+
+            function initSelects() {
+                var html = '';
+                for (var h = 0; h < 24; h++) html += '<option value="' + h + '">' + pad2(h) + '</option>';
+                document.getElementById('input-hour').innerHTML = html;
+
+                html = '';
+                for (var mn = 0; mn < 60; mn++) html += '<option value="' + mn + '">' + pad2(mn) + '</option>';
+                document.getElementById('input-minute').innerHTML = html;
+
+                html = '';
+                for (var d = 1; d <= 31; d++) html += '<option value="' + d + '">' + pad2(d) + '</option>';
+                document.getElementById('input-day').innerHTML = html;
+
+                html = '';
+                for (var m = 0; m < 12; m++) html += '<option value="' + m + '">' + MONTHS_ABBR[m] + '</option>';
+                document.getElementById('input-month').innerHTML = html;
+
+                populateYears();
+            }
+
+            function switchTab(tab) {
+                var list = ['carreras', 'totales', 'menu'];
+                for (var i = 0; i < list.length; i++) {
+                    var t = list[i];
+                    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+                    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+                }
+                document.getElementById('fab-wrap').classList.toggle('hidden', tab !== 'carreras');
+            }
+
+            function renderAll() {
+                var today = new Date();
+                var hoyTotal = 0;
+                var mesTotal = 0;
+                var monthRides = [];
+
+                document.getElementById('current-month-title').textContent = MONTHS_FULL[viewMonth] + ' ' + viewYear;
+
+                for (var i = 0; i < rides.length; i++) {
+                    var r = rides[i];
+                    var d = new Date(r.timestamp);
+                    if (isNaN(d.getTime())) continue;
+                    if (d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate()) {
+                        hoyTotal += r.amount;
+                    }
+                    if (d.getFullYear() === viewYear && d.getMonth() === viewMonth) {
+                        mesTotal += r.amount;
+                        monthRides.push(r);
+                    }
+                }
+
+                document.getElementById('footer-hoy').textContent = formatEuro(hoyTotal);
+                document.getElementById('footer-mes').textContent = formatEuro(mesTotal);
+
+                renderCarreras(monthRides);
+                renderTotales();
+            }
+
+            function renderCarreras(list) {
+                var empty = document.getElementById('empty-state');
+                var wrap = document.getElementById('rides-list');
+
+                if (list.length === 0) {
+                    empty.classList.add('show');
+                    wrap.innerHTML = '';
+                    return;
+                }
+                empty.classList.remove('show');
+
+                var sorted = list.slice().sort(function (a, b) {
+                    return new Date(b.timestamp) - new Date(a.timestamp);
+                });
+
+                var pencilSVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+                var trashSVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>';
+
+                var html = '';
+                for (var i = 0; i < sorted.length; i++) {
+                    var r = sorted[i];
+                    var d = new Date(r.timestamp);
+                    var t = getType(r.typeId);
+                    var dateStr = DAYS_ABBR[d.getDay()] + ' ' + pad2(d.getDate()) + ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+                    html += '<div class="ride-card">'
+                        + badgeHTML(t, false)
+                        + '<div class="ride-info">'
+                        +   '<div class="ride-date">' + esc(dateStr) + '</div>'
+                        +   '<div class="ride-type-label">' + esc(t.name) + '</div>'
+                        + '</div>'
+                        + '<div class="ride-amount">' + formatEuro(r.amount) + '</div>'
+                        + '<div class="ride-actions">'
+                        +   '<button type="button" class="icon-btn edit" data-action="edit-ride" data-id="' + esc(r.id) + '" aria-label="Editar">' + pencilSVG + '</button>'
+                        +   '<button type="button" class="icon-btn delete" data-action="delete-ride" data-id="' + esc(r.id) + '" aria-label="Eliminar">' + trashSVG + '</button>'
+                        + '</div>'
+                        + '</div>';
+                }
+                wrap.innerHTML = html;
+            }
+
+            function calcStats(byType, totalCount) {
+                var keys = Object.keys(byType);
+                var arr = [];
+                for (var i = 0; i < keys.length; i++) {
+                    var k = keys[i];
+                    var e = byType[k];
+                    arr.push({
+                        id: k,
+                        count: e.count,
+                        total: e.total,
+                        pct: totalCount > 0 ? Math.round((e.count / totalCount) * 100) : 0
+                    });
+                }
+                arr.sort(function (a, b) {
+                    if (b.count !== a.count) return b.count - a.count;
+                    return b.total - a.total;
+                });
+                return arr;
+            }
+
+            function top2HTML(stats) {
+                var top = stats.slice(0, 2);
+                if (!top.length) return '';
+                var out = '<div class="acc-top2">';
+                for (var i = 0; i < top.length; i++) {
+                    var t = getType(top[i].id);
+                    out += '<span class="top2-chip">' + esc(t.name) + ' ' + top[i].pct + '%</span>';
+                }
+                return out + '</div>';
+            }
+
+            function breakdownHTML(stats) {
+                var html = '<div class="breakdown-box"><div class="breakdown-label">Tipos de viaje</div>';
+                for (var i = 0; i < stats.length; i++) {
+                    var s = stats[i];
+                    var t = getType(s.id);
+                    var cText = s.count + (s.count === 1 ? ' carrera' : ' carreras');
+                    html += '<div class="bd-item">'
+                        + '<div class="bd-row">'
+                        +   '<div class="bd-left">' + badgeHTML(t, true) + '<span>' + esc(t.name) + ' <span class="bd-count">(' + cText + ')</span></span></div>'
+                        +   '<div class="bd-right"><span class="bd-pct">' + s.pct + '%</span><span class="bd-val">' + formatEuro(s.total) + '</span></div>'
+                        + '</div>'
+                        + '<div class="progress-track"><div class="progress-fill" style="width:' + s.pct + '%;background:' + esc(t.color || '#1d4ed8') + ';"></div></div>'
+                        + '</div>';
+                }
+                return html + '</div>';
+            }
+
+            function renderTotales() {
+                var container = document.getElementById('totales-container');
+                if (rides.length === 0) {
+                    container.innerHTML = '<div class="ride-card" style="justify-content:center;color:var(--text-secondary);">Sin registros todavía.</div>';
+                    return;
+                }
+
+                var tree = {};
+                function addMap(map, id, amount) {
+                    if (!map[id]) map[id] = { count: 0, total: 0 };
+                    map[id].count++;
+                    map[id].total += amount;
+                }
+
+                for (var i = 0; i < rides.length; i++) {
+                    var r = rides[i];
+                    var d = new Date(r.timestamp);
+                    if (isNaN(d.getTime())) continue;
+                    var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+
+                    if (!tree[y]) tree[y] = { count: 0, total: 0, byType: {}, months: {} };
+                    if (!tree[y].months[m]) tree[y].months[m] = { count: 0, total: 0, byType: {}, days: {} };
+                    if (!tree[y].months[m].days[day]) {
+                        tree[y].months[m].days[day] = { count: 0, total: 0, byType: {}, label: DAYS_ABBR[d.getDay()] + ' ' + day };
+                    }
+
+                    tree[y].count++; tree[y].total += r.amount; addMap(tree[y].byType, r.typeId, r.amount);
+                    tree[y].months[m].count++; tree[y].months[m].total += r.amount; addMap(tree[y].months[m].byType, r.typeId, r.amount);
+                    tree[y].months[m].days[day].count++; tree[y].months[m].days[day].total += r.amount; addMap(tree[y].months[m].days[day].byType, r.typeId, r.amount);
+                }
+
+                var chev = '<svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
+                var years = Object.keys(tree).sort(function (a, b) { return b - a; });
+                var html = '';
+
+                for (var yi = 0; yi < years.length; yi++) {
+                    var yKey = years[yi];
+                    var yId = 'y-' + yKey;
+                    var yData = tree[yKey];
+                    var yStats = calcStats(yData.byType, yData.count);
+                    var months = Object.keys(yData.months).sort(function (a, b) { return b - a; });
+                    var mHtml = '';
+
+                    for (var mi = 0; mi < months.length; mi++) {
+                        var mKey = months[mi];
+                        var mId = 'm-' + yKey + '-' + mKey;
+                        var mData = yData.months[mKey];
+                        var mStats = calcStats(mData.byType, mData.count);
+                        var days = Object.keys(mData.days).sort(function (a, b) { return b - a; });
+                        var dHtml = '';
+
+                        for (var di = 0; di < days.length; di++) {
+                            var dKey = days[di];
+                            var dId = 'd-' + yKey + '-' + mKey + '-' + dKey;
+                            var dData = mData.days[dKey];
+                            var dStats = calcStats(dData.byType, dData.count);
+
+                            dHtml += '<div class="acc-card acc-day' + (openAccKeys[dId] ? ' open' : '') + '">'
+                                + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + dId + '">'
+                                +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + esc(dData.label) + '</span>' + top2HTML(dStats) + '</div></div>'
+                                +   '<div class="acc-right"><div class="acc-total">' + formatEuro(dData.total) + '</div><div class="acc-count">' + dData.count + (dData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                                + '</button>'
+                                + '<div class="acc-body">' + breakdownHTML(dStats) + '</div>'
+                                + '</div>';
+                        }
+
+                        mHtml += '<div class="acc-card acc-month' + (openAccKeys[mId] ? ' open' : '') + '">'
+                            + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + mId + '">'
+                            +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + MONTHS_FULL[mKey] + '</span>' + top2HTML(mStats) + '</div></div>'
+                            +   '<div class="acc-right"><div class="acc-total">' + formatEuro(mData.total) + '</div><div class="acc-count">' + mData.count + (mData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                            + '</button>'
+                            + '<div class="acc-body">' + breakdownHTML(mStats) + '<div class="nested-list">' + dHtml + '</div></div>'
+                            + '</div>';
+                    }
+
+                    html += '<div class="acc-card acc-year' + (openAccKeys[yId] ? ' open' : '') + '">'
+                        + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + yId + '">'
+                        +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + yKey + '</span>' + top2HTML(yStats) + '</div></div>'
+                        +   '<div class="acc-right"><div class="acc-total">' + formatEuro(yData.total) + '</div><div class="acc-count">' + yData.count + (yData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                        + '</button>'
+                        + '<div class="acc-body">' + breakdownHTML(yStats) + '<div class="nested-list">' + mHtml + '</div></div>'
+                        + '</div>';
+                }
+                container.innerHTML = html;
+            }
+
+            function renderTypePills() {
+                var html = '';
+                for (var i = 0; i < rideTypes.length; i++) {
+                    var t = rideTypes[i];
+                    html += '<button type="button" class="type-pill' + (t.id === selectedTypeId ? ' selected' : '') + '" data-action="select-type" data-id="' + esc(t.id) + '">'
+                        + badgeHTML(t, true) + '<span>' + esc(t.name) + '</span></button>';
+                }
+                document.getElementById('ride-type-pills').innerHTML = html;
+            }
+
+            function openNewRide() {
+                editingRideId = null;
+                document.getElementById('modal-ride-title').textContent = 'Nueva carrera';
+                document.getElementById('modal-ride-submit').textContent = 'Agregar';
+                var n = new Date();
+                populateYears(viewYear);
+                document.getElementById('input-hour').value = n.getHours();
+                document.getElementById('input-minute').value = n.getMinutes();
+                document.getElementById('input-day').value = (viewYear === n.getFullYear() && viewMonth === n.getMonth()) ? n.getDate() : 1;
+                document.getElementById('input-month').value = viewMonth;
+                document.getElementById('input-year').value = viewYear;
+                var hasDefault = false;
+                for (var i = 0; i < rideTypes.length; i++) {
+                    if (rideTypes[i].id === defaultTypeId) { hasDefault = true; break; }
+                }
+                selectedTypeId = hasDefault ? defaultTypeId : rideTypes[0].id;
+                keypadCents = '';
+                document.getElementById('keypad-display').textContent = '0,00';
+                renderTypePills();
+                document.getElementById('modal-ride').classList.add('open');
+            }
+
+            function openEditRide(id) {
+                var ride = null;
+                for (var i = 0; i < rides.length; i++) {
+                    if (rides[i].id === id) { ride = rides[i]; break; }
+                }
+                if (!ride) return;
+                editingRideId = ride.id;
+                document.getElementById('modal-ride-title').textContent = 'Editar carrera';
+                document.getElementById('modal-ride-submit').textContent = 'Guardar cambios';
+                var d = new Date(ride.timestamp);
+                populateYears(d.getFullYear());
+                document.getElementById('input-hour').value = d.getHours();
+                document.getElementById('input-minute').value = d.getMinutes();
+                document.getElementById('input-day').value = d.getDate();
+                document.getElementById('input-month').value = d.getMonth();
+                document.getElementById('input-year').value = d.getFullYear();
+                selectedTypeId = ride.typeId;
+                var cents = Math.round(ride.amount * 100);
+                keypadCents = cents > 0 ? String(cents) : '';
+                document.getElementById('keypad-display').textContent = formatPlain(cents / 100);
+                renderTypePills();
+                document.getElementById('modal-ride').classList.add('open');
+            }
+
+            function saveRide() {
+                var amount = parseInt(keypadCents || '0', 10) / 100;
+                if (amount <= 0) {
+                    showToast('Introduce un importe mayor que 0,00 €');
+                    return;
+                }
+                var y = parseInt(document.getElementById('input-year').value, 10);
+                var m = parseInt(document.getElementById('input-month').value, 10);
+                var d = parseInt(document.getElementById('input-day').value, 10);
+                var h = parseInt(document.getElementById('input-hour').value, 10);
+                var mn = parseInt(document.getElementById('input-minute').value, 10);
+                var ts = new Date(y, m, d, h, mn, 0).toISOString();
+
+                if (editingRideId) {
+                    for (var i = 0; i < rides.length; i++) {
+                        if (rides[i].id === editingRideId) {
+                            rides[i].typeId = selectedTypeId;
+                            rides[i].amount = amount;
+                            rides[i].timestamp = ts;
+                            break;
+                        }
+                    }
+                    showToast('Cambios guardados');
+                } else {
+                    rides.push({
+                        id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                        typeId: selectedTypeId,
+                        amount: amount,
+                        timestamp: ts
+                    });
+                    showToast('Carrera añadida');
+                }
+                storeSet(KEYS.RIDES, rides);
+                storeSet(KEYS.INIT, true);
+                pushToCloud(true);
+                document.getElementById('modal-ride').classList.remove('open');
+                renderAll();
+            }
+
+            function renderTypesManage() {
+                var html = '';
+                var dragSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
+                var starSVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+                var trashSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+
+                for (var i = 0; i < rideTypes.length; i++) {
+                    var t = rideTypes[i];
+                    var isDef = t.id === defaultTypeId;
+                    html += '<div class="type-row" data-type-id="' + esc(t.id) + '" data-index="' + i + '">'
+                        + '<div class="drag-handle" aria-label="Arrastrar para reordenar">' + dragSVG + '</div>'
+                        + '<div class="type-row-info">'
+                        +   badgeHTML(t, false)
+                        +   '<span class="type-row-name">' + esc(t.name) + '</span>'
+                        + '</div>'
+                        + '<button type="button" class="default-btn' + (isDef ? ' active' : '') + '" data-action="set-default-type" data-id="' + esc(t.id) + '" aria-label="Establecer como predeterminado">'
+                        +   starSVG + '<span>' + (isDef ? 'Predet.' : '') + '</span>'
+                        + '</button>'
+                        + (!t.predefined ? '<button type="button" class="icon-btn delete" data-action="remove-type" data-id="' + esc(t.id) + '" aria-label="Eliminar tipo personalizado">' + trashSVG + '</button>' : '')
+                        + '</div>';
+                }
+                document.getElementById('types-manage-list').innerHTML = html;
+                bindDragReorder();
+            }
+
+            function bindDragReorder() {
+                var listEl = document.getElementById('types-manage-list');
+                var handles = listEl.querySelectorAll('.drag-handle');
+
+                function finishDrag() {
+                    if (!dragState) return;
+                    var row = dragState.row;
+                    row.classList.remove('dragging');
+                    var rows = listEl.querySelectorAll('.type-row');
+                    var newOrder = [];
+                    for (var r = 0; r < rows.length; r++) {
+                        var rid = rows[r].getAttribute('data-type-id');
+                        for (var k = 0; k < rideTypes.length; k++) {
+                            if (rideTypes[k].id === rid) { newOrder.push(rideTypes[k]); break; }
+                        }
+                    }
+                    rideTypes = newOrder;
+                    storeSet(KEYS.TYPES, rideTypes);
+                    pushToCloud(true);
+                    dragState = null;
+                    renderTypePills();
+                    showToast('Orden guardado');
+                }
+
+                function moveDrag(clientY) {
+                    if (!dragState) return;
+                    var rows = listEl.querySelectorAll('.type-row');
+                    for (var i = 0; i < rows.length; i++) {
+                        var candidate = rows[i];
+                        if (candidate === dragState.row) continue;
+                        var rect = candidate.getBoundingClientRect();
+                        var mid = rect.top + rect.height / 2;
+                        if (clientY >= rect.top && clientY <= rect.bottom) {
+                            if (clientY < mid) {
+                                listEl.insertBefore(dragState.row, candidate);
+                            } else {
+                                listEl.insertBefore(dragState.row, candidate.nextSibling);
+                            }
+                            break;
+                        }
+                    }
+                }
+
+                for (var i = 0; i < handles.length; i++) {
+                    handles[i].addEventListener('pointerdown', function (e) {
+                        e.preventDefault();
+                        var row = this.closest('.type-row');
+                        if (!row) return;
+                        dragState = { row: row };
+                        row.classList.add('dragging');
+                        if (this.setPointerCapture) this.setPointerCapture(e.pointerId);
+                    });
+                    handles[i].addEventListener('pointermove', function (e) {
+                        if (!dragState) return;
+                        e.preventDefault();
+                        moveDrag(e.clientY);
+                    });
+                    handles[i].addEventListener('pointerup', function () { finishDrag(); });
+                    handles[i].addEventListener('pointercancel', function () { finishDrag(); });
+                }
+            }
+
+            function exportCSV() {
+                var msg = document.getElementById('csv-msg');
+                if (!rides.length) { msg.textContent = 'No hay carreras para exportar.'; return; }
+                var csv = 'ID,Fecha,Tipo,Importe\n';
+                for (var i = 0; i < rides.length; i++) {
+                    var r = rides[i];
+                    var t = getType(r.typeId);
+                    csv += r.id + ',' + r.timestamp + ',"' + t.name.replace(/"/g, '""') + '",' + r.amount.toFixed(2) + '\n';
+                }
+                var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'carreras_taxi.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                msg.textContent = 'Exportadas ' + rides.length + ' carreras.';
+            }
+
+            /* ============================
+             * INICIALIZACIÓN
+             * ============================ */
+            themeMode = storeGet(KEYS.THEME, 'auto');
+            applyTheme(themeMode);
+            if (mediaDark && typeof mediaDark.addEventListener === 'function') {
+                mediaDark.addEventListener('change', function () {
+                    if (themeMode === 'auto') applyTheme('auto');
+                });
+            }
+
+            rideTypes = storeGet(KEYS.TYPES, null);
+            if (!Array.isArray(rideTypes) || !rideTypes.length) {
+                rideTypes = DEFAULT_TYPES.slice();
+                storeSet(KEYS.TYPES, rideTypes);
+            }
+            defaultTypeId = storeGet(KEYS.DEFAULT_TYPE, rideTypes[0].id);
+            selectedTypeId = defaultTypeId;
+
+            rides = storeGet(KEYS.RIDES, []);
+            if (!storeGet(KEYS.INIT, false) && (!Array.isArray(rides) || !rides.length)) {
+                rides = sampleRides();
+                storeSet(KEYS.RIDES, rides);
+                storeSet(KEYS.INIT, true);
+            }
+
+            initSelects();
+            renderAll();
+            initFirebase();
+
+            /* ============================
+             * DELEGACIÓN DE EVENTOS
+             * ============================ */
+            document.addEventListener('click', function (e) {
+                var target = e.target.closest('[data-action]');
+                if (!target) return;
+                var action = target.getAttribute('data-action');
+
+                if (action === 'switch-tab') {
+                    switchTab(target.getAttribute('data-tab'));
+                } else if (action === 'prev-month') {
+                    viewMonth--;
+                    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+                    renderAll();
+                } else if (action === 'next-month') {
+                    viewMonth++;
+                    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                    renderAll();
+                } else if (action === 'new-ride') {
+                    openNewRide();
+                } else if (action === 'edit-ride') {
+                    openEditRide(target.getAttribute('data-id'));
+                } else if (action === 'delete-ride') {
+                    pendingDeleteId = target.getAttribute('data-id');
+                    document.getElementById('dialog-confirm').classList.add('open');
+                } else if (action === 'confirm-delete') {
+                    if (pendingDeleteId) {
+                        rides = rides.filter(function (r) { return r.id !== pendingDeleteId; });
+                        storeSet(KEYS.RIDES, rides);
+                        pushToCloud(true);
+                        pendingDeleteId = null;
+                        renderAll();
+                        showToast('Carrera eliminada');
+                    }
+                    document.getElementById('dialog-confirm').classList.remove('open');
+                } else if (action === 'select-type') {
+                    selectedTypeId = target.getAttribute('data-id');
+                    renderTypePills();
+                } else if (action === 'digit') {
+                    var dig = target.getAttribute('data-digit');
+                    if (keypadCents.length < 7 && !(keypadCents === '' && dig === '0')) {
+                        keypadCents += dig;
+                        document.getElementById('keypad-display').textContent = formatPlain(parseInt(keypadCents, 10) / 100);
+                    }
+                } else if (action === 'backspace') {
+                    keypadCents = keypadCents.slice(0, -1);
+                    document.getElementById('keypad-display').textContent = formatPlain(parseInt(keypadCents || '0', 10) / 100);
+                } else if (action === 'save-ride') {
+                    saveRide();
+                } else if (action === 'toggle-acc') {
+                    var key = target.getAttribute('data-key');
+                    openAccKeys[key] = !openAccKeys[key];
+                    target.parentElement.classList.toggle('open', openAccKeys[key]);
+                } else if (action === 'open-account') {
+                    updateAccountUI(currentUser ? 'Sincronizado en la nube' : 'Modo local activo', currentUser ? '' : 'offline');
+                    document.getElementById('dialog-cuenta').classList.add('open');
+                } else if (action === 'google-signin') {
+                    signInWithGoogle();
+                } else if (action === 'google-signout') {
+                    signOutGoogle();
+                } else if (action === 'sync-now') {
+                    pushToCloud(false);
+                } else if (action === 'open-modal' || action === 'open-dialog') {
+                    document.getElementById(target.getAttribute('data-target')).classList.add('open');
+                } else if (action === 'close-modal' || action === 'close-dialog') {
+                    document.getElementById(target.getAttribute('data-target')).classList.remove('open');
+                } else if (action === 'open-types') {
+                    renderTypesManage();
+                    document.getElementById('modal-types').classList.add('open');
+                } else if (action === 'set-theme') {
+                    var m = target.getAttribute('data-mode');
+                    storeSet(KEYS.THEME, m);
+                    applyTheme(m);
+                    pushToCloud(true);
+                    showToast('Tema actualizado');
+                } else if (action === 'add-type') {
+                    var inp = document.getElementById('new-type-name');
+                    var col = document.getElementById('new-type-color').value || '#4f46e5';
+                    var name = inp.value.trim();
+                    if (!name) return;
+                    rideTypes.push({ id: 'custom_' + Date.now(), name: name, short: name.slice(0, 3).toUpperCase(), color: col, predefined: false });
+                    storeSet(KEYS.TYPES, rideTypes);
+                    pushToCloud(true);
+                    inp.value = '';
+                    renderTypesManage();
+                    renderTypePills();
+                    showToast('Tipo personalizado añadido');
+                } else if (action === 'set-default-type') {
+                    defaultTypeId = target.getAttribute('data-id');
+                    storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
+                    pushToCloud(true);
+                    renderTypesManage();
+                    showToast('Tipo predeterminado actualizado');
+                } else if (action === 'remove-type') {
+                    var tid = target.getAttribute('data-id');
+                    if (rideTypes.length > 1) {
+                        rideTypes = rideTypes.filter(function (t) { return t.id !== tid; });
+                        if (defaultTypeId === tid) {
+                            defaultTypeId = rideTypes[0].id;
+                            storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
+                        }
+                        if (selectedTypeId === tid) selectedTypeId = defaultTypeId;
+                        storeSet(KEYS.TYPES, rideTypes);
+                        pushToCloud(true);
+                        renderTypesManage();
+                        renderTypePills();
+                        showToast('Tipo eliminado');
+                    }
+                } else if (action === 'export-csv') {
+                    exportCSV();
+                }
+            });
+
+            document.getElementById('csv-input').addEventListener('change', function (e) {
+                var file = e.target.files && e.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    var lines = String(ev.target.result || '').split(/\r?\n/).slice(1);
+                    var added = 0;
+                    for (var i = 0; i < lines.length; i++) {
+                        var line = lines[i].trim();
+                        if (!line) continue;
+                        var parts = line.split(',');
+                        if (parts.length < 4) continue;
+                        var ts = parts[1];
+                        var tName = parts[2].replace(/"/g, '').trim();
+                        var amt = parseFloat(parts[3]);
+                        if (isNaN(amt) || isNaN(Date.parse(ts))) continue;
+                        var found = null;
+                        for (var j = 0; j < rideTypes.length; j++) {
+                            if (rideTypes[j].name.toLowerCase() === tName.toLowerCase()) { found = rideTypes[j]; break; }
+                        }
+                        if (!found) {
+                            found = { id: 'imp_' + Date.now() + '_' + i, name: tName, short: tName.slice(0, 3).toUpperCase(), color: '#4f46e5', predefined: false };
+                            rideTypes.push(found);
+                        }
+                        rides.push({ id: parts[0] || ('r_' + Date.now() + '_' + i), typeId: found.id, amount: amt, timestamp: ts });
+                        added++;
+                    }
+                    storeSet(KEYS.TYPES, rideTypes);
+                    storeSet(KEYS.RIDES, rides);
+                    pushToCloud(true);
+                    renderAll();
+                    document.getElementById('csv-msg').textContent = 'Importadas ' + added + ' carreras.';
+                    e.target.value = '';
+                };
+                reader.readAsText(file);
+            });
+        });
+    </script>
+</body>
+</html>
