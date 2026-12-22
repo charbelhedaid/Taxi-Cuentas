@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Registro de Carreras</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1d4ed8">
-    <meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="mobile-web-app-capable" content="yes">
     <!-- Firebase Compat SDKs (loaded safely; app falls back to localStorage if offline/blocked) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1038,7 +1038,7 @@
             <div id="totales-container" class="accordion-list"></div>
         </section>
 
-        <!-- PESTAÑA 3: MENÚ -->
+        <!-- PESTAÑA 3: MENÚ (Sin Historial) -->
         <section id="tab-menu" class="tab-view">
             <h1 class="page-title">Menú</h1>
             <p class="page-subtitle">Configuración y gestión de datos</p>
@@ -1166,7 +1166,7 @@
             </div>
         </div>
 
-        <!-- MODAL AJUSTES -->
+        <!-- MODAL AJUSTES (Dividido en 2 opciones, sin borrar todo) -->
         <div id="modal-ajustes" class="modal-full">
             <div class="modal-header">
                 <h2 class="modal-title">Ajustes</h2>
@@ -1449,4 +1449,902 @@
                     svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
                         + '<rect width="40" height="28" fill="#1A1F71"/>'
                         + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic" letter-spacing="0.4">VISA</text>'
-                        +
+                        + '</svg>';
+                } else if (id === 'taxi_efectivo') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#FACC15"/>'
+                        + '<path d="M9 17l2.5-6h11L25 17H9z" fill="#111827"/>'
+                        + '<rect x="13" y="8.2" width="8" height="2.6" rx="1" fill="#111827"/>'
+                        + '<rect x="7" y="17" width="20" height="4.5" rx="1.5" fill="#111827"/>'
+                        + '<circle cx="12" cy="22" r="2" fill="#111827"/>'
+                        + '<circle cx="22" cy="22" r="2" fill="#111827"/>'
+                        + '<rect x="23" y="14" width="14" height="10" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
+                        + '<text x="30" y="21.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8" font-weight="900">€</text>'
+                        + '</svg>';
+                } else if (id === 'cabify') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#7145D6"/>'
+                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11" font-weight="900" letter-spacing="-0.3">Cabify</text>'
+                        + '</svg>';
+                } else if (id === 'cabify_efectivo') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#7145D6"/>'
+                        + '<text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">C</text>'
+                        + '<rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
+                        + '<text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text>'
+                        + '</svg>';
+                } else if (id === 'free_now') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#E1251B"/>'
+                        + '<text x="20" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.2">FN</text>'
+                        + '</svg>';
+                } else if (id === 'free_now_efectivo') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#E1251B"/>'
+                        + '<text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text>'
+                        + '<rect x="22" y="12" width="15" height="11" rx="2" fill="#16A34A" stroke="#FFFFFF" stroke-width="1"/>'
+                        + '<text x="29.5" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.5" font-weight="900">€</text>'
+                        + '</svg>';
+                } else if (id === 'free_now_taximetro') {
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="#E1251B"/>'
+                        + '<text x="13" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="900">FN</text>'
+                        + '<rect x="22" y="11" width="15" height="12" rx="2" fill="#FACC15" stroke="#111827" stroke-width="1"/>'
+                        + '<rect x="24" y="13.5" width="11" height="4.5" rx="1" fill="#111827"/>'
+                        + '<circle cx="26" cy="20.5" r="1.1" fill="#111827"/>'
+                        + '<circle cx="29.5" cy="20.5" r="1.1" fill="#111827"/>'
+                        + '<circle cx="33" cy="20.5" r="1.1" fill="#111827"/>'
+                        + '</svg>';
+                } else {
+                    var label = type.short || (type.name || 'T').slice(0, 3).toUpperCase();
+                    var bg = esc(type.color || '#4f46e5');
+                    svg = '<svg viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">'
+                        + '<rect width="40" height="28" fill="' + bg + '"/>'
+                        + '<text x="20" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">' + esc(label) + '</text>'
+                        + '</svg>';
+                }
+                return '<span class="' + cls + '">' + svg + '</span>';
+            }
+
+            var toastTimer = null;
+            function showToast(msg) {
+                var el = document.getElementById('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+            }
+
+            function applyTheme(mode) {
+                themeMode = mode || 'auto';
+                var resolved = themeMode === 'auto'
+                    ? ((mediaDark && mediaDark.matches) ? 'dark' : 'light')
+                    : themeMode;
+                document.documentElement.setAttribute('data-theme', resolved);
+
+                var labelMap = { light: 'Desactivado', dark: 'Activado', auto: 'Automático' };
+                var statusEl = document.getElementById('theme-status-label');
+                if (statusEl) statusEl.textContent = labelMap[themeMode] || 'Automático';
+
+                var btns = document.querySelectorAll('.theme-choice');
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === themeMode);
+                }
+            }
+
+            /* ============================
+             * FIREBASE AUTH & FIRESTORE SYNC
+             * ============================ */
+            function updateAccountUI(statusText, statusClass) {
+                var outBox = document.getElementById('account-logged-out');
+                var inBox = document.getElementById('account-logged-in');
+                var menuSub = document.getElementById('menu-account-sub');
+
+                if (currentUser) {
+                    outBox.style.display = 'none';
+                    inBox.style.display = 'block';
+                    document.getElementById('account-name').textContent = currentUser.displayName || 'Conductor';
+                    document.getElementById('account-email').textContent = currentUser.email || '';
+                    document.getElementById('account-avatar').src = currentUser.photoURL || 'https://placehold.co/96x96/eff6ff/1d4ed8?text=U';
+                    var badgeIn = document.getElementById('sync-status-in');
+                    badgeIn.textContent = statusText || 'Sincronizado en la nube';
+                    badgeIn.className = 'sync-badge' + (statusClass ? ' ' + statusClass : '');
+                    menuSub.textContent = currentUser.email || 'Sincronizado con Google';
+                } else {
+                    outBox.style.display = 'block';
+                    inBox.style.display = 'none';
+                    var badgeOut = document.getElementById('sync-status-out');
+                    badgeOut.textContent = statusText || 'Modo local activo';
+                    badgeOut.className = 'sync-badge ' + (statusClass || 'offline');
+                    menuSub.textContent = 'Iniciar sesión con Google y sincronizar';
+                }
+            }
+
+            function pushToCloud(silent) {
+                if (!fbReady || !fbDb || !currentUser || isSyncing) return;
+                isSyncing = true;
+                updateAccountUI('Guardando en la nube...', 'offline');
+                try {
+                    fbDb.collection('users').doc(currentUser.uid).set({
+                        rides: rides,
+                        rideTypes: rideTypes,
+                        defaultTypeId: defaultTypeId,
+                        themeMode: themeMode,
+                        updatedAt: new Date().toISOString()
+                    }).then(function () {
+                        isSyncing = false;
+                        updateAccountUI('Sincronizado en la nube', '');
+                        if (!silent) showToast('Sincronizado con Google');
+                    }).catch(function () {
+                        isSyncing = false;
+                        updateAccountUI('Error al guardar (respaldo local activo)', 'error');
+                        if (!silent) showToast('Error al sincronizar');
+                    });
+                } catch (e) {
+                    isSyncing = false;
+                    updateAccountUI('Sin conexión (respaldo local)', 'offline');
+                }
+            }
+
+            function pullFromCloud(silent) {
+                if (!fbReady || !fbDb || !currentUser) return;
+                updateAccountUI('Comprobando nube...', 'offline');
+                try {
+                    fbDb.collection('users').doc(currentUser.uid).get().then(function (doc) {
+                        if (doc && doc.exists) {
+                            var data = doc.data() || {};
+                            if (Array.isArray(data.rides)) {
+                                rides = data.rides;
+                                storeSet(KEYS.RIDES, rides);
+                                storeSet(KEYS.INIT, true);
+                            }
+                            if (Array.isArray(data.rideTypes) && data.rideTypes.length) {
+                                rideTypes = data.rideTypes;
+                                storeSet(KEYS.TYPES, rideTypes);
+                            }
+                            if (data.defaultTypeId) {
+                                defaultTypeId = data.defaultTypeId;
+                                storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
+                            }
+                            if (data.themeMode) {
+                                themeMode = data.themeMode;
+                                storeSet(KEYS.THEME, themeMode);
+                                applyTheme(themeMode);
+                            }
+                            renderAll();
+                            renderTypesManage();
+                            updateAccountUI('Sincronizado en la nube', '');
+                            if (!silent) showToast('Datos cargados desde la nube');
+                        } else {
+                            // Primera vez en la nube: subimos los datos locales actuales
+                            pushToCloud(true);
+                            if (!silent) showToast('Copia inicial creada en la nube');
+                        }
+                    }).catch(function () {
+                        updateAccountUI('Sin conexión (modo local)', 'error');
+                        if (!silent) showToast('No se pudo conectar a la nube');
+                    });
+                } catch (e) {
+                    updateAccountUI('Modo local activo', 'offline');
+                }
+            }
+
+            function initFirebase() {
+                try {
+                    if (typeof window.firebase === 'undefined' || !window.firebase.initializeApp) {
+                        updateAccountUI('Firebase no disponible (modo local)', 'offline');
+                        return;
+                    }
+                    if (!firebase.apps || !firebase.apps.length) {
+                        firebase.initializeApp(firebaseConfig);
+                    }
+                    fbAuth = firebase.auth();
+                    fbDb = firebase.firestore();
+                    fbReady = true;
+
+                    fbAuth.onAuthStateChanged(function (user) {
+                        currentUser = user || null;
+                        if (currentUser) {
+                            updateAccountUI('Conectado, sincronizando...', 'offline');
+                            pullFromCloud(true);
+                        } else {
+                            updateAccountUI('Modo local activo', 'offline');
+                        }
+                    });
+                } catch (e) {
+                    fbReady = false;
+                    updateAccountUI('Modo local activo', 'offline');
+                }
+            }
+
+            function signInWithGoogle() {
+                if (!fbReady || !fbAuth) {
+                    showToast('Conecta a internet o abre desde GitHub Pages');
+                    return;
+                }
+                try {
+                    var provider = new firebase.auth.GoogleAuthProvider();
+                    fbAuth.signInWithPopup(provider).then(function (result) {
+                        currentUser = result.user || null;
+                        showToast('Sesión iniciada');
+                        pullFromCloud(false);
+                    }).catch(function (err) {
+                        var msg = (err && err.code === 'auth/unauthorized-domain')
+                            ? 'Autoriza este dominio en Firebase Auth'
+                            : 'No se pudo iniciar sesión con Google';
+                        updateAccountUI(msg, 'error');
+                        showToast(msg);
+                    });
+                } catch (e) {
+                    showToast('Error al abrir inicio de sesión');
+                }
+            }
+
+            function signOutGoogle() {
+                if (!fbReady || !fbAuth) return;
+                try {
+                    fbAuth.signOut().then(function () {
+                        currentUser = null;
+                        updateAccountUI('Modo local activo', 'offline');
+                        showToast('Sesión cerrada');
+                    }).catch(function () {
+                        showToast('Error al cerrar sesión');
+                    });
+                } catch (e) {
+                    showToast('Error al cerrar sesión');
+                }
+            }
+
+            /* ============================
+             * DATOS Y RENDERIZADO
+             * ============================ */
+            function sampleRides() {
+                return [
+                    { id: 's1', typeId: 'uber', amount: 14.50, timestamp: new Date(2026, 11, 21, 9, 25, 0).toISOString() },
+                    { id: 's2', typeId: 'visa_taxi', amount: 8.80, timestamp: new Date(2026, 11, 21, 12, 10, 0).toISOString() },
+                    { id: 's3', typeId: 'taxi_efectivo', amount: 12.00, timestamp: new Date(2026, 11, 21, 16, 40, 0).toISOString() },
+                    { id: 's4', typeId: 'cabify', amount: 18.20, timestamp: new Date(2026, 11, 20, 20, 15, 0).toISOString() },
+                    { id: 's5', typeId: 'free_now', amount: 22.40, timestamp: new Date(2026, 10, 28, 10, 30, 0).toISOString() },
+                    { id: 's6', typeId: 'free_now_taximetro', amount: 11.60, timestamp: new Date(2026, 10, 27, 14, 5, 0).toISOString() }
+                ];
+            }
+
+            function populateYears(extraYear) {
+                var sel = document.getElementById('input-year');
+                var cy = new Date().getFullYear();
+                var years = [];
+                for (var y = cy - 5; y <= cy + 15; y++) years.push(y);
+                if (typeof extraYear === 'number' && !isNaN(extraYear) && years.indexOf(extraYear) === -1) {
+                    years.push(extraYear);
+                    years.sort(function (a, b) { return a - b; });
+                }
+                var html = '';
+                for (var i = 0; i < years.length; i++) {
+                    html += '<option value="' + years[i] + '">' + String(years[i]).slice(-2) + '</option>';
+                }
+                sel.innerHTML = html;
+            }
+
+            function initSelects() {
+                var html = '';
+                for (var h = 0; h < 24; h++) html += '<option value="' + h + '">' + pad2(h) + '</option>';
+                document.getElementById('input-hour').innerHTML = html;
+
+                html = '';
+                for (var mn = 0; mn < 60; mn++) html += '<option value="' + mn + '">' + pad2(mn) + '</option>';
+                document.getElementById('input-minute').innerHTML = html;
+
+                html = '';
+                for (var d = 1; d <= 31; d++) html += '<option value="' + d + '">' + pad2(d) + '</option>';
+                document.getElementById('input-day').innerHTML = html;
+
+                html = '';
+                for (var m = 0; m < 12; m++) html += '<option value="' + m + '">' + MONTHS_ABBR[m] + '</option>';
+                document.getElementById('input-month').innerHTML = html;
+
+                populateYears();
+            }
+
+            function switchTab(tab) {
+                var list = ['carreras', 'totales', 'menu'];
+                for (var i = 0; i < list.length; i++) {
+                    var t = list[i];
+                    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+                    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+                }
+                document.getElementById('fab-wrap').classList.toggle('hidden', tab !== 'carreras');
+            }
+
+            function renderAll() {
+                var today = new Date();
+                var hoyTotal = 0;
+                var mesTotal = 0;
+                var monthRides = [];
+
+                document.getElementById('current-month-title').textContent = MONTHS_FULL[viewMonth] + ' ' + viewYear;
+
+                for (var i = 0; i < rides.length; i++) {
+                    var r = rides[i];
+                    var d = new Date(r.timestamp);
+                    if (isNaN(d.getTime())) continue;
+                    if (d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate()) {
+                        hoyTotal += r.amount;
+                    }
+                    if (d.getFullYear() === viewYear && d.getMonth() === viewMonth) {
+                        mesTotal += r.amount;
+                        monthRides.push(r);
+                    }
+                }
+
+                document.getElementById('footer-hoy').textContent = formatEuro(hoyTotal);
+                document.getElementById('footer-mes').textContent = formatEuro(mesTotal);
+
+                renderCarreras(monthRides);
+                renderTotales();
+            }
+
+            function renderCarreras(list) {
+                var empty = document.getElementById('empty-state');
+                var wrap = document.getElementById('rides-list');
+
+                if (list.length === 0) {
+                    empty.classList.add('show');
+                    wrap.innerHTML = '';
+                    return;
+                }
+                empty.classList.remove('show');
+
+                var sorted = list.slice().sort(function (a, b) {
+                    return new Date(b.timestamp) - new Date(a.timestamp);
+                });
+
+                var pencilSVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+                var trashSVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>';
+
+                var html = '';
+                for (var i = 0; i < sorted.length; i++) {
+                    var r = sorted[i];
+                    var d = new Date(r.timestamp);
+                    var t = getType(r.typeId);
+                    var dateStr = DAYS_ABBR[d.getDay()] + ' ' + pad2(d.getDate()) + ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+                    html += '<div class="ride-card">'
+                        + badgeHTML(t, false)
+                        + '<div class="ride-info">'
+                        +   '<div class="ride-date">' + esc(dateStr) + '</div>'
+                        +   '<div class="ride-type-label">' + esc(t.name) + '</div>'
+                        + '</div>'
+                        + '<div class="ride-amount">' + formatEuro(r.amount) + '</div>'
+                        + '<div class="ride-actions">'
+                        +   '<button type="button" class="icon-btn edit" data-action="edit-ride" data-id="' + esc(r.id) + '" aria-label="Editar">' + pencilSVG + '</button>'
+                        +   '<button type="button" class="icon-btn delete" data-action="delete-ride" data-id="' + esc(r.id) + '" aria-label="Eliminar">' + trashSVG + '</button>'
+                        + '</div>'
+                        + '</div>';
+                }
+                wrap.innerHTML = html;
+            }
+
+            function calcStats(byType, totalCount) {
+                var keys = Object.keys(byType);
+                var arr = [];
+                for (var i = 0; i < keys.length; i++) {
+                    var k = keys[i];
+                    var e = byType[k];
+                    arr.push({
+                        id: k,
+                        count: e.count,
+                        total: e.total,
+                        pct: totalCount > 0 ? Math.round((e.count / totalCount) * 100) : 0
+                    });
+                }
+                arr.sort(function (a, b) {
+                    if (b.count !== a.count) return b.count - a.count;
+                    return b.total - a.total;
+                });
+                return arr;
+            }
+
+            function top2HTML(stats) {
+                var top = stats.slice(0, 2);
+                if (!top.length) return '';
+                var out = '<div class="acc-top2">';
+                for (var i = 0; i < top.length; i++) {
+                    var t = getType(top[i].id);
+                    out += '<span class="top2-chip">' + esc(t.name) + ' ' + top[i].pct + '%</span>';
+                }
+                return out + '</div>';
+            }
+
+            function breakdownHTML(stats) {
+                var html = '<div class="breakdown-box"><div class="breakdown-label">Tipos de viaje</div>';
+                for (var i = 0; i < stats.length; i++) {
+                    var s = stats[i];
+                    var t = getType(s.id);
+                    var cText = s.count + (s.count === 1 ? ' carrera' : ' carreras');
+                    html += '<div class="bd-item">'
+                        + '<div class="bd-row">'
+                        +   '<div class="bd-left">' + badgeHTML(t, true) + '<span>' + esc(t.name) + ' <span class="bd-count">(' + cText + ')</span></span></div>'
+                        +   '<div class="bd-right"><span class="bd-pct">' + s.pct + '%</span><span class="bd-val">' + formatEuro(s.total) + '</span></div>'
+                        + '</div>'
+                        + '<div class="progress-track"><div class="progress-fill" style="width:' + s.pct + '%;background:' + esc(t.color || '#1d4ed8') + ';"></div></div>'
+                        + '</div>';
+                }
+                return html + '</div>';
+            }
+
+            function renderTotales() {
+                var container = document.getElementById('totales-container');
+                if (rides.length === 0) {
+                    container.innerHTML = '<div class="ride-card" style="justify-content:center;color:var(--text-secondary);">Sin registros todavía.</div>';
+                    return;
+                }
+
+                var tree = {};
+                function addMap(map, id, amount) {
+                    if (!map[id]) map[id] = { count: 0, total: 0 };
+                    map[id].count++;
+                    map[id].total += amount;
+                }
+
+                for (var i = 0; i < rides.length; i++) {
+                    var r = rides[i];
+                    var d = new Date(r.timestamp);
+                    if (isNaN(d.getTime())) continue;
+                    var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+
+                    if (!tree[y]) tree[y] = { count: 0, total: 0, byType: {}, months: {} };
+                    if (!tree[y].months[m]) tree[y].months[m] = { count: 0, total: 0, byType: {}, days: {} };
+                    if (!tree[y].months[m].days[day]) {
+                        tree[y].months[m].days[day] = { count: 0, total: 0, byType: {}, label: DAYS_ABBR[d.getDay()] + ' ' + day };
+                    }
+
+                    tree[y].count++; tree[y].total += r.amount; addMap(tree[y].byType, r.typeId, r.amount);
+                    tree[y].months[m].count++; tree[y].months[m].total += r.amount; addMap(tree[y].months[m].byType, r.typeId, r.amount);
+                    tree[y].months[m].days[day].count++; tree[y].months[m].days[day].total += r.amount; addMap(tree[y].months[m].days[day].byType, r.typeId, r.amount);
+                }
+
+                var chev = '<svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
+                var years = Object.keys(tree).sort(function (a, b) { return b - a; });
+                var html = '';
+
+                for (var yi = 0; yi < years.length; yi++) {
+                    var yKey = years[yi];
+                    var yId = 'y-' + yKey;
+                    var yData = tree[yKey];
+                    var yStats = calcStats(yData.byType, yData.count);
+                    var months = Object.keys(yData.months).sort(function (a, b) { return b - a; });
+                    var mHtml = '';
+
+                    for (var mi = 0; mi < months.length; mi++) {
+                        var mKey = months[mi];
+                        var mId = 'm-' + yKey + '-' + mKey;
+                        var mData = yData.months[mKey];
+                        var mStats = calcStats(mData.byType, mData.count);
+                        var days = Object.keys(mData.days).sort(function (a, b) { return b - a; });
+                        var dHtml = '';
+
+                        for (var di = 0; di < days.length; di++) {
+                            var dKey = days[di];
+                            var dId = 'd-' + yKey + '-' + mKey + '-' + dKey;
+                            var dData = mData.days[dKey];
+                            var dStats = calcStats(dData.byType, dData.count);
+
+                            dHtml += '<div class="acc-card acc-day' + (openAccKeys[dId] ? ' open' : '') + '">'
+                                + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + dId + '">'
+                                +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + esc(dData.label) + '</span>' + top2HTML(dStats) + '</div></div>'
+                                +   '<div class="acc-right"><div class="acc-total">' + formatEuro(dData.total) + '</div><div class="acc-count">' + dData.count + (dData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                                + '</button>'
+                                + '<div class="acc-body">' + breakdownHTML(dStats) + '</div>'
+                                + '</div>';
+                        }
+
+                        mHtml += '<div class="acc-card acc-month' + (openAccKeys[mId] ? ' open' : '') + '">'
+                            + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + mId + '">'
+                            +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + MONTHS_FULL[mKey] + '</span>' + top2HTML(mStats) + '</div></div>'
+                            +   '<div class="acc-right"><div class="acc-total">' + formatEuro(mData.total) + '</div><div class="acc-count">' + mData.count + (mData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                            + '</button>'
+                            + '<div class="acc-body">' + breakdownHTML(mStats) + '<div class="nested-list">' + dHtml + '</div></div>'
+                            + '</div>';
+                    }
+
+                    html += '<div class="acc-card acc-year' + (openAccKeys[yId] ? ' open' : '') + '">'
+                        + '<button type="button" class="acc-header" data-action="toggle-acc" data-key="' + yId + '">'
+                        +   '<div class="acc-left">' + chev + '<div class="acc-title-wrap"><span class="acc-title">' + yKey + '</span>' + top2HTML(yStats) + '</div></div>'
+                        +   '<div class="acc-right"><div class="acc-total">' + formatEuro(yData.total) + '</div><div class="acc-count">' + yData.count + (yData.count === 1 ? ' carrera' : ' carreras') + '</div></div>'
+                        + '</button>'
+                        + '<div class="acc-body">' + breakdownHTML(yStats) + '<div class="nested-list">' + mHtml + '</div></div>'
+                        + '</div>';
+                }
+                container.innerHTML = html;
+            }
+
+            function renderTypePills() {
+                var html = '';
+                for (var i = 0; i < rideTypes.length; i++) {
+                    var t = rideTypes[i];
+                    html += '<button type="button" class="type-pill' + (t.id === selectedTypeId ? ' selected' : '') + '" data-action="select-type" data-id="' + esc(t.id) + '">'
+                        + badgeHTML(t, true) + '<span>' + esc(t.name) + '</span></button>';
+                }
+                document.getElementById('ride-type-pills').innerHTML = html;
+            }
+
+            function openNewRide() {
+                editingRideId = null;
+                document.getElementById('modal-ride-title').textContent = 'Nueva carrera';
+                document.getElementById('modal-ride-submit').textContent = 'Agregar';
+                var n = new Date();
+                populateYears(viewYear);
+                document.getElementById('input-hour').value = n.getHours();
+                document.getElementById('input-minute').value = n.getMinutes();
+                document.getElementById('input-day').value = (viewYear === n.getFullYear() && viewMonth === n.getMonth()) ? n.getDate() : 1;
+                document.getElementById('input-month').value = viewMonth;
+                document.getElementById('input-year').value = viewYear;
+                var hasDefault = false;
+                for (var i = 0; i < rideTypes.length; i++) {
+                    if (rideTypes[i].id === defaultTypeId) { hasDefault = true; break; }
+                }
+                selectedTypeId = hasDefault ? defaultTypeId : rideTypes[0].id;
+                keypadCents = '';
+                document.getElementById('keypad-display').textContent = '0,00';
+                renderTypePills();
+                document.getElementById('modal-ride').classList.add('open');
+            }
+
+            function openEditRide(id) {
+                var ride = null;
+                for (var i = 0; i < rides.length; i++) {
+                    if (rides[i].id === id) { ride = rides[i]; break; }
+                }
+                if (!ride) return;
+                editingRideId = ride.id;
+                document.getElementById('modal-ride-title').textContent = 'Editar carrera';
+                document.getElementById('modal-ride-submit').textContent = 'Guardar cambios';
+                var d = new Date(ride.timestamp);
+                populateYears(d.getFullYear());
+                document.getElementById('input-hour').value = d.getHours();
+                document.getElementById('input-minute').value = d.getMinutes();
+                document.getElementById('input-day').value = d.getDate();
+                document.getElementById('input-month').value = d.getMonth();
+                document.getElementById('input-year').value = d.getFullYear();
+                selectedTypeId = ride.typeId;
+                var cents = Math.round(ride.amount * 100);
+                keypadCents = cents > 0 ? String(cents) : '';
+                document.getElementById('keypad-display').textContent = formatPlain(cents / 100);
+                renderTypePills();
+                document.getElementById('modal-ride').classList.add('open');
+            }
+
+            function saveRide() {
+                var amount = parseInt(keypadCents || '0', 10) / 100;
+                if (amount <= 0) {
+                    showToast('Introduce un importe mayor que 0,00 €');
+                    return;
+                }
+                var y = parseInt(document.getElementById('input-year').value, 10);
+                var m = parseInt(document.getElementById('input-month').value, 10);
+                var d = parseInt(document.getElementById('input-day').value, 10);
+                var h = parseInt(document.getElementById('input-hour').value, 10);
+                var mn = parseInt(document.getElementById('input-minute').value, 10);
+                var ts = new Date(y, m, d, h, mn, 0).toISOString();
+
+                if (editingRideId) {
+                    for (var i = 0; i < rides.length; i++) {
+                        if (rides[i].id === editingRideId) {
+                            rides[i].typeId = selectedTypeId;
+                            rides[i].amount = amount;
+                            rides[i].timestamp = ts;
+                            break;
+                        }
+                    }
+                    showToast('Cambios guardados');
+                } else {
+                    rides.push({
+                        id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                        typeId: selectedTypeId,
+                        amount: amount,
+                        timestamp: ts
+                    });
+                    showToast('Carrera añadida');
+                }
+                storeSet(KEYS.RIDES, rides);
+                storeSet(KEYS.INIT, true);
+                pushToCloud(true);
+                document.getElementById('modal-ride').classList.remove('open');
+                renderAll();
+            }
+
+            function renderTypesManage() {
+                var html = '';
+                var dragSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
+                var starSVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+                var trashSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+
+                for (var i = 0; i < rideTypes.length; i++) {
+                    var t = rideTypes[i];
+                    var isDef = t.id === defaultTypeId;
+                    html += '<div class="type-row" data-type-id="' + esc(t.id) + '" data-index="' + i + '">'
+                        + '<div class="drag-handle" aria-label="Arrastrar para reordenar">' + dragSVG + '</div>'
+                        + '<div class="type-row-info">'
+                        +   badgeHTML(t, false)
+                        +   '<span class="type-row-name">' + esc(t.name) + '</span>'
+                        + '</div>'
+                        + '<button type="button" class="default-btn' + (isDef ? ' active' : '') + '" data-action="set-default-type" data-id="' + esc(t.id) + '" aria-label="Establecer como predeterminado">'
+                        +   starSVG + '<span>' + (isDef ? 'Predet.' : '') + '</span>'
+                        + '</button>'
+                        + (!t.predefined ? '<button type="button" class="icon-btn delete" data-action="remove-type" data-id="' + esc(t.id) + '" aria-label="Eliminar tipo personalizado">' + trashSVG + '</button>' : '')
+                        + '</div>';
+                }
+                document.getElementById('types-manage-list').innerHTML = html;
+                bindDragReorder();
+            }
+
+            function bindDragReorder() {
+                var listEl = document.getElementById('types-manage-list');
+                var handles = listEl.querySelectorAll('.drag-handle');
+
+                function finishDrag() {
+                    if (!dragState) return;
+                    var row = dragState.row;
+                    row.classList.remove('dragging');
+                    var rows = listEl.querySelectorAll('.type-row');
+                    var newOrder = [];
+                    for (var r = 0; r < rows.length; r++) {
+                        var rid = rows[r].getAttribute('data-type-id');
+                        for (var k = 0; k < rideTypes.length; k++) {
+                            if (rideTypes[k].id === rid) { newOrder.push(rideTypes[k]); break; }
+                        }
+                    }
+                    rideTypes = newOrder;
+                    storeSet(KEYS.TYPES, rideTypes);
+                    pushToCloud(true);
+                    dragState = null;
+                    renderTypePills();
+                    showToast('Orden guardado');
+                }
+
+                function moveDrag(clientY) {
+                    if (!dragState) return;
+                    var rows = listEl.querySelectorAll('.type-row');
+                    for (var i = 0; i < rows.length; i++) {
+                        var candidate = rows[i];
+                        if (candidate === dragState.row) continue;
+                        var rect = candidate.getBoundingClientRect();
+                        var mid = rect.top + rect.height / 2;
+                        if (clientY >= rect.top && clientY <= rect.bottom) {
+                            if (clientY < mid) {
+                                listEl.insertBefore(dragState.row, candidate);
+                            } else {
+                                listEl.insertBefore(dragState.row, candidate.nextSibling);
+                            }
+                            break;
+                        }
+                    }
+                }
+
+                for (var i = 0; i < handles.length; i++) {
+                    handles[i].addEventListener('pointerdown', function (e) {
+                        e.preventDefault();
+                        var row = this.closest('.type-row');
+                        if (!row) return;
+                        dragState = { row: row };
+                        row.classList.add('dragging');
+                        if (this.setPointerCapture) this.setPointerCapture(e.pointerId);
+                    });
+                    handles[i].addEventListener('pointermove', function (e) {
+                        if (!dragState) return;
+                        e.preventDefault();
+                        moveDrag(e.clientY);
+                    });
+                    handles[i].addEventListener('pointerup', function () { finishDrag(); });
+                    handles[i].addEventListener('pointercancel', function () { finishDrag(); });
+                }
+            }
+
+            function exportCSV() {
+                var msg = document.getElementById('csv-msg');
+                if (!rides.length) { msg.textContent = 'No hay carreras para exportar.'; return; }
+                var csv = 'ID,Fecha,Tipo,Importe\n';
+                for (var i = 0; i < rides.length; i++) {
+                    var r = rides[i];
+                    var t = getType(r.typeId);
+                    csv += r.id + ',' + r.timestamp + ',"' + t.name.replace(/"/g, '""') + '",' + r.amount.toFixed(2) + '\n';
+                }
+                var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'carreras_taxi.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                msg.textContent = 'Exportadas ' + rides.length + ' carreras.';
+            }
+
+            /* ============================
+             * INICIALIZACIÓN
+             * ============================ */
+            themeMode = storeGet(KEYS.THEME, 'auto');
+            applyTheme(themeMode);
+            if (mediaDark && typeof mediaDark.addEventListener === 'function') {
+                mediaDark.addEventListener('change', function () {
+                    if (themeMode === 'auto') applyTheme('auto');
+                });
+            }
+
+            rideTypes = storeGet(KEYS.TYPES, null);
+            if (!Array.isArray(rideTypes) || !rideTypes.length) {
+                rideTypes = DEFAULT_TYPES.slice();
+                storeSet(KEYS.TYPES, rideTypes);
+            }
+            defaultTypeId = storeGet(KEYS.DEFAULT_TYPE, rideTypes[0].id);
+            selectedTypeId = defaultTypeId;
+
+            rides = storeGet(KEYS.RIDES, []);
+            if (!storeGet(KEYS.INIT, false) && (!Array.isArray(rides) || !rides.length)) {
+                rides = sampleRides();
+                storeSet(KEYS.RIDES, rides);
+                storeSet(KEYS.INIT, true);
+            }
+
+            initSelects();
+            renderAll();
+            initFirebase();
+
+            /* ============================
+             * DELEGACIÓN DE EVENTOS
+             * ============================ */
+            document.addEventListener('click', function (e) {
+                var target = e.target.closest('[data-action]');
+                if (!target) return;
+                var action = target.getAttribute('data-action');
+
+                if (action === 'switch-tab') {
+                    switchTab(target.getAttribute('data-tab'));
+                } else if (action === 'prev-month') {
+                    viewMonth--;
+                    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+                    renderAll();
+                } else if (action === 'next-month') {
+                    viewMonth++;
+                    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                    renderAll();
+                } else if (action === 'new-ride') {
+                    openNewRide();
+                } else if (action === 'edit-ride') {
+                    openEditRide(target.getAttribute('data-id'));
+                } else if (action === 'delete-ride') {
+                    pendingDeleteId = target.getAttribute('data-id');
+                    document.getElementById('dialog-confirm').classList.add('open');
+                } else if (action === 'confirm-delete') {
+                    if (pendingDeleteId) {
+                        rides = rides.filter(function (r) { return r.id !== pendingDeleteId; });
+                        storeSet(KEYS.RIDES, rides);
+                        pushToCloud(true);
+                        pendingDeleteId = null;
+                        renderAll();
+                        showToast('Carrera eliminada');
+                    }
+                    document.getElementById('dialog-confirm').classList.remove('open');
+                } else if (action === 'select-type') {
+                    selectedTypeId = target.getAttribute('data-id');
+                    renderTypePills();
+                } else if (action === 'digit') {
+                    var dig = target.getAttribute('data-digit');
+                    if (keypadCents.length < 7 && !(keypadCents === '' && dig === '0')) {
+                        keypadCents += dig;
+                        document.getElementById('keypad-display').textContent = formatPlain(parseInt(keypadCents, 10) / 100);
+                    }
+                } else if (action === 'backspace') {
+                    keypadCents = keypadCents.slice(0, -1);
+                    document.getElementById('keypad-display').textContent = formatPlain(parseInt(keypadCents || '0', 10) / 100);
+                } else if (action === 'save-ride') {
+                    saveRide();
+                } else if (action === 'toggle-acc') {
+                    var key = target.getAttribute('data-key');
+                    openAccKeys[key] = !openAccKeys[key];
+                    target.parentElement.classList.toggle('open', openAccKeys[key]);
+                } else if (action === 'open-account') {
+                    updateAccountUI(currentUser ? 'Sincronizado en la nube' : 'Modo local activo', currentUser ? '' : 'offline');
+                    document.getElementById('dialog-cuenta').classList.add('open');
+                } else if (action === 'google-signin') {
+                    signInWithGoogle();
+                } else if (action === 'google-signout') {
+                    signOutGoogle();
+                } else if (action === 'sync-now') {
+                    pushToCloud(false);
+                } else if (action === 'open-modal' || action === 'open-dialog') {
+                    document.getElementById(target.getAttribute('data-target')).classList.add('open');
+                } else if (action === 'close-modal' || action === 'close-dialog') {
+                    document.getElementById(target.getAttribute('data-target')).classList.remove('open');
+                } else if (action === 'open-types') {
+                    renderTypesManage();
+                    document.getElementById('modal-types').classList.add('open');
+                } else if (action === 'set-theme') {
+                    var m = target.getAttribute('data-mode');
+                    storeSet(KEYS.THEME, m);
+                    applyTheme(m);
+                    pushToCloud(true);
+                    showToast('Tema actualizado');
+                } else if (action === 'add-type') {
+                    var inp = document.getElementById('new-type-name');
+                    var col = document.getElementById('new-type-color').value || '#4f46e5';
+                    var name = inp.value.trim();
+                    if (!name) return;
+                    rideTypes.push({ id: 'custom_' + Date.now(), name: name, short: name.slice(0, 3).toUpperCase(), color: col, predefined: false });
+                    storeSet(KEYS.TYPES, rideTypes);
+                    pushToCloud(true);
+                    inp.value = '';
+                    renderTypesManage();
+                    renderTypePills();
+                    showToast('Tipo personalizado añadido');
+                } else if (action === 'set-default-type') {
+                    defaultTypeId = target.getAttribute('data-id');
+                    storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
+                    pushToCloud(true);
+                    renderTypesManage();
+                    showToast('Tipo predeterminado actualizado');
+                } else if (action === 'remove-type') {
+                    var tid = target.getAttribute('data-id');
+                    if (rideTypes.length > 1) {
+                        rideTypes = rideTypes.filter(function (t) { return t.id !== tid; });
+                        if (defaultTypeId === tid) {
+                            defaultTypeId = rideTypes[0].id;
+                            storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
+                        }
+                        if (selectedTypeId === tid) selectedTypeId = defaultTypeId;
+                        storeSet(KEYS.TYPES, rideTypes);
+                        pushToCloud(true);
+                        renderTypesManage();
+                        renderTypePills();
+                        showToast('Tipo eliminado');
+                    }
+                } else if (action === 'export-csv') {
+                    exportCSV();
+                }
+            });
+
+            document.getElementById('csv-input').addEventListener('change', function (e) {
+                var file = e.target.files && e.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    var lines = String(ev.target.result || '').split(/\r?\n/).slice(1);
+                    var added = 0;
+                    for (var i = 0; i < lines.length; i++) {
+                        var line = lines[i].trim();
+                        if (!line) continue;
+                        var parts = line.split(',');
+                        if (parts.length < 4) continue;
+                        var ts = parts[1];
+                        var tName = parts[2].replace(/"/g, '').trim();
+                        var amt = parseFloat(parts[3]);
+                        if (isNaN(amt) || isNaN(Date.parse(ts))) continue;
+                        var found = null;
+                        for (var j = 0; j < rideTypes.length; j++) {
+                            if (rideTypes[j].name.toLowerCase() === tName.toLowerCase()) { found = rideTypes[j]; break; }
+                        }
+                        if (!found) {
+                            found = { id: 'imp_' + Date.now() + '_' + i, name: tName, short: tName.slice(0, 3).toUpperCase(), color: '#4f46e5', predefined: false };
+                            rideTypes.push(found);
+                        }
+                        rides.push({ id: parts[0] || ('r_' + Date.now() + '_' + i), typeId: found.id, amount: amt, timestamp: ts });
+                        added++;
+                    }
+                    storeSet(KEYS.TYPES, rideTypes);
+                    storeSet(KEYS.RIDES, rides);
+                    pushToCloud(true);
+                    renderAll();
+                    document.getElementById('csv-msg').textContent = 'Importadas ' + added + ' carreras.';
+                    e.target.value = '';
+                };
+                reader.readAsText(file);
+            });
+        });
+    </script>
+</body>
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</html>
