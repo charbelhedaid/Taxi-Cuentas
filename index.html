@@ -7,7 +7,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#1d4ed8">
     <meta name="mobile-web-app-capable" content="yes">
-    <!-- Firebase Compat SDKs (loaded safely; app falls back to localStorage if offline/blocked) -->
+    <!-- Firebase Compat SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -63,7 +63,6 @@
             --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
 
-        /* Reset */
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
@@ -88,7 +87,6 @@
             touch-action: manipulation;
         }
 
-        /* Contenedor Principal Móvil */
         .app-shell {
             width: 100%;
             max-width: 480px;
@@ -100,7 +98,6 @@
             flex-direction: column;
         }
 
-        /* Vistas de Pestañas */
         .tab-view {
             display: none;
             flex: 1;
@@ -109,7 +106,6 @@
         }
         .tab-view.active { display: flex; }
 
-        /* Cabeceras */
         .page-title {
             font-size: 28px;
             font-weight: 800;
@@ -153,7 +149,6 @@
         }
         .arrow-btn:active { background: var(--bg-surface-hover); transform: scale(0.94); }
 
-        /* Selector Finanzas | Estadísticas */
         .segmented-control {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -180,7 +175,6 @@
         .subtab-panel { display: none; }
         .subtab-panel.active { display: block; }
 
-        /* Estado Vacío */
         .empty-state {
             flex: 1;
             display: none;
@@ -194,7 +188,6 @@
         .empty-title { font-size: 18px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
         .empty-sub { font-size: 14px; color: var(--text-muted); }
 
-        /* Lista de Carreras */
         .rides-list { display: flex; flex-direction: column; gap: 10px; }
         .ride-card {
             background: var(--bg-card);
@@ -230,7 +223,6 @@
         .icon-btn.edit:active, .icon-btn.edit:hover { color: var(--blue-primary); background: var(--blue-light); }
         .icon-btn.delete:active, .icon-btn.delete:hover { color: var(--red-primary); background: var(--red-light); }
 
-        /* Logos SVG */
         .logo-svg {
             display: inline-flex;
             align-items: center;
@@ -244,7 +236,6 @@
         .logo-lg { width: 40px; height: 28px; }
         .logo-sm { width: 30px; height: 21px; border-radius: 5px; }
 
-        /* Botón Flotante (+ Nueva carrera) */
         .fab-wrap {
             position: fixed;
             bottom: 112px;
@@ -274,7 +265,6 @@
         }
         .fab-btn:active { background: var(--blue-dark); transform: scale(0.98); }
 
-        /* Barra Inferior Fija */
         .bottom-bar {
             position: fixed;
             bottom: 0;
@@ -311,7 +301,6 @@
         }
         .summary-strip span { color: var(--text-secondary); font-weight: 500; margin-right: 4px; }
 
-        /* Acordeones Finanzas y Estadísticas */
         .accordion-list { display: flex; flex-direction: column; gap: 12px; }
         .acc-card {
             border: 1px solid var(--border-color);
@@ -371,7 +360,6 @@
         .acc-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border-color); }
         .acc-card.open > .acc-body { display: block; }
 
-        /* Tarjetas de Récords (Estadísticas) */
         .records-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -423,7 +411,6 @@
         .stat-mini-label { color: var(--text-secondary); font-weight: 600; }
         .stat-mini-val { color: var(--text-primary); font-weight: 800; text-align: right; }
 
-        /* Desglose por Tipo con Barra de Progreso */
         .breakdown-box { padding-top: 12px; display: flex; flex-direction: column; gap: 9px; }
         .breakdown-label {
             font-size: 11px;
@@ -453,7 +440,6 @@
         .progress-fill { height: 100%; border-radius: 999px; }
         .nested-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 
-        /* Tarjetas de Menú y Ajustes */
         .menu-list { display: flex; flex-direction: column; gap: 12px; }
         .menu-card {
             width: 100%;
@@ -473,7 +459,6 @@
         .menu-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
         .menu-desc { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
-        /* Modales Pantalla Completa */
         .modal-full {
             display: none;
             position: fixed;
@@ -499,7 +484,6 @@
         .modal-action-link { font-size: 15px; font-weight: 700; color: var(--blue-primary); padding: 6px 8px; }
         .modal-scroll { flex: 1; overflow-y: auto; padding: 18px 16px 32px; }
 
-        /* Formulario de Teclado Numérico */
         .ride-form-top { background: var(--bg-card); padding: 12px 16px 10px; border-bottom: 1px solid var(--border-color); }
         .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
         .pills-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
@@ -566,7 +550,6 @@
         }
         .btn-primary:active { background: var(--blue-dark); }
 
-        /* Selector de Modo Oscuro */
         .theme-choice {
             width: 100%;
             display: flex;
@@ -593,7 +576,6 @@
         }
         .theme-choice.active .theme-check { background: var(--blue-primary); border-color: var(--blue-primary); color: #ffffff; }
 
-        /* Gestión de Tipos de Viaje */
         .types-hint { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.4; }
         .type-row {
             display: flex;
@@ -637,7 +619,6 @@
         .color-input { width: 44px; height: 42px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); padding: 2px; cursor: pointer; flex-shrink: 0; }
         .btn-add-type { background: var(--blue-primary); color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px 16px; border-radius: 12px; flex-shrink: 0; }
 
-        /* Cuenta Google / Cloud Sync UI */
         .account-profile { display: flex; align-items: center; gap: 12px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
         .account-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: var(--blue-light); border: 2px solid var(--blue-border); flex-shrink: 0; }
         .account-meta { flex: 1; min-width: 0; }
@@ -650,7 +631,6 @@
         .btn-google:active { background: #f3f4f6; }
         html[data-theme="dark"] .btn-google { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
 
-        /* Diálogos */
         .dialog-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.58); z-index: 60; align-items: center; justify-content: center; padding: 20px; }
         .dialog-overlay.open { display: flex; }
         .dialog-card { width: 100%; max-width: 380px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-lg); }
@@ -662,7 +642,6 @@
         .btn-teal { width: 100%; background: #0d9488; color: #ffffff; font-size: 14px; font-weight: 700; padding: 13px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
         .file-btn { width: 100%; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 14px; font-weight: 700; padding: 13px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
 
-        /* Toast */
         .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #111827; color: #ffffff; font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 999px; box-shadow: var(--shadow-lg); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
         html[data-theme="dark"] .toast { background: #f8fafc; color: #0f172a; }
         .toast.show { opacity: 1; }
@@ -704,12 +683,10 @@
                 <button type="button" id="seg-estadisticas" class="seg-btn" data-action="switch-subtab" data-subtab="estadisticas">Estadísticas</button>
             </div>
 
-            <!-- SUB-PESTAÑA: FINANZAS -->
             <div id="subtab-finanzas" class="subtab-panel active">
                 <div id="totales-container" class="accordion-list"></div>
             </div>
 
-            <!-- SUB-PESTAÑA: ESTADÍSTICAS -->
             <div id="subtab-estadisticas" class="subtab-panel">
                 <div id="stats-records-container"></div>
                 <div id="stats-container" class="accordion-list"></div>
@@ -795,7 +772,6 @@
             <div class="ride-form-top">
                 <label class="field-label">Tipo de viaje</label>
                 <div id="ride-type-pills" class="pills-row"></div>
-
                 <div class="datetime-grid">
                     <div>
                         <label class="field-label">Hora</label>
@@ -885,31 +861,16 @@
             </div>
             <div class="modal-scroll">
                 <button type="button" class="theme-choice" data-action="set-theme" data-mode="light">
-                    <div>
-                        <div class="menu-title">Desactivado</div>
-                        <div class="menu-desc">Mantener tema claro siempre</div>
-                    </div>
-                    <span class="theme-check">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
+                    <div><div class="menu-title">Desactivado</div><div class="menu-desc">Mantener tema claro siempre</div></div>
+                    <span class="theme-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
                 </button>
                 <button type="button" class="theme-choice" data-action="set-theme" data-mode="dark">
-                    <div>
-                        <div class="menu-title">Activado</div>
-                        <div class="menu-desc">Ideal para conducir de noche</div>
-                    </div>
-                    <span class="theme-check">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
+                    <div><div class="menu-title">Activado</div><div class="menu-desc">Ideal para conducir de noche</div></div>
+                    <span class="theme-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
                 </button>
                 <button type="button" class="theme-choice" data-action="set-theme" data-mode="auto">
-                    <div>
-                        <div class="menu-title">Automático</div>
-                        <div class="menu-desc">Sigue la configuración del móvil</div>
-                    </div>
-                    <span class="theme-check">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
+                    <div><div class="menu-title">Automático</div><div class="menu-desc">Sigue la configuración del móvil</div></div>
+                    <span class="theme-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
                 </button>
             </div>
         </div>
@@ -922,7 +883,7 @@
                 <div style="width:64px;"></div>
             </div>
             <div class="modal-scroll">
-                <p class="types-hint">Arrastra el icono <strong>⋮⋮</strong> para cambiar el orden (se refleja en el teclado). Pulsa la estrella para elegir tu tipo <strong>Predeterminado</strong>.</p>
+                <p class="types-hint">Arrastra el icono <strong>⋮⋮</strong> para cambiar el orden. Pulsa la estrella para elegir tu tipo <strong>Predeterminado</strong>.</p>
                 <div id="types-manage-list"></div>
                 <div class="custom-type-card">
                     <div class="custom-type-title">+ Agregar tipo personalizado</div>
@@ -936,12 +897,12 @@
             </div>
         </div>
 
-        <!-- DIÁLOGO: MI CUENTA (Google Sign-In + Firebase Cloud Sync) -->
+        <!-- DIÁLOGO: MI CUENTA (Tiempo real con Google) -->
         <div id="dialog-cuenta" class="dialog-overlay">
             <div class="dialog-card">
                 <h3 class="dialog-title">Mi cuenta</h3>
                 <div id="account-logged-out">
-                    <p class="dialog-text">Inicia sesión con tu cuenta de Google para guardar y sincronizar tus carreras en la nube (<strong>taxi-cuentas-f0a17</strong>). Así no perderás nada si cambias de móvil.</p>
+                    <p class="dialog-text">Inicia sesión con Google para guardar y sincronizar tus carreras en tiempo real (como Google Sheets) en <strong>taxi-cuentas-f0a17</strong>.</p>
                     <div id="sync-status-out" class="sync-badge offline">Modo local activo</div>
                     <button type="button" class="btn-google" data-action="google-signin">
                         <svg width="20" height="20" viewBox="0 0 24 24">
@@ -962,8 +923,7 @@
                             <div id="account-email" class="account-email">correo@gmail.com</div>
                         </div>
                     </div>
-                    <div id="sync-status-in" class="sync-badge">Sincronizado en la nube</div>
-                    <button type="button" class="btn-primary" style="padding:12px;margin-bottom:10px;font-size:15px;" data-action="sync-now">Sincronizar ahora</button>
+                    <div id="sync-status-in" class="sync-badge">En tiempo real con la nube</div>
                     <button type="button" class="btn-danger" style="margin-bottom:10px;" data-action="google-signout">Cerrar sesión</button>
                 </div>
 
@@ -1026,13 +986,16 @@
             var fbReady = false;
             var currentUser = null;
             var isSyncing = false;
+            var unsubCloud = null;
+            var lastSyncLocal = 0;
 
             var KEYS = {
                 RIDES: 'taxi_madrid_rides_v6',
                 TYPES: 'taxi_madrid_types_v6',
                 DEFAULT_TYPE: 'taxi_madrid_default_type_v6',
                 THEME: 'taxi_madrid_theme_v6',
-                INIT: 'taxi_madrid_init_v6'
+                INIT: 'taxi_madrid_init_v6',
+                DELETED: 'taxi_madrid_deleted_v6'
             };
 
             var MONTHS_FULL = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -1162,7 +1125,7 @@
             }
 
             /* ============================
-             * FIREBASE AUTH & FIRESTORE
+             * FIREBASE AUTH & TIEMPO REAL
              * ============================ */
             function updateAccountUI(statusText, statusClass) {
                 var outBox = document.getElementById('account-logged-out');
@@ -1175,9 +1138,9 @@
                     document.getElementById('account-email').textContent = currentUser.email || '';
                     document.getElementById('account-avatar').src = currentUser.photoURL || 'https://placehold.co/96x96/eff6ff/1d4ed8?text=U';
                     var badgeIn = document.getElementById('sync-status-in');
-                    badgeIn.textContent = statusText || 'Sincronizado en la nube';
+                    badgeIn.textContent = statusText || 'En tiempo real con la nube';
                     badgeIn.className = 'sync-badge' + (statusClass ? ' ' + statusClass : '');
-                    menuSub.textContent = currentUser.email || 'Sincronizado con Google';
+                    menuSub.textContent = currentUser.email || 'Sincronizado en tiempo real';
                 } else {
                     outBox.style.display = 'block';
                     inBox.style.display = 'none';
@@ -1188,58 +1151,119 @@
                 }
             }
 
+            function getDeletedIds() {
+                var arr = storeGet(KEYS.DELETED, []);
+                return Array.isArray(arr) ? arr : [];
+            }
+
+            function markDeletedId(id) {
+                var arr = getDeletedIds();
+                if (arr.indexOf(id) === -1) {
+                    arr.push(id);
+                    if (arr.length > 500) arr = arr.slice(-500);
+                    storeSet(KEYS.DELETED, arr);
+                }
+            }
+
+            function mergeRides(localList, cloudList, deletedIds) {
+                var delMap = {};
+                var i;
+                for (i = 0; i < deletedIds.length; i++) delMap[deletedIds[i]] = true;
+
+                var byId = {};
+                for (i = 0; i < cloudList.length; i++) {
+                    var cr = cloudList[i];
+                    if (cr && cr.id && !delMap[cr.id]) byId[cr.id] = cr;
+                }
+                for (i = 0; i < localList.length; i++) {
+                    var lr = localList[i];
+                    if (lr && lr.id && !delMap[lr.id]) byId[lr.id] = lr;
+                }
+                var out = [];
+                var keys = Object.keys(byId);
+                for (i = 0; i < keys.length; i++) out.push(byId[keys[i]]);
+                return out;
+            }
+
             function pushToCloud(silent) {
                 if (!fbReady || !fbDb || !currentUser || isSyncing) return;
                 isSyncing = true;
+                lastSyncLocal = Date.now();
                 updateAccountUI('Guardando en la nube...', 'offline');
                 try {
                     fbDb.collection('users').doc(currentUser.uid).set({
                         rides: rides,
+                        deletedIds: getDeletedIds(),
                         rideTypes: rideTypes,
                         defaultTypeId: defaultTypeId,
                         themeMode: themeMode,
-                        updatedAt: new Date().toISOString()
-                    }).then(function () {
+                        updatedAt: lastSyncLocal
+                    }, { merge: true }).then(function () {
                         isSyncing = false;
-                        updateAccountUI('Sincronizado en la nube', '');
+                        updateAccountUI('En tiempo real con la nube', '');
                         if (!silent) showToast('Sincronizado con Google');
                     }).catch(function () {
                         isSyncing = false;
-                        updateAccountUI('Error al guardar (respaldo local activo)', 'error');
+                        updateAccountUI('Pendiente de conexión', 'error');
                         if (!silent) showToast('Error al sincronizar');
                     });
                 } catch (e) {
                     isSyncing = false;
-                    updateAccountUI('Sin conexión (respaldo local)', 'offline');
+                    updateAccountUI('Sin conexión (guardado en móvil)', 'offline');
                 }
             }
 
-            function pullFromCloud(silent) {
+            function startRealtimeSync() {
                 if (!fbReady || !fbDb || !currentUser) return;
-                updateAccountUI('Comprobando nube...', 'offline');
-                try {
-                    fbDb.collection('users').doc(currentUser.uid).get().then(function (doc) {
-                        if (doc && doc.exists) {
-                            var data = doc.data() || {};
-                            if (Array.isArray(data.rides)) { rides = data.rides; storeSet(KEYS.RIDES, rides); storeSet(KEYS.INIT, true); }
-                            if (Array.isArray(data.rideTypes) && data.rideTypes.length) { rideTypes = data.rideTypes; storeSet(KEYS.TYPES, rideTypes); }
-                            if (data.defaultTypeId) { defaultTypeId = data.defaultTypeId; storeSet(KEYS.DEFAULT_TYPE, defaultTypeId); }
-                            if (data.themeMode) { themeMode = data.themeMode; storeSet(KEYS.THEME, themeMode); applyTheme(themeMode); }
-                            renderAll();
-                            renderTypesManage();
-                            updateAccountUI('Sincronizado en la nube', '');
-                            if (!silent) showToast('Datos cargados desde la nube');
-                        } else {
+                if (unsubCloud) { unsubCloud(); unsubCloud = null; }
+                updateAccountUI('Conectando tiempo real...', 'offline');
+                unsubCloud = fbDb.collection('users').doc(currentUser.uid)
+                    .onSnapshot(function (doc) {
+                        if (!doc || !doc.exists) {
                             pushToCloud(true);
-                            if (!silent) showToast('Copia inicial creada en la nube');
+                            return;
                         }
-                    }).catch(function () {
+                        var data = doc.data() || {};
+                        var cloudRides = Array.isArray(data.rides) ? data.rides : [];
+                        var cloudDeleted = Array.isArray(data.deletedIds) ? data.deletedIds : [];
+                        var localDeleted = getDeletedIds();
+                        var allDeleted = localDeleted.slice();
+                        for (var i = 0; i < cloudDeleted.length; i++) {
+                            if (allDeleted.indexOf(cloudDeleted[i]) === -1) allDeleted.push(cloudDeleted[i]);
+                        }
+                        storeSet(KEYS.DELETED, allDeleted);
+
+                        var merged = mergeRides(rides, cloudRides, allDeleted);
+                        var localHadMore = merged.length !== cloudRides.length;
+
+                        rides = merged;
+                        storeSet(KEYS.RIDES, rides);
+                        storeSet(KEYS.INIT, true);
+
+                        if (Array.isArray(data.rideTypes) && data.rideTypes.length) {
+                            rideTypes = data.rideTypes;
+                            storeSet(KEYS.TYPES, rideTypes);
+                        }
+                        if (data.defaultTypeId) {
+                            defaultTypeId = data.defaultTypeId;
+                            storeSet(KEYS.DEFAULT_TYPE, defaultTypeId);
+                        }
+                        if (data.themeMode) {
+                            themeMode = data.themeMode;
+                            storeSet(KEYS.THEME, themeMode);
+                            applyTheme(themeMode);
+                        }
+
+                        renderAll();
+                        renderTypesManage();
+                        updateAccountUI('En tiempo real con la nube', '');
+
+                        if (localHadMore && !isSyncing) {
+                            pushToCloud(true);
+                        }
+                    }, function () {
                         updateAccountUI('Sin conexión (modo local)', 'error');
-                        if (!silent) showToast('No se pudo conectar a la nube');
                     });
-                } catch (e) {
-                    updateAccountUI('Modo local activo', 'offline');
-                }
             }
 
             function initFirebase() {
@@ -1251,11 +1275,16 @@
                     if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
                     fbAuth = firebase.auth();
                     fbDb = firebase.firestore();
+                    fbDb.enablePersistence({ synchronizeTabs: true }).catch(function () {});
                     fbReady = true;
                     fbAuth.onAuthStateChanged(function (user) {
                         currentUser = user || null;
-                        if (currentUser) { updateAccountUI('Conectado, sincronizando...', 'offline'); pullFromCloud(true); }
-                        else { updateAccountUI('Modo local activo', 'offline'); }
+                        if (currentUser) {
+                            startRealtimeSync();
+                        } else {
+                            if (unsubCloud) { unsubCloud(); unsubCloud = null; }
+                            updateAccountUI('Modo local activo', 'offline');
+                        }
                     });
                 } catch (e) {
                     fbReady = false;
@@ -1270,7 +1299,7 @@
                     fbAuth.signInWithPopup(provider).then(function (result) {
                         currentUser = result.user || null;
                         showToast('Sesión iniciada');
-                        pullFromCloud(false);
+                        startRealtimeSync();
                     }).catch(function (err) {
                         var msg = (err && err.code === 'auth/unauthorized-domain') ? 'Autoriza este dominio en Firebase Auth' : 'No se pudo iniciar sesión con Google';
                         updateAccountUI(msg, 'error');
@@ -1282,6 +1311,7 @@
             function signOutGoogle() {
                 if (!fbReady || !fbAuth) return;
                 try {
+                    if (unsubCloud) { unsubCloud(); unsubCloud = null; }
                     fbAuth.signOut().then(function () {
                         currentUser = null;
                         updateAccountUI('Modo local activo', 'offline');
@@ -1289,7 +1319,6 @@
                     }).catch(function () { showToast('Error al cerrar sesión'); });
                 } catch (e) { showToast('Error al cerrar sesión'); }
             }
-
             /* ============================
              * DATOS Y RENDERIZADO
              * ============================ */
@@ -1496,7 +1525,7 @@
              * ============================ */
             function getWeekRangeInMonth(year, month, day) {
                 var d = new Date(year, month, day);
-                var dow = (d.getDay() + 6) % 7; // 0=Lun .. 6=Dom
+                var dow = (d.getDay() + 6) % 7;
                 var startDay = day - dow;
                 var endDay = startDay + 6;
                 var lastDayOfMonth = new Date(year, month + 1, 0).getDate();
@@ -1857,6 +1886,7 @@
                 else if (action === 'delete-ride') { pendingDeleteId = target.getAttribute('data-id'); document.getElementById('dialog-confirm').classList.add('open'); }
                 else if (action === 'confirm-delete') {
                     if (pendingDeleteId) {
+                        markDeletedId(pendingDeleteId);
                         rides = rides.filter(function (r) { return r.id !== pendingDeleteId; });
                         storeSet(KEYS.RIDES, rides); pushToCloud(true); pendingDeleteId = null; renderAll(); showToast('Carrera eliminada');
                     }
@@ -1886,12 +1916,11 @@
                     target.parentElement.classList.toggle('open', openStatKeys[skey]);
                 }
                 else if (action === 'open-account') {
-                    updateAccountUI(currentUser ? 'Sincronizado en la nube' : 'Modo local activo', currentUser ? '' : 'offline');
+                    updateAccountUI(currentUser ? 'En tiempo real con la nube' : 'Modo local activo', currentUser ? '' : 'offline');
                     document.getElementById('dialog-cuenta').classList.add('open');
                 }
                 else if (action === 'google-signin') signInWithGoogle();
                 else if (action === 'google-signout') signOutGoogle();
-                else if (action === 'sync-now') pushToCloud(false);
                 else if (action === 'open-modal' || action === 'open-dialog') document.getElementById(target.getAttribute('data-target')).classList.add('open');
                 else if (action === 'close-modal' || action === 'close-dialog') document.getElementById(target.getAttribute('data-target')).classList.remove('open');
                 else if (action === 'open-types') { renderTypesManage(); document.getElementById('modal-types').classList.add('open'); }
